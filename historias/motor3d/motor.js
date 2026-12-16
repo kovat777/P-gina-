@@ -1,6 +1,15 @@
 // Motor 3D de historias: personajes que actúan lo que cuenta la narración.
 // Todo es determinista: renderFrame(t) dibuja exactamente el instante t.
 import * as THREE from 'three';
+import { Water } from 'three/addons/objects/Water.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { crearTitanic, hundirTitanic, lucesTitanic, crearIceberg, crearBote } from './titanic.js';
+let composer = null, AGUA_TEX = null, bloom = null;
 
 let W = 1080, H = 1920;
 let renderer, scene, camera, out2d, ctx, glCanvas;
@@ -243,6 +252,8 @@ function crearProp(nombre, op) {
     case 'casa': add(caja(2.4, 1.8, 2, op.color || '#f0e2c8'), 0, 0.9, 0); { const t = cono(1.9, 1.2, '#b5443a', {}, 4); t.rotation.y = Math.PI / 4; add(t, 0, 2.4, 0); } add(caja(0.5, 0.9, 0.05, '#6b4226'), 0, 0.45, 1.01); add(caja(0.5, 0.45, 0.05, '#8fd3ff', { e: '#ffd27a', ei: 0.4 }), -0.7, 1.1, 1.01); add(caja(0.5, 0.45, 0.05, '#8fd3ff', { e: '#ffd27a', ei: 0.4 }), 0.7, 1.1, 1.01); break;
     case 'casa_colonial': add(caja(3, 2.2, 1.6, op.color || '#f4d35e'), 0, 1.1, 0); add(caja(3.2, 0.2, 1.8, '#c0392b'), 0, 2.3, 0); for (const x of [-1, 0, 1]) { add(caja(0.55, 1.1, 0.06, '#2e86de'), x, 1.0, 0.81); add(caja(0.65, 0.08, 0.1, '#ffffff'), x, 1.6, 0.83); } break;
     case 'edificio': { const h = op.alto || 5; add(caja(2, h, 2, op.color || '#3d4a6b'), 0, h / 2, 0); const r = rng(op.semilla || 3); for (let y = 0.6; y < h - 0.3; y += 0.7) for (let x = -0.6; x <= 0.61; x += 0.6) if (r() > 0.35) add(caja(0.32, 0.4, 0.04, '#ffe28a', { e: '#ffcf4a', ei: 0.9 }), x, y, 1.01); break; }
+    case 'titanic': return crearTitanic(op);
+    case 'bote': return crearBote(op);
     case 'barco': {
       const casco = add(caja(5, 0.9, 1.3, '#1d1d24'), 0, 0.45, 0); add(caja(5, 0.25, 1.32, '#8e1d1d'), 0, 0.05, 0);
       add(caja(3.6, 0.6, 1.1, '#f4f1e8'), 0, 1.2, 0); add(caja(2.4, 0.45, 0.9, '#f4f1e8'), -0.2, 1.7, 0);
@@ -260,7 +271,7 @@ function crearProp(nombre, op) {
       add(cilindro(1.2, 1.2, 0.8, '#e8e2d0'), 0, 2.6, 0);
       const d = esfera(1.25, '#f2c230', { m: 0.7, r: 0.25 }, 24); d.scale.y = 1.05; add(d, 0, 3.0, 0); add(caja(0.08, 0.6, 0.08, '#f2c230'), 0, 4.5, 0); break;
     }
-    case 'iceberg': add(caja(2.2, 2.6, 1.8, '#e8f6ff', { r: 0.4 }), 0, 1.3, 0); add(caja(1.2, 1.4, 1.2, '#ffffff'), 0.5, 3.1, 0.2); add(caja(1.4, 1.0, 1.3, '#d6efff'), -0.8, 2.6, -0.2); break;
+    case 'iceberg': if (!op.simple) return crearIceberg(op); add(caja(2.2, 2.6, 1.8, '#e8f6ff', { r: 0.4 }), 0, 1.3, 0); add(caja(1.2, 1.4, 1.2, '#ffffff'), 0.5, 3.1, 0.2); add(caja(1.4, 1.0, 1.3, '#d6efff'), -0.8, 2.6, -0.2); break;
     case 'cohete': add(cilindro(0.5, 0.5, 3, '#f4f4f4'), 0, 1.8, 0); add(cono(0.5, 1, A), 0, 3.8, 0); for (let i = 0; i < 4; i++) { const a = caja(0.08, 0.8, 0.7, A); a.position.set(Math.cos(i * Math.PI / 2) * 0.55, 0.7, Math.sin(i * Math.PI / 2) * 0.55); a.rotation.y = -i * Math.PI / 2; g.add(a); } add(cilindro(0.18, 0.18, 0.05, '#7fd4ff', { e: '#2b6b99' }), 0, 2.6, 0.5).rotation.x = Math.PI / 2; break;
     case 'auto': add(caja(2.2, 0.6, 1.1, A), 0, 0.6, 0); add(caja(1.2, 0.5, 1.0, A), -0.1, 1.15, 0); add(caja(1.1, 0.38, 1.02, '#9fd8ff'), -0.1, 1.15, 0); for (const x of [-0.7, 0.7]) for (const z of [-0.55, 0.55]) { const r = cilindro(0.3, 0.3, 0.2, '#111'); r.rotation.x = Math.PI / 2; add(r, x, 0.3, z); } break;
     case 'mesa': add(caja(2, 0.12, 1.1, '#8b5a2b'), 0, 0.9, 0); for (const x of [-0.9, 0.9]) for (const z of [-0.45, 0.45]) add(caja(0.1, 0.9, 0.1, '#6b4422'), x, 0.45, z); break;
@@ -355,13 +366,45 @@ function construirSet(nombre, sc) {
       for (let z = -2; z > -40; z -= 3) for (const s of [-1, 1]) { const e = crearProp('edificio', { alto: 3 + r() * 9, color: noche ? ['#283353', '#33284f', '#1f3a4a'][Math.floor(r() * 3)] : ['#5d6d8e', '#8e7d6d', '#6d8e86', '#a3aab8'][Math.floor(r() * 4)], semilla: Math.floor(r() * 100) }); e.position.set(s * (4.2 + r() * 2), 0, z); add(e); }
       if (noche) { bokeh(g, 40, '#ffd36b', '#ff7ad9', 9); luzSol = 0.6; hemiA = '#5266c8'; } else luzSol = 2; niebla = [noche ? '#1b2250' : '#d9ecff', 15, 45]; break;
     }
-    case 'oceano': case 'oceano_noche': {
-      const noche = nombre === 'oceano_noche';
-      fondo = noche ? cieloGrad('#02040f', '#1b2a5a') : cieloGrad('#4aa8ff', '#cfeeff');
-      const agua = new THREE.Mesh(new THREE.PlaneGeometry(80, 80, 60, 60), new THREE.MeshStandardMaterial({ color: noche ? '#0b2a4a' : '#1e88c8', roughness: 0.35, metalness: 0.1, flatShading: true }));
-      agua.rotation.x = -Math.PI / 2; agua.position.y = 0; add(agua); g.userData.agua = agua;
-      if (noche) { const l = crearProp('luna', {}); l.position.set(6, 12, -30); l.scale.setScalar(2.2); add(l); const r2 = rng(3); for (let i = 0; i < 200; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.06, 4, 3), new THREE.MeshBasicMaterial({ color: '#ffffff' })); s.position.set((r2() - 0.5) * 80, 5 + r2() * 30, -35); add(s); } luzSol = 0.9; hemiA = '#5a7bd6'; solCol = '#cfe0ff'; }
-      niebla = [noche ? '#0b1838' : '#cfeeff', 20, 60]; break;
+    case 'oceano': case 'oceano_noche': case 'oceano_tarde': case 'cubierta_noche': {
+      const cub = nombre === 'cubierta_noche';
+      const noche = nombre === 'oceano_noche' || cub, tarde = nombre === 'oceano_tarde';
+      const elev = noche ? 4 : tarde ? 5 : 22, azi = tarde ? 140 : 35;
+      const sunDir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - elev), THREE.MathUtils.degToRad(azi));
+      if (noche) {
+        fondo = cieloGrad('#01030c', '#16244f');
+        const l = crearProp('luna', {}); l.position.set(-14, 14, -60); l.scale.setScalar(3.2); add(l);
+        const r2 = rng(3); const sg = new THREE.BufferGeometry(); const pts = [];
+        for (let i = 0; i < 1400; i++) { const a = r2() * Math.PI * 2, b2 = 0.04 + r2() * 1.2; pts.push(Math.cos(a) * Math.cos(b2) * 150, Math.sin(b2) * 150, Math.sin(a) * Math.cos(b2) * 150); }
+        sg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); add(new THREE.Points(sg, new THREE.PointsMaterial({ color: '#ffffff', size: 0.9, sizeAttenuation: true, fog: false })));
+        luzSol = 0.7; hemiA = '#4a64b8'; hemiB = '#050814'; solCol = '#bcd0ff'; luzAmb = 0.55; solPos = [-8, 10, -6];
+      } else {
+        const sky = new Sky(); sky.scale.setScalar(1400); const u = sky.material.uniforms;
+        u.turbidity.value = tarde ? 6 : 4; u.rayleigh.value = tarde ? 2.6 : 1.2; u.mieCoefficient.value = 0.005; u.mieDirectionalG.value = 0.86; u.sunPosition.value.copy(sunDir); add(sky);
+        fondo = null; g.userData.expo = 0.5; luzAmb = 1.8; luzSol = tarde ? 4 : 4.6; solCol = tarde ? '#ffb070' : '#fff1dc'; hemiA = tarde ? '#ffc6a0' : '#cfe6ff'; hemiB = '#204060'; solPos = [sunDir.x * 20, Math.max(4, sunDir.y * 20), sunDir.z * 20];
+      }
+      const agua = new Water(new THREE.PlaneGeometry(3000, 3000), { textureWidth: 512, textureHeight: 512, waterNormals: AGUA_TEX, sunDirection: noche ? new THREE.Vector3(-0.3, 0.3, -1).normalize() : sunDir, sunColor: noche ? 0x8899cc : 0xffffff, waterColor: noche ? 0x020c1c : tarde ? 0x0a2a3a : 0x02304a, distortionScale: 3.2, fog: false });
+      agua.rotation.x = -Math.PI / 2; agua.position.y = 0.02; add(agua); g.userData.water = agua;
+      if (cub) {
+        agua.position.y = -7;
+        const tabla = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), new THREE.MeshStandardMaterial({ color: '#8a6a45', roughness: 0.8 })); tabla.rotation.x = -Math.PI / 2; tabla.position.set(0, 0, 4); tabla.receiveShadow = true; add(tabla);
+        for (let x = -20; x <= 20; x += 0.5) { const l = caja(0.02, 0.005, 16, '#5d4630'); l.position.set(x, 0.005, 4); add(l); }
+        const blanco = '#efeae0';
+        for (let x = -20; x <= 20; x += 1.2) { const p = caja(0.08, 1.1, 0.08, blanco); p.position.set(x, 0.55, -3.9); add(p); }
+        for (const y of [1.1, 0.7, 0.35]) { const r1 = caja(40, 0.06, 0.08, blanco); r1.position.set(0, y, -3.9); add(r1); }
+        for (const x of [-7, 0, 7]) { const f = caja(0.1, 3, 0.1, '#222'); f.position.set(x, 1.5, -3.2); add(f); const b = caja(0.32, 0.32, 0.32, '#ffe6a8', { e: '#ffcf70', ei: 2 }); b.position.set(x, 3.05, -3.2); add(b); const pl = new THREE.PointLight('#ffcf80', 10, 9, 1.4); pl.position.set(x, 2.9, -3); add(pl); }
+        const pared = caja(40, 3.5, 0.3, blanco); pared.position.set(0, 1.75, 12); add(pared);
+        luzAmb = 0.75; luzSol = 0.9;
+      }
+      niebla = null; break;
+    }
+    case 'fondo_mar': {
+      fondo = '#03182b'; niebla = ['#03182b', 6, 34];
+      const arena = suelo('#3d4a4f', 120); add(arena);
+      const r2 = rng(11); for (let i = 0; i < 40; i++) { const roca = esfera(0.3 + r2() * 0.8, '#2d3a40', {}, 7); roca.scale.y = 0.4; roca.position.set((r2() - 0.5) * 40, 0, -r2() * 30 + 6); add(roca); }
+      luzAmb = 0.7; luzSol = 0.6; solCol = '#6fb6ff'; hemiA = '#2f6f9f'; hemiB = '#020a12'; solPos = [2, 14, 3];
+      const foco = new THREE.SpotLight('#cfe8ff', 120, 40, 0.5, 0.6, 1.2); foco.position.set(6, 9, 10); foco.target.position.set(0, 0, -3); add(foco); add(foco.target);
+      break;
     }
     case 'desierto': case 'arena': {
       fondo = cieloGrad('#ffb46b', '#ffe8c2'); add(suelo('#e6c07a'));
@@ -468,7 +511,7 @@ function construirSet(nombre, sc) {
       niebla = ['#bdb3a2', 10, 40]; luzSol = 1.2; break;
     }
   }
-  return { g, fondo, niebla, luzAmb, luzSol, solCol, hemiA, hemiB, solPos };
+  return { g, fondo, niebla, luzAmb, luzSol, solCol, hemiA, hemiB, solPos, expo: g.userData.expo };
 }
 
 // ------------------------------------------------------------ partículas / efectos
@@ -538,9 +581,11 @@ function camaraEn(sc, t, dur, actores) {
   const base = sc.cam || 'medio';
   let cam = base;
   if (k > 0 && !sc.fijo) {
-    const ids = Object.keys(actores || {});
+    const ids = base.startsWith('barco') ? [] : Object.keys(actores || {});
     const pick = (i) => ids[(i + Math.floor(r() * 7)) % ids.length];
-    const pat = ids.length
+    const conBarco = mundo && mundo.props.some(o => o.userData.titanic);
+    const pat = base.startsWith('barco') && !ids.length ? (sc.tomas || 'lado,proa,aereo,agua,chimenea,popa,lejos,cubierta').split(',').map(x => 'barco:' + x)
+      : ids.length
       ? ['cara:A', 'general', 'tres:B', 'lateral', 'cerca:A', 'contrapicado', 'tres:A', 'orbita', 'cara:B', 'medio']
       : ['general', 'lateral', 'orbita', 'aereo', 'zoom', 'contrapicado', 'medio'];
     const off = Math.floor(r() * pat.length);
@@ -582,6 +627,25 @@ function camaraBase(c, t, dur, actores, k) {
     case 'contrapicado': pos = [Math.sin(t * 0.2) * 1, 0.6, 6.5 - p]; obj = [0, 2.8, 0]; break;
     case 'zoom': pos = [0, 2.4, 12 - p * 6]; obj = [0, 1.8, 0]; break;
     case 'cielo': pos = [0, 2, 8]; obj = [0, 2 + p * 6, -4]; break;
+    case 'barco': {
+      const B = mundo && mundo.props.find(o => o.userData.titanic);
+      if (!B) { pos = [0, 3, 16]; obj = [0, 2, 0]; break; }
+      const L = (x, y, z) => { const v = B.localToWorld(new THREE.Vector3(x, y, z)); return [v.x, v.y, v.z]; };
+      const sg = (k % 2) ? 1 : -1;
+      switch (quien || 'lado') {
+        case 'lado': pos = L(2 - p * 3, 2.4, 21); obj = L(0, 1.8, 0); break;
+        case 'proa': pos = L(14 - p * 2, 1.3, 7.5); obj = L(3, 2.2, 0); break;
+        case 'popa': pos = L(-14 + p, 4, 8.5); obj = L(-1.5, 2, 0); break;
+        case 'aereo': pos = L(5 - p * 3, 15, 11); obj = L(0, 0.8, 0); break;
+        case 'agua': pos = L(9 - p * 3, 0.4, 11); obj = L(0.5, 2.6, 0); break;
+        case 'lejos': pos = L(-5 + p * 3, 3, 36); obj = L(0, 2.2, 0); break;
+        case 'chimenea': pos = L(2.6 - p * 1.5, 5.6, 3.2 * sg); obj = L(0.4, 3.4, 0); break;
+        case 'cubierta': pos = L(5.2 - p * 2.5, 2.35, 0.95); obj = L(-2, 2.2, 0.2); break;
+        case 'popa_cae': { const T = B.userData.titanic; const v = new THREE.Vector3(); T.popa.localToWorld(v.set(-3, 1.5, 0)); pos = L(-2 + p * 2, 2.2, 14); obj = [v.x, v.y, v.z]; break; }
+        default: pos = L(2, 2.5, 14); obj = L(0, 2, 0);
+      }
+      break;
+    }
     case 'medio': default: pos = [Math.sin(t * 0.22) * 1.2, 2.6, 8.4 - p * 1.4]; obj = [0, 1.7, 0];
   }
   return { pos, obj };
@@ -735,6 +799,7 @@ function montarEscena(i) {
   const set = construirSet(sc.set || 'estudio', sc);
   root.add(set.g);
   scene.background = typeof set.fondo === 'string' ? col(set.fondo) : set.fondo;
+  renderer.toneMappingExposure = set.expo || 1.05;
   scene.fog = set.niebla ? new THREE.Fog(set.niebla[0], set.niebla[1], set.niebla[2]) : null;
   const hemi = new THREE.HemisphereLight(set.hemiA, set.hemiB, set.luzAmb); root.add(hemi);
   const sol = new THREE.DirectionalLight(set.solCol, set.luzSol); sol.position.set(...set.solPos); sol.castShadow = true;
@@ -776,6 +841,7 @@ function animarProp(o, t, dur) {
 function animarProp0(o, t, dur) {
   const d = o.userData.def, b = o.userData.base; const anim = d.anim || ''; const t0 = d.ini || 0; const tau = t - t0;
   o.position.copy(b); o.visible = true;
+  if (o.userData.titanic && anim !== 'parte' && anim !== 'restos') { hundirTitanic(o, 0, t); lucesTitanic(o, d.luces === undefined ? 1 : +d.luces); if (d.inclina) { o.userData.titanic.proa.rotation.z = o.userData.titanic.popa.rotation.z = 0; o.rotation.z = -d.inclina * Math.PI / 180; } }
   if (tau < 0 && anim) { if (['aparece', 'cae', 'crece'].includes(anim)) { o.visible = false; return; } }
   if (d.ini !== undefined && tau < 0) { o.visible = false; return; }
   const tt = Math.max(0, tau);
@@ -789,6 +855,8 @@ function animarProp0(o, t, dur) {
     case 'gira': o.rotation.y = t * 0.8; break;
     case 'late': o.scale.setScalar(s0 * (1 + 0.12 * Math.abs(Math.sin(t * 3.2)))); o.rotation.y = Math.sin(t) * 0.3; break;
     case 'navega': o.position.x = b.x + tt * (d.vel || 0.6) * 0.25; o.position.y = b.y + Math.sin(t * 1.3) * 0.12; o.rotation.z = Math.sin(t * 1.1) * 0.03; break;
+    case 'restos': { const T = o.userData.titanic; lucesTitanic(o, 0); if (!o.userData.oxido) { o.userData.oxido = true; const vistos = new Set(); o.traverse(m => { if (m.material && m.material.color && !vistos.has(m.material)) { vistos.add(m.material); m.material.color.multiply(new THREE.Color('#9a7560')); m.material.roughness = 1; } }); } T.proa.position.set(0, -0.55, 0); T.proa.rotation.set(0, 0, 0.04); T.popa.position.set(-2.2, -0.7, 2.4); T.popa.rotation.set(0.12, 0.55, -0.1); T.popa.scale.set(1, 0.75, 1.1); break; }
+    case 'parte': { lucesTitanic(o, 1); hundirTitanic(o, clamp(tt / Math.max(1, (d.durh || dur - t0 - 0.3))), t); o.position.x = b.x; break; }
     case 'hunde': { const k = easeIO(tt / Math.max(1, dur - t0 - 0.5)); o.rotation.z = 0.5 * k + Math.sin(t) * 0.02; o.position.y = b.y - 4.5 * k * k; o.position.x = b.x + 0.5 * k; break; }
     case 'choca': { o.position.x = b.x + Math.min(tt, 2.5) * 1.2; if (tt > 2.5) { o.rotation.z = Math.sin((tt - 2.5) * 20) * 0.04 * Math.exp(-(tt - 2.5) * 2); } break; }
     case 'despega': { const k = Math.max(0, tt); o.position.y = b.y + Math.pow(k, 2) * 0.9; o.position.x = b.x + Math.sin(t * 30) * 0.03 * (k < 1 ? 1 : 0.3); break; }
@@ -813,7 +881,13 @@ export async function iniciar(data, ancho, alto) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+  camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 2500);
+  AGUA_TEX = await new THREE.TextureLoader().loadAsync('tex/waternormals.jpg'); AGUA_TEX.wrapS = AGUA_TEX.wrapT = THREE.RepeatWrapping;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.3;
+  composer = new EffectComposer(renderer); composer.setPixelRatio(1); composer.setSize(W, H);
+  composer.addPass(new RenderPass(scene, camera));
+  bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.4, 0.4, 0.9); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
   out2d = document.getElementById('salida'); out2d.width = W; out2d.height = H; ctx = out2d.getContext('2d');
   // grupos de subtítulos
   for (const sc of DATA.escenas) sc._grupos = agrupar(sc.palabras || []);
@@ -846,6 +920,7 @@ export function renderFrame(tg) {
   mundo.multitud.forEach((p, k) => { posar(p, { accion: sc.multitudAccion || 'quieto', tau: t + k * 0.13, expr: sc.multitudExpr }, t, tg + k, 0); });
   mundo.props.forEach(o => animarProp(o, t, sc.dur));
   mundo.fx.forEach(f => animarFX(f, t));
+  if (mundo.set.g.userData.water) mundo.set.g.userData.water.material.uniforms.time.value = tg * 0.6;
   if (mundo.set.g.userData.agua) { const a = mundo.set.g.userData.agua; const pos = a.geometry.attributes.position; for (let k = 0; k < pos.count; k++) { const x = pos.getX(k), y = pos.getY(k); pos.setZ(k, Math.sin(x * 0.35 + t * 1.6) * 0.18 + Math.cos(y * 0.3 + t * 1.2) * 0.15); } pos.needsUpdate = true; a.geometry.computeVertexNormals(); }
   if (mundo.set.g.userData.bokeh) mundo.set.g.userData.bokeh.forEach(m => { m.material.opacity = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(tg * 0.8 + m.userData.fase)); m.position.y += 0; });
   if (mundo.set.g.userData.alarma) mundo.set.g.userData.alarma.intensity = 20 + 30 * (0.5 + 0.5 * Math.sin(t * 6));
@@ -860,7 +935,7 @@ export function renderFrame(tg) {
   camera.position.set(cm.pos[0] + Math.sin(t * 37) * shake, cm.pos[1] + Math.cos(t * 41) * shake, cm.pos[2]);
   camera.lookAt(cm.obj[0], cm.obj[1], cm.obj[2]);
   if (mundo_relleno) { mundo_relleno.position.copy(camera.position).add(new THREE.Vector3(1.5, 2, 0)); mundo_relleno.target.position.set(cm.obj[0], cm.obj[1], cm.obj[2]); mundo_relleno.target.updateMatrixWorld(); }
-  renderer.render(scene, camera);
+  composer.render();
   // composición 2D
   ctx.drawImage(glCanvas, 0, 0);
   if (DATA.vivo) {

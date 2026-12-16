@@ -2,111 +2,223 @@ titulo: Titanic: la noche que el mundo cambió
 corto: TITANIC
 musica: misterio
 acento: #7fd6ff
+tempo: 1.12
+vivo: si
+plano: 2.0
 personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
 personaje C: piel=#f1c27d | ropa=#1b2a4a | estilo=canoso | barba=#eeeeee | pantalon=#1b2a4a
+personaje F: piel=#e0ac69 | ropa=#2c3e50 | estilo=gorra | gorra=#1b2a4a | pantalon=#2c3e50
+personaje K: piel=#ffdbac | ropa=#ecf0f1 | estilo=corto | pelo=#6b4a2a | pantalon=#2c3e50
+personaje A: piel=#f1c27d | ropa=#34495e | estilo=corto | pelo=#6b4a2a | pantalon=#2c3e50 | barba=#6b4a2a
 personaje R: piel=#ffdbac | ropa=#6b1f3a | estilo=largo | pelo=#b5562c | vestido=si
 personaje J: piel=#f1c27d | ropa=#8d6e63 | estilo=gorra | gorra=#5d4037 | pantalon=#4e342e
-personaje F: piel=#e0ac69 | ropa=#2c3e50 | estilo=corto | pelo=#3b2a1a | pantalon=#2c3e50
-personaje A: piel=#f1c27d | ropa=#34495e | estilo=corto | pelo=#6b4a2a | pantalon=#2c3e50 | barba=#6b4a2a
-personaje K: piel=#ffdbac | ropa=#ecf0f1 | estilo=calvo | pantalon=#ecf0f1
+personaje P: piel=#f1c27d | ropa=#ecf0f1 | estilo=calvo | pantalon=#ecf0f1
+personaje M: piel=#e0ac69 | ropa=#111111 | estilo=corto | pelo=#111111 | pantalon=#111111
 
-== set=oceano | cam=cara:N | card=Titanic · la noche que cambió el mundo
-> N habla 0,0
-+ barco 3,0,-8 navega vel=0.4
-En abril de 1912, el barco más grande y lujoso jamás construido salió en su primer viaje. Cuatro días después descansaba en el fondo del océano Atlántico. Esta es la historia completa del Titanic, con los detalles que casi nunca se cuentan.
+# 0 · gancho
+== set=oceano_noche | cam=barco:lado | tomas=popa_cae,agua,lejos
++ titanic 0,0,-4 parte durh=30
+! INSUMERGIBLE @~insumergible dur=1.4
+* ⏱️ @~tres pos=arribader txt=2h 40min dur=1.8
+! ¿EVITABLE? @~evitarse color=#ff5a5a dur=1.6
+En abril de mil novecientos doce, el barco que llamaban insumergible desapareció en menos de tres horas. Y casi todo pudo evitarse.
 
-== set=oceano | cam=general | card=10 de abril de 1912 · Southampton | fx=confeti
-> R saluda -2,1
-> J saluda -0.5,1.5
-+ barco -2,0,-5 navega vel=0.5 escala=1.1
-El 10 de abril de 1912, el Titanic zarpó de Southampton, en Inglaterra, rumbo a Nueva York. A bordo viajaban millonarios, familias de clase media y cientos de emigrantes que soñaban con empezar una vida nueva en América.
+# 1 · el barco
+== set=oceano | cam=barco:lado | tomas=aereo,chimenea,proa,lejos
++ titanic 0,0,-4 navega vel=0.6 rot=-15
+! 269 METROS @~doscientos dur=1.6
+* ⚽ @~fútbol pos=arribaizq anim=fila n=3 txt=×2,5 dur=2
+Era el Titanic. Doscientos sesenta y nueve metros de largo. Más que dos campos de fútbol y medio.
 
-== set=palacio | cam=orbita | card=Un hotel flotante | num=269 metros | sub=de largo, como un edificio de 11 pisos acostado
+# 2 · los pasajeros
+== set=calle_antigua | cam=general | multitud=24 | fx=confeti
+> R saluda -1.5,1.5
+> J saluda 1.5,1.5
+! 2.224 PERSONAS @~dos dur=1.5
+* 💎 @~millonarios pos=izq dur=1.4
+* 👨‍👩‍👧 @~familias pos=der dur=1.4
+* 🗽 @~américa pos=arriba anim=sacude dur=1.6
+A bordo viajaban unas dos mil doscientas personas. Millonarios, familias y emigrantes que soñaban con América.
+
+# 3 · lujo
+== set=palacio | cam=orbita
 > R baila -1,0
 > J baila 1,0
-El barco medía doscientos sesenta y nueve metros de largo. Era como un edificio de once pisos acostado sobre el agua. Tenía piscina, gimnasio, baños turcos, una cancha de squash y restaurantes que competían con los mejores hoteles de Londres.
+* 🏊 @~piscina pos=arribaizq dur=1.3
+* 🏋️ @~gimnasio pos=arribader dur=1.3
+* 🍾 @~restaurantes pos=izq dur=1.4
+* 💰 @~primera anim=lluvia n=14 dur=2.2
+! AÑOS DE SUELDO @~años color=#ffd23f dur=1.5
+Tenía piscina, gimnasio y restaurantes de lujo. Un pasaje de primera costaba lo que un obrero ganaba en años.
 
-== set=estudio | cam=general | card=A bordo | num=2.224 | sub=pasajeros y tripulantes | multitud=26
-> R habla -1.3,1
-> J habla 1.3,1
-En total viajaban unas dos mil doscientas personas. Un pasaje de primera clase podía costar lo que un trabajador ganaba en varios años. En tercera clase, en cambio, muchas familias habían vendido todo lo que tenían para pagar el boleto.
+# 4 · la llave
+== set=calle_antigua | cam=cerca:F
+> F habla 0,0
+> F sorprendido @~llave
+* 🔑 @~llave pos=der anim=sacude dur=2
+* 🔭 @~binoculares pos=izq txt=SIN BINOCULARES dur=2
+! UNA LLAVE @~bolsillo dur=1.4
+Pero antes de zarpar, un oficial se bajó del barco con la llave de los binoculares en el bolsillo.
 
-== set=oficina | cam=medio | card=Mito · insumergible | panel=¿Insumergible?
-> N piensa 0,0
-+ cartel -1.5,0,-1.5 texto=16 compartimentos escala=0.5
-Seguro escuchaste que lo llamaban insumergible. Pero la naviera nunca lo prometió así. La publicidad decía que estaba diseñado para ser prácticamente insumergible, gracias a dieciséis compartimentos estancos. Fueron los periódicos los que convirtieron esa frase en una leyenda.
-
-== set=calle_antigua | cam=cerca:F | card=La llave · que faltó | fx=chispas
-> F sorprendido 0,0
-> F piensa @50%
-Ahora viene un detalle increíble. Un oficial llamado David Blair fue retirado de la tripulación a último momento. Al bajarse del barco, se llevó por error la llave del armario donde estaban los binoculares. Durante todo el viaje, los vigías tuvieron que mirar el mar a simple vista.
-
-== set=bunker | cam=medio | card=14 de abril · avisos de hielo | pantalla=HIELO
+# 5 · avisos de hielo
+== set=bunker | cam=medio | pantalla=HIELO
 > K escribe 0,0.6
-> K inquieto @60%
+> K inquieto @~muchos
 + mesa 0,0,0.8 escala=0.7
-El domingo 14 de abril, el Titanic recibió varios mensajes por radio de otros barcos. Todos decían lo mismo: había hielo en la ruta. Algunos avisos llegaron al puente de mando. Otros se quedaron en la sala de radio, porque los operadores estaban ocupados enviando mensajes privados de los pasajeros.
+* 📡 @~radio pos=arriba dur=1.4
+* 🧊 @~seis anim=fila n=6 pos=arriba dur=2.2
+! 6 AVISOS @~seis color=#7fd6ff dur=1.4
+* ❌ @~nunca pos=der txt=CAPITÁN dur=1.8
+Ese día llegaron por radio seis avisos de hielo. Muchos nunca llegaron al capitán.
 
-== set=oceano_noche | cam=general | card=23:40 · ¡Iceberg justo delante! | sacudida=70% | flash=70%
-> F señala -2.5,2
-> F asustado @55%
-+ iceberg 2,0,-3 escala=1.4
-+ barco -6,0,-5 choca
-A las once y cuarenta de la noche, el vigía Frederick Fleet vio una sombra enorme frente al barco. Tocó la campana tres veces y gritó: iceberg justo delante. El oficial ordenó girar, pero el barco era demasiado grande. Unos treinta y siete segundos después, el costado del Titanic rozó el hielo.
+# 6 · mar de espejo
+== set=oceano_noche | cam=barco:agua | tomas=lejos,lado,aereo
++ titanic -1,0,-4 navega vel=0.4 rot=-10
++ iceberg 9,0,-8 escala=1.2
+* 🌑 @~noche pos=arribaizq dur=1.6
+* 🪞 @~espejo pos=arribader dur=1.6
+* 🧊 @~hielo pos=centro anim=sacude txt=INVISIBLE dur=1.8
+La noche del catorce de abril el mar estaba plano como un espejo. Sin olas, el hielo era casi invisible.
 
-== set=oceano_noche | cam=lateral | card=Un golpe · casi invisible
-> J salta -1,0.5
-> R sorprendido 1,0.5
-+ barco 0,0,-4
-+ iceberg 4,0,-6
-Muchos pasajeros ni siquiera sintieron el golpe. Algunos dijeron que fue como un pequeño temblor, e incluso hubo quienes jugaron con trozos de hielo que cayeron en la cubierta. Pero bajo el agua, el iceberg había abierto grietas a lo largo de cinco compartimentos. El barco solo podía mantenerse a flote con cuatro.
+# 7 · el vigía
+== set=cubierta_noche | cam=cara:F | sacudida=~justo
+> F inquieto 0,0
+> F asustado @~sombra
+> F señala @~iceberg
+* 🔔 @~gigante pos=der anim=sacude txt=×3 dur=1.6
+! ¡ICEBERG! @~iceberg color=#7fd6ff dur=1.6
+A las once y cuarenta, el vigía Frederick Fleet vio una sombra gigante. Iceberg, justo delante.
 
-== set=oficina | cam=medio | card=Una o dos horas · el cálculo fatal | panel=1 a 2 horas
-> A habla -1.2,0
-> C triste 1.2,0
-+ mesa 0,0,0.5 escala=0.8
-Thomas Andrews, el arquitecto que había diseñado el barco, revisó los daños. Hizo sus cálculos y le dijo al capitán Edward Smith que el Titanic se hundiría en una o dos horas. No había nada que hacer.
+# 8 · el choque
+== set=oceano_noche | cam=barco:proa | tomas=agua,lado | sacudida=~rasgó | flash=~rasgó
++ titanic -2,0,-4 navega vel=0.9 rot=-25
++ iceberg 5.5,0,-3.5 escala=1.1
+! 37 SEGUNDOS @~treinta dur=1.5
+! ¡CRASH! @~rasgó color=#ff5a5a dur=1.2
+El barco giró, pero era tarde. Treinta y siete segundos después, el hielo rasgó el costado.
 
-== set=oceano_noche | cam=general | card=Botes salvavidas · solo 20 | num=1.178 | sub=lugares para más de 2.200 personas
-> R asustado -1.5,0.5
-> J asustado 1.5,0.5
-+ lancha -3,0,-2 escala=1.2
-+ lancha 3,0,-3 escala=1.2
-Y aquí está la parte más dura. El Titanic llevaba solo veinte botes salvavidas, con lugar para unas mil ciento setenta y ocho personas, menos de la mitad de los que estaban a bordo. Y la ley de la época lo permitía, porque las normas se basaban en el peso del barco y no en la cantidad de personas.
+# 9 · nadie lo sintió
+== set=cubierta_noche | cam=medio | fx=nieve
+> J celebra -1.2,1
+> R aplaude 1.2,1
+> J salta @~fútbol
+* 😴 @~sintieron pos=arribaizq dur=1.4
+* ⚽ @~fútbol pos=centro anim=sacude dur=1.8
+* 🧊 @~hielo anim=lluvia n=12 dur=2
+Muchos pasajeros casi no lo sintieron. Algunos hasta jugaron fútbol con los trozos de hielo en la cubierta.
 
-== set=habitacion | cam=medio | card=El Californian · tan cerca
-> K duerme 0,0
-+ cama 0,0,0
-+ reloj -1.6,3.2,-1 reloj
-Mientras tanto, los operadores de radio enviaban pedidos de auxilio sin parar. Un barco llamado Californian estaba relativamente cerca, pero su operador se había ido a dormir y había apagado la radio. Su tripulación incluso vio cohetes blancos en el cielo, pero no entendió que eran señales de emergencia.
+# 10 · las cuentas
+== set=oficina | cam=cerca:A | pizarra=5 compartimentos
+> A piensa 0,0
+> A asustado @~hundir
+> C sorprendido 2,0.5
+* 🧮 @~cuentas pos=izq dur=1.4
+* 💧 @~cinco anim=lluvia n=14 dur=2.2
+! SE HUNDE @~hundir color=#ff5a5a dur=1.4
+* ⏳ @~hora pos=der txt=1h 30min dur=2
+El ingeniero Thomas Andrews hizo las cuentas: cinco compartimentos inundados. El barco se iba a hundir en hora y media.
 
-== set=palacio | cam=orbita | card=La orquesta · tocó hasta el final | fx=notas
-> K reza -1.5,0
-> J reza 0,0
-> F reza 1.5,0
-Uno de los momentos más recordados es el de la orquesta. Ocho músicos tocaron para calmar a los pasajeros mientras el barco se inclinaba. Ninguno de ellos sobrevivió. Testigos contaron que siguieron tocando hasta casi el final.
+# 11 · los botes
+== set=cubierta_noche | cam=general
+> C habla 0,0.5
+> C triste @~mitad
++ bote -3,0,1 escala=1.6 ini=~botes
++ bote 3,0,1 escala=1.6 ini=~botes
+! 20 BOTES @~botes dur=1.4
+* 👥 @~mitad anim=explota n=14 dur=2
+! LA MITAD @~mitad color=#ff5a5a dur=1.5
+Y aquí viene lo peor. Solo había botes para la mitad de las personas.
 
-== set=oceano_noche | cam=general | card=2:20 · El hundimiento | sacudida=40% | fx=burbujas
-+ barco 0,0,-4 hunde escala=1.2
-A las dos y veinte de la madrugada del 15 de abril, el Titanic se partió en dos y desapareció bajo el agua. El mar estaba en calma, como un espejo, y el agua estaba a unos dos grados bajo cero. La mayoría de quienes cayeron al mar murieron por el frío, en cuestión de minutos.
+# 12 · el bote casi vacío
+== set=oceano_noche | cam=barco:agua | tomas=lado,popa
++ titanic 0,0,-6 parte durh=200
++ bote 3,0,2 escala=1.4 navega vel=0.4
+! 28 DE 65 @~veintiocho dur=1.8
+* 🪑 @~vacío pos=arribader anim=fila n=4 txt=VACÍOS dur=2
+El primer bote bajó casi vacío. Veintiocho personas en un bote para sesenta y cinco.
 
-== set=oceano_noche | cam=medio | card=Quién vivió · y quién no | num=1.500 | sub=personas murieron · unas 710 sobrevivieron
-> R triste -1.2,0
-> J llora 1.2,0
-+ lancha 0,0,-2
-Murieron más de mil quinientas personas y sobrevivieron unas setecientas diez. Si eras mujer de primera clase, tus posibilidades de salvarte eran altísimas. Si eras hombre de tercera clase, casi no tenías opciones. El naufragio mostró cómo la clase social decidía quién vivía y quién no.
+# 13 · el Californian
+== set=bunker | cam=medio | pantalla=SOS
+> K duerme 0,0.6
++ mesa 0,0,0.8 escala=0.7
+* 🚢 @~barco pos=arribaizq txt=CALIFORNIAN dur=2
+* 📏 @~kilómetros pos=arribader txt=menos de 20 km dur=2
+* 💤 @~dormir anim=lluvia n=10 dur=2.2
+! APAGADO @~dormir color=#ff5a5a dur=1.4
+A menos de veinte kilómetros había otro barco. Su operador de radio apagó el aparato y se fue a dormir.
 
-== set=oceano | cam=lateral | card=El Carpathia · al rescate | fx=chispas
-> C celebra 0,1
-+ barco -3,0,-5 navega vel=1
-+ lancha 2,0,-2
-Cerca de las cuatro de la mañana llegó el Carpathia. Su capitán, Arthur Rostron, había navegado a toda velocidad entre los icebergs, arriesgando su propio barco. Rescató a los sobrevivientes de los botes y los llevó a Nueva York. Después de la tragedia, todos los barcos tuvieron que llevar botes para todos.
+# 14 · la orquesta
+== set=cubierta_noche | cam=orbita | fx=notas
+> M baila -1.5,0.5
+> J habla 1.5,0.5
+* 🎻 @~orquesta pos=izq anim=sacude dur=2
+* 🎶 @~tocando anim=orbita n=6 dur=2.4
+! NINGUNO SOBREVIVIÓ @~ninguno color=#ff5a5a dur=1.8
+Mientras tanto, la orquesta siguió tocando para calmar a la gente. Ninguno de los músicos sobrevivió.
 
-== set=oceano_noche | cam=aereo | card=1985 · El hallazgo | num=3.800 metros | sub=de profundidad | fx=burbujas
-> N señala 0,1
-+ barco 0,0,-3 hunde
-Durante setenta y tres años nadie supo exactamente dónde estaba. En 1985, el explorador Robert Ballard encontró los restos a casi cuatro kilómetros de profundidad. Hoy, unas bacterias se están comiendo el hierro del casco, y algún día el Titanic podría desaparecer por completo.
+# 15 · se parte en dos
+== set=oceano_noche | cam=barco:lado | tomas=popa_cae,agua,popa_cae,lejos,popa_cae
++ titanic 0,0,-4 parte durh=13.5
+! 2:17 AM @~dos dur=1.3
+* 💡 @~luces pos=arribader anim=sacude dur=1.5
+! SE PARTE @~partió color=#ff5a5a dur=1.5
+! 2:20 AM @~desapareció dur=1.4
+A las dos y diecisiete, la popa se levantó hacia el cielo. Las luces se apagaron. Con un estruendo, el barco se partió en dos y desapareció bajo el agua.
 
-== set=oceano | cam=cara:N | card=Sígueme · para más historias
+# 16 · el frío
+== set=oceano_noche | cam=barco:agua | tomas=lejos,aereo | fx=nieve
++ bote -2,0,-2 escala=1.4 navega vel=0.2
++ bote 3,0,-6 escala=1.4 navega vel=0.3
+! -2 °C @~grados color=#7fd6ff dur=1.6
+* 🥶 @~frío pos=centro anim=sacude dur=1.8
+* ⏱️ @~minutos pos=arribader txt=MINUTOS dur=1.6
+El agua estaba a dos grados bajo cero. La mayoría no murió ahogada, sino de frío, en minutos.
+
+# 17 · el panadero
+== set=cubierta_noche | cam=cara:P
+> P habla 0,0
+> P baila @~whisky
+* 👨‍🍳 @~panadero pos=izq dur=1.6
+* ⏳ @~horas pos=der txt=+2 HORAS dur=1.8
+* 🥃 @~whisky anim=lluvia n=10 dur=2.2
+Pero el panadero Charles Joughin aguantó más de dos horas en el agua helada. Su secreto, decía, fue mucho whisky.
+
+# 18 · el rescate
+== set=oceano_tarde | cam=general | tomas=agua,lejos
++ barco 6,0,-12 navega vel=0.3 escala=1.4
++ bote -3,0,-2 escala=1.4 navega vel=0.3
++ bote 1,0,-4 escala=1.4 navega vel=0.3
+! 705 SALVADOS @~setecientas color=#5dff9a dur=1.6
+! +1.500 MUERTOS @~mil color=#ff5a5a dur=2
+Al amanecer llegó el barco Carpathia y rescató a unas setecientas personas. Más de mil quinientas nunca volvieron.
+
+# 19 · el hallazgo
+== set=fondo_mar | cam=barco:lado | tomas=aereo,proa,popa,lejos | fx=burbujas
++ titanic 0,0,-3 restos
+! 73 AÑOS @~setenta dur=1.4
+* 🔦 @~encontraron pos=arribader dur=1.6
+! 3.800 METROS @~cuatro color=#7fd6ff dur=1.8
+Durante setenta y tres años nadie supo dónde estaba. En mil novecientos ochenta y cinco lo encontraron a casi cuatro kilómetros de profundidad.
+
+# 20 · la bacteria
+== set=fondo_mar | cam=barco:chimenea | tomas=proa,aereo,lado | fx=burbujas
++ titanic 0,0,-3 restos
+* 🦠 @~bacteria anim=lluvia n=16 dur=2.4
+* 🍽️ @~comiendo pos=arribader dur=1.6
+! ¿DESAPARECERÁ? @~desaparecer color=#ffd23f dur=1.8
+Hoy una bacteria se está comiendo el hierro del barco. Algunos científicos creen que podría desaparecer en pocas décadas.
+
+# 21 · el Titan
+== set=fondo_mar | cam=barco:lejos | tomas=aereo,lado | flash=~implotó | sacudida=~implotó
++ titanic 0,0,-3 restos
+* 🧑‍🚀 @~cinco anim=fila n=5 pos=arriba dur=2
+! IMPLOSIÓN @~implotó color=#ff5a5a dur=1.6
+Y en dos mil veintitrés, el submarino Titan implotó intentando visitarlo. Sus cinco tripulantes murieron al instante.
+
+# 22 · cierre
+== set=estudio | cam=cara:N | fx=estrellas
 > N habla 0,0
-Más de cien años después, el Titanic sigue siendo una advertencia: la confianza excesiva puede ser más peligrosa que cualquier iceberg. Si te gustó esta historia, compártela y sígueme para la próxima.
+> N señala @~sígueme
+* 🧩 @~muchos anim=explota n=10 dur=2
+! SÍGUEME @~sígueme color=#7fd6ff dur=1.6
+El Titanic no se hundió por un solo error, sino por muchos pequeños. Sígueme para más historias que casi nadie cuenta.
