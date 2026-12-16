@@ -1,0 +1,58 @@
+titulo: La Peste Negra: la pandemia que cambió Europa
+corto: Peste Negra
+paleta: sangre
+musica: misterio
+
+[titulo | La Peste Negra | La pandemia que cambió el mundo]
+A mediados del siglo catorce, una enfermedad misteriosa recorrió Asia, Europa y el norte de África. En pocos años mató a millones de personas. Nadie sabía qué la causaba ni cómo detenerla. La llamaron la gran mortandad. Hoy la conocemos como la Peste Negra.
+
+[globo | 45.0 | 35.4 | Caffa, mar Negro]
+Una de las historias más famosas sobre su llegada a Europa empieza en Caffa, una ciudad comercial en la península de Crimea, junto al mar Negro. En 1346, un ejército mongol la tenía sitiada. Pero dentro del ejército comenzó a propagarse una enfermedad terrible.
+
+[icono | calavera | Cadáveres catapultados]
+Según un cronista italiano de la época, los mongoles, debilitados por la enfermedad, lanzaron cadáveres de sus propios soldados por encima de las murallas con catapultas, para contagiar a la ciudad. Los historiadores debaten si esto ocurrió exactamente así, pero es uno de los primeros relatos de algo parecido a una guerra biológica.
+
+[ruta | El camino de la peste | Caffa@45.0,35.4 > Constantinopla@41.0,29.0 > Mesina@38.2,15.5 > Marsella@43.3,5.4]
+Los comerciantes que huyeron de Caffa subieron a sus barcos. Y con ellos viajaron pulgas, ratas y personas enfermas. En 1347, unos barcos llegaron al puerto de Mesina, en Sicilia. A partir de ahí, la peste se extendió por toda Europa siguiendo las rutas del comercio.
+
+[icono | virus | Yersinia pestis]
+Hoy sabemos que la causante fue una bacteria llamada Yersinia pestis. Durante mucho tiempo se culpó solo a las ratas, pero las investigaciones modernas creen que las pulgas y los piojos de las propias personas también tuvieron un papel enorme en el contagio.
+
+[lista | Las formas de la peste | Bubónica: ganglios hinchados | Neumónica: afecta los pulmones | Septicémica: infecta la sangre]
+La enfermedad tenía varias formas. La más común era la bubónica, que hinchaba los ganglios del cuello, las axilas y la ingle, formando bultos negros llamados bubones. La forma pulmonar era todavía peor: se contagiaba al toser y casi siempre era mortal en pocos días.
+
+[puntos | 40 | 100 | Hasta la mitad de Europa murió]
+Las cifras son escalofriantes. Se calcula que murió entre un tercio y la mitad de toda la población de Europa en apenas unos años. En algunas ciudades, como Florencia, murió más de la mitad de sus habitantes. Pueblos enteros quedaron vacíos.
+
+[icono | libro | El Decamerón]
+El escritor italiano Giovanni Boccaccio vivió la peste en Florencia. En su libro, el Decamerón, cuenta la historia de diez jóvenes que huyen de la ciudad a una casa en el campo y, para pasar el tiempo, se cuentan cien historias. Su descripción de la ciudad enferma es una de las más impactantes de la época.
+
+[icono | ojo | Lo que creían en esa época]
+Como nadie entendía la enfermedad, aparecieron todo tipo de explicaciones. Algunos médicos culpaban a una mala alineación de los planetas. Otros hablaban de aire contaminado, al que llamaban miasma. Muchos creían que era un castigo divino.
+
+[icono | espada | Miedo y persecución]
+El miedo trajo también lo peor del ser humano. En muchos lugares se culpó injustamente a las comunidades judías de envenenar los pozos. En ciudades como Estrasburgo hubo terribles masacres. Fue uno de los capítulos más oscuros de toda la epidemia.
+
+[mito | Los médicos de la peste negra usaban máscaras de pájaro | Ese traje apareció unos 300 años después, en el siglo XVII]
+Ahora, un mito muy popular. Seguro imaginas a los médicos de la peste con esa máscara en forma de pico de pájaro. Pero ese traje no existía durante la Peste Negra. Apareció en el siglo diecisiete, en brotes posteriores. El pico se llenaba de hierbas aromáticas para combatir el supuesto aire malo.
+
+[reloj | 40 | días de aislamiento]
+De esta época nos quedó una palabra que todos aprendimos recientemente: cuarentena. En algunas ciudades del Mediterráneo, los barcos que llegaban debían esperar aislados antes de desembarcar. Primero fueron treinta días, y luego cuarenta. En italiano, cuarenta días se dice quaranta giorni.
+
+[mito | La canción infantil del corro habla de la peste | Los expertos no encuentran ninguna prueba de esa relación]
+Otro mito: en inglés existe una canción infantil que, según se dice, habla de los síntomas de la peste. Pero los estudiosos del folclore no encuentran ninguna prueba. La canción aparece por escrito siglos después, y esa interpretación surgió recién en el siglo veinte.
+
+[barras | Salarios en Inglaterra (aprox.) | Antes de la peste:100 | Décadas después:160]
+Y aquí viene algo sorprendente. Después de la peste faltaban trabajadores por todas partes. Los campesinos que sobrevivieron pudieron exigir mejores salarios y condiciones. En muchas regiones, los sueldos subieron y el sistema feudal empezó a debilitarse.
+
+[icono | bombilla | Un mundo nuevo]
+Algunos historiadores creen que esa sacudida ayudó a abrir paso a cambios enormes en Europa: nuevas ideas, nuevas formas de trabajo y, con el tiempo, el Renacimiento. De una tragedia inmensa surgió, lentamente, un mundo diferente.
+
+[icono | dna | La huella en nuestro ADN]
+Incluso hoy llevamos su huella. Un estudio de 2022 analizó ADN de personas que vivieron antes y después de la peste. Descubrió que algunas variantes genéticas que ayudaban a sobrevivir a la enfermedad se volvieron más comunes, y que todavía influyen en nuestro sistema inmunológico.
+
+[icono | virus | La peste todavía existe]
+La peste no ha desaparecido. Cada año hay algunos casos en distintas partes del mundo, también en el oeste de Estados Unidos. La gran diferencia es que hoy se puede curar con antibióticos si se trata a tiempo.
+
+[final | Una pandemia que transformó la historia | Sígueme para más historias]
+La Peste Negra nos recuerda lo frágiles que somos, pero también lo mucho que una sociedad puede transformarse después de una crisis. Si te gustó esta historia, compártela y sígueme para la próxima.

@@ -1,0 +1,55 @@
+titulo: La Gran Muralla China: mitos y verdades
+corto: Gran Muralla
+paleta: piedra
+musica: epico
+
+[titulo | La Gran Muralla China | Lo que no te contaron en la escuela]
+Es una de las construcciones más famosas del planeta. Dicen que se ve desde el espacio, que es una sola pared y que hay personas enterradas dentro. Hoy vamos a separar los mitos de la realidad de la Gran Muralla China.
+
+[globo | 40.4 | 116.6 | La Gran Muralla, China]
+La Gran Muralla se extiende por el norte de China, cruzando montañas, desiertos y llanuras. Su objetivo principal era proteger a los reinos chinos de los pueblos nómadas de las estepas del norte, que atacaban a caballo.
+
+[mito | La Gran Muralla es una sola pared | Son muchas murallas, construidas durante unos dos mil años]
+Primer mito: no es una sola muralla. En realidad es un conjunto de muchas murallas, fosos, torres y fortalezas, levantadas por distintas dinastías a lo largo de unos dos mil años. Algunas partes son paralelas, otras se cruzan y otras están completamente separadas.
+
+[numero | 21196 | kilómetros en total]
+En 2012, un estudio oficial chino midió todas las secciones que se conservan, incluidas las ruinas. El resultado fue de veintiún mil ciento noventa y seis kilómetros. Es más de la mitad de la vuelta a la Tierra por el ecuador.
+
+[icono | corona | Qin Shi Huang]
+El primer gran impulso vino de Qin Shi Huang, el primer emperador que unificó China, hace más de dos mil doscientos años. Ordenó conectar varias murallas que ya existían. Es el mismo emperador que se hizo enterrar con un ejército de miles de soldados de terracota.
+
+[linea | Siglo VII a. C.:Primeras murallas | 221 a. C.:Unificación de Qin | 1368:Empieza la dinastía Ming | 1644:Fin de los Ming]
+Pero ojo: casi todo lo que ven hoy los turistas, esos tramos de ladrillo con torres sobre montañas, fue construido mucho después, durante la dinastía Ming, entre los siglos catorce y diecisiete. Las murallas más antiguas eran sobre todo de tierra apisonada y muchas se han erosionado.
+
+[mito | Se ve a simple vista desde el espacio | Es demasiado estrecha: los astronautas no logran verla a simple vista]
+El mito más famoso: que la Gran Muralla se ve desde el espacio, o incluso desde la Luna. Desde la Luna es totalmente imposible. Y desde la órbita, a unos cuatrocientos kilómetros, es casi imposible verla sin ayuda, porque es muy estrecha y del mismo color que el terreno.
+
+[icono | cohete | Yang Liwei, 2003]
+El primer astronauta chino, Yang Liwei, viajó al espacio en 2003. Cuando volvió, le preguntaron si había visto la muralla. Su respuesta decepcionó a muchos: dijo que no. Desde allá arriba se ven más fácilmente carreteras, ciudades iluminadas y aeropuertos.
+
+[icono | bombilla | Mortero de arroz]
+Ahora un dato real y sorprendente. En algunas partes construidas en época Ming, los constructores mezclaron la cal del mortero con arroz glutinoso cocido. Los científicos descubrieron que una sustancia del arroz, la amilopectina, hacía la mezcla más resistente y duradera. Literalmente, hay partes de la muralla pegadas con arroz.
+
+[fuego | Torres de señales]
+A lo largo de la muralla había miles de torres de vigilancia. Cuando se acercaba un enemigo, los soldados encendían fuego de día y de noche para avisar a la siguiente torre. Así, un mensaje podía recorrer cientos de kilómetros en pocas horas. Algunos textos antiguos dicen que quemaban excremento de lobo para hacer más humo.
+
+[mito | Hay millones de obreros enterrados dentro | No hay pruebas: los muertos se enterraban cerca, no dentro]
+Otro mito: que la muralla es el cementerio más largo del mundo, con cuerpos dentro de sus paredes. Es verdad que murieron muchísimos trabajadores por el frío, el hambre y el agotamiento. Pero los arqueólogos no han encontrado restos humanos dentro de la muralla. Meter cuerpos habría debilitado la estructura.
+
+[icono | mascara | La leyenda de Meng Jiangnu]
+De ese sufrimiento nació una leyenda famosa en China. Cuenta que una mujer llamada Meng Jiangnu viajó para llevarle ropa de invierno a su esposo, obligado a trabajar en la muralla. Al llegar, descubrió que había muerto. Lloró con tanta fuerza que un tramo de muralla se derrumbó y dejó ver sus huesos.
+
+[icono | castillo | Una muralla que no siempre funcionó]
+¿Y funcionó? A veces sí y a veces no. Servía para frenar pequeñas incursiones y controlar el comercio. Pero los grandes ejércitos encontraron la forma de pasar. Los mongoles conquistaron China en el siglo trece, y en 1644 los manchúes entraron porque un general chino les abrió una de las puertas principales.
+
+[icono | llave | La puerta abierta]
+Ese general se llamaba Wu Sangui. En medio de una rebelión que había tomado Pekín, decidió aliarse con los manchúes y les abrió el paso de Shanhai. Así terminó la dinastía Ming. Ninguna muralla resiste cuando alguien de adentro abre la puerta.
+
+[barras | Estado de la muralla Ming | Bien conservada:8 | Desaparecida:30]
+Hoy la muralla tiene otro enemigo: el tiempo y las personas. Se calcula que alrededor de un tercio de la muralla Ming ha desaparecido. La erosión, los terremotos y los vecinos que se llevaron ladrillos para construir sus casas fueron borrando tramos enteros.
+
+[icono | montana | Patrimonio de la Humanidad]
+En 1987 fue declarada Patrimonio de la Humanidad. Hoy recibe millones de visitantes cada año, y en algunos tramos famosos cerca de Pekín se forman verdaderos atascos de turistas en las escaleras.
+
+[final | Una muralla hecha de muchas historias | Sígueme para más historias]
+La Gran Muralla no es una sola pared, ni se ve desde la Luna, pero es algo todavía más increíble: el esfuerzo de millones de personas a lo largo de dos mil años. Si te gustó esta historia, sígueme para la próxima.

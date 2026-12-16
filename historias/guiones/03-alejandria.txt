@@ -1,0 +1,52 @@
+titulo: La Biblioteca de Alejandría: el sueño de guardar todo el saber
+corto: Alejandría
+paleta: oro
+musica: misterio
+
+[titulo | La Biblioteca de Alejandría | El lugar que quiso guardar todo el saber]
+Imagina un lugar que intentó reunir todos los libros del mundo. Cada idea, cada descubrimiento, cada poema escrito hasta entonces. Ese lugar existió, hace más de dos mil años, en Egipto. Y su final no fue como te lo contaron.
+
+[globo | 31.2 | 29.9 | Alejandría]
+Alejandría fue fundada por Alejandro Magno en el año 331 antes de Cristo, en la costa de Egipto. Tras su muerte, uno de sus generales, Ptolomeo, se quedó con Egipto y fundó una dinastía de reyes. Ellos soñaron con convertir la ciudad en el centro intelectual del planeta.
+
+[icono | columna | El Museion]
+Así nació el Museion, una especie de universidad dedicada a las musas, y junto a él, la gran biblioteca. Los sabios vivían allí, comían gratis, recibían un sueldo y no pagaban impuestos. Su único trabajo era estudiar, escribir y debatir.
+
+[icono | barco | Los libros de los barcos]
+Para llenar la biblioteca, los reyes usaron un truco muy astuto. Cada barco que llegaba al puerto de Alejandría era revisado. Si llevaba libros, se los quitaban, los copiaban y le devolvían al dueño la copia. El original se quedaba en la biblioteca con una etiqueta: de los barcos.
+
+[icono | moneda | El engaño a Atenas]
+Hicieron algo todavía más atrevido. Pidieron prestados a Atenas los textos originales de los grandes autores de teatro griego, como Sófocles y Eurípides, y dejaron como garantía una enorme cantidad de plata. Cuando terminaron de copiarlos, se quedaron con los originales, devolvieron las copias y simplemente perdieron la fianza.
+
+[numero | 400000 | rollos según algunas fuentes]
+¿Cuántos libros tenía? Nadie lo sabe con certeza. Las fuentes antiguas hablan de cuarenta mil hasta cuatrocientos mil rollos de papiro, y algunas exageran todavía más. Recuerda que un solo libro largo podía ocupar varios rollos.
+
+[icono | planeta | Eratóstenes mide la Tierra]
+En esa biblioteca trabajó Eratóstenes. Un día leyó que en la ciudad de Siena, al sur, el sol del mediodía iluminaba el fondo de un pozo en cierto día del año. En Alejandría, ese mismo día, los objetos sí proyectaban sombra. Con esa diferencia, y un poco de geometría, calculó el tamaño de la Tierra con un error sorprendentemente pequeño.
+
+[lista | Mentes de Alejandría | Euclides y la geometría | Eratóstenes y la Tierra | Herófilo y el cuerpo humano | Aristarco y el Sol en el centro]
+Por allí pasaron algunas de las mentes más brillantes de la antigüedad. Euclides escribió las bases de la geometría que todavía se enseña en las escuelas. Herófilo estudió el cuerpo humano y el sistema nervioso. Y Aristarco propuso, casi dos mil años antes que Copérnico, que la Tierra giraba alrededor del Sol.
+
+[mito | La biblioteca ardió en un solo gran incendio | Se fue apagando durante siglos, por falta de dinero, guerras y abandono]
+Y ahora, el gran mito. Casi todos creen que la biblioteca desapareció en un solo incendio gigantesco, en una noche terrible. Pero los historiadores creen que la realidad fue más lenta y más triste.
+
+[fuego | 48 a. C. Julio César | barco]
+En el año 48 antes de Cristo, Julio César quedó atrapado en Alejandría durante una guerra civil. Para defenderse, prendió fuego a los barcos del puerto, y las llamas alcanzaron parte de la ciudad. Algunos autores antiguos dicen que se quemaron miles de rollos, quizás en almacenes cerca del puerto. Pero la biblioteca siguió funcionando después.
+
+[linea | 145 a. C.:Expulsan a los sabios | 48 a. C.:Incendio de César | 272:Guerra en la ciudad | 391:Destruyen el Serapeo]
+Lo que realmente la mató fue el abandono. Un rey expulsó a los intelectuales de la ciudad. Después llegaron guerras, recortes y crisis. En el siglo tercero, el barrio del palacio fue arrasado durante una guerra. Y en el año 391 se destruyó el Serapeo, un templo que guardaba una biblioteca hija.
+
+[icono | mascara | Hipatia]
+Cerca de esa época vivió Hipatia, una de las primeras mujeres matemáticas y astrónomas de las que tenemos registro. Enseñaba filosofía y ciencia, y era muy respetada. En el año 415 fue asesinada por una turba, en medio de conflictos políticos y religiosos. Para muchos, su muerte simboliza el final de una era.
+
+[mito | Los árabes la quemaron en el año 642 | Es una leyenda escrita siglos después, sin pruebas sólidas]
+Hay otra historia muy repetida: que los conquistadores árabes la quemaron en el año 642 y usaron los libros para calentar los baños durante seis meses. Pero ese relato apareció cientos de años después, y la mayoría de los historiadores lo consideran una leyenda.
+
+[icono | libro | Lo que perdimos]
+¿Qué perdimos? Muchísimo. De los grandes autores de teatro griego conservamos solo una pequeña parte de sus obras. Sabemos que Sófocles escribió más de cien, pero solo nos llegaron siete completas. El resto se perdió, en Alejandría o en muchos otros lugares.
+
+[icono | bombilla | La nueva biblioteca]
+En 2002, Egipto inauguró una nueva gran biblioteca en Alejandría, cerca de donde estuvo la antigua. Su edificio tiene forma de disco inclinado hacia el mar, como un sol que sale. Es un homenaje al sueño de guardar todo el conocimiento humano.
+
+[final | El saber también se pierde por descuido | Sígueme para más historias]
+La lección de Alejandría es poderosa. El conocimiento no siempre desaparece por un gran incendio; a veces desaparece porque dejamos de cuidarlo. Si te gustó esta historia, compártela y sígueme para la próxima.

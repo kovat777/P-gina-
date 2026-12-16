@@ -1,0 +1,67 @@
+titulo: Titanic: la noche que el mundo cambió
+corto: Titanic
+paleta: hielo
+musica: misterio
+
+[titulo | Titanic | Lo que casi nadie te contó]
+En abril de 1912, el barco más grande y lujoso jamás construido salió a su primer viaje. Cuatro días después descansaba en el fondo del océano Atlántico. Esta es la historia completa del Titanic, con los detalles que casi nunca se cuentan.
+
+[oceano | Southampton, 10 de abril | barco]
+El 10 de abril de 1912, el Titanic zarpó del puerto de Southampton, en Inglaterra, rumbo a Nueva York. Antes de cruzar el océano hizo dos paradas: Cherburgo, en Francia, y Queenstown, en Irlanda. A bordo viajaban millonarios, familias de clase media y cientos de emigrantes que soñaban con empezar una vida nueva en América.
+
+[numero | 269 | metros de largo]
+El barco medía 269 metros de largo. Era tan grande como un edificio de once pisos acostado sobre el agua. Tenía piscina, gimnasio, baños turcos, una cancha de squash y restaurantes que competían con los mejores hoteles de Londres.
+
+[numero | 2224 | personas a bordo]
+En total viajaban unas 2224 personas, entre pasajeros y tripulación. Un pasaje de primera clase podía costar lo que un trabajador ganaba en varios años. En tercera clase, en cambio, muchas familias habían vendido todo lo que tenían para pagar el boleto.
+
+[mito | El Titanic fue anunciado como insumergible | La prensa y la gente lo exageraron: la naviera decía que era prácticamente insumergible]
+Seguro escuchaste que lo llamaban insumergible. Pero la naviera nunca lo prometió así. En la publicidad se decía que estaba diseñado para ser prácticamente insumergible, gracias a dieciséis compartimentos estancos. Fueron los periódicos y el boca a boca los que convirtieron esa frase en una leyenda.
+
+[icono | llave | La llave perdida de los binoculares]
+Ahora viene un detalle increíble. Un oficial llamado David Blair fue retirado de la tripulación a último momento. Al bajarse del barco, se llevó por error la llave del armario donde estaban los binoculares de los vigías. Durante todo el viaje, los hombres que vigilaban el mar desde el mástil tuvieron que buscar icebergs a simple vista.
+
+[radar | 6 avisos de hielo]
+El domingo 14 de abril, el Titanic recibió varios mensajes por radio de otros barcos. Todos decían lo mismo: había hielo en la ruta. Algunos avisos llegaron al puente de mando. Otros se quedaron en la sala de radio, porque los operadores estaban ocupados enviando mensajes privados de los pasajeros ricos.
+
+[reloj | 23:40 | 14 de abril de 1912]
+A las once y cuarenta de la noche, el vigía Frederick Fleet vio una sombra enorme frente al barco. Tocó la campana tres veces y gritó: iceberg justo delante. El primer oficial ordenó girar y dar marcha atrás, pero el barco era demasiado grande y pesado. Treinta y siete segundos después, el costado de estribor rozó el hielo.
+
+[oceano | El choque | iceberg barco]
+Muchos pasajeros ni siquiera sintieron el golpe. Algunos dijeron que fue como un pequeño temblor. Incluso hubo quienes jugaron con trozos de hielo que cayeron en la cubierta. Pero bajo el agua, el iceberg había abierto una serie de grietas a lo largo de cinco compartimentos. El barco solo podía mantenerse a flote con cuatro inundados.
+
+[cita | Este barco se hundirá. Es una certeza matemática. | Thomas Andrews, diseñador del Titanic]
+Thomas Andrews, el arquitecto que había diseñado el barco, revisó los daños. Hizo sus cálculos y le dijo al capitán Edward Smith que el Titanic se hundiría en una o dos horas. No había nada que hacer.
+
+[barras | Botes salvavidas | Personas a bordo:2224 | Lugares en los botes:1178]
+Y aquí está la parte más dura de la historia. El Titanic llevaba solo veinte botes salvavidas, con lugar para unas 1178 personas. Menos de la mitad de los que estaban a bordo. Lo peor es que la ley de la época lo permitía, porque las normas se basaban en el peso del barco y no en la cantidad de pasajeros.
+
+[icono | barco | El primer bote salió casi vacío]
+El primer bote salvavidas bajó al agua con apenas veintiocho personas, aunque tenía espacio para sesenta y cinco. Mucha gente no creía que el barco se fuera a hundir y prefería quedarse en el gran salón, caliente y con luz, antes que bajar a un bote pequeño en medio del océano helado.
+
+[icono | radio | Llamada de auxilio]
+Mientras tanto, los operadores de radio enviaban mensajes de auxilio sin parar. El barco más cercano, el Californian, estaba a pocas horas de distancia, pero su operador se había ido a dormir y apagó la radio. Los tripulantes del Californian incluso vieron cohetes blancos en el cielo, pero no entendieron que eran señales de emergencia.
+
+[icono | ondas | La orquesta siguió tocando]
+Uno de los momentos más recordados es el de la orquesta. Ocho músicos tocaron en cubierta para calmar a los pasajeros mientras el barco se inclinaba. Ninguno de ellos sobrevivió. Testigos dijeron que siguieron tocando hasta casi el final.
+
+[oceano | 15 de abril, 2:20 | barco hundiendose]
+A las dos y veinte de la madrugada del 15 de abril, el Titanic se partió en dos y desapareció bajo el agua. El mar estaba en calma, como un espejo, y la temperatura del agua era de dos grados bajo cero. La mayoría de las personas que cayeron al mar no murieron ahogadas, sino por el frío, en cuestión de minutos.
+
+[numero | 1500 | personas murieron]
+Murieron más de 1500 personas. Sobrevivieron unas 710. Si eras mujer de primera clase, tus posibilidades de salvarte eran altísimas. Si eras hombre de tercera clase, casi no tenías opciones. El naufragio mostró de forma brutal cómo la clase social decidía quién vivía y quién no.
+
+[icono | llama | El panadero que sobrevivió al frío]
+Hay historias casi imposibles de creer. Charles Joughin, el jefe de panaderos del barco, aseguró que pasó horas en el agua helada y sobrevivió. Él contó que había bebido bastante whisky esa noche. Hasta hoy, nadie sabe con certeza si eso lo ayudó o si simplemente tuvo una suerte extraordinaria.
+
+[icono | barco | El Carpathia llega al rescate]
+Cerca de las cuatro de la mañana llegó el barco Carpathia. Su capitán, Arthur Rostron, había navegado a toda velocidad entre los icebergs, arriesgando su propio barco. Rescató a todos los sobrevivientes que estaban en los botes y los llevó a Nueva York.
+
+[linea | 1912:El hundimiento | 1914:Nuevas leyes del mar | 1985:Encuentran los restos | 2050:¿Desaparecerá?]
+Después de la tragedia cambiaron las reglas del mar. Desde entonces, todos los barcos deben llevar botes para todas las personas a bordo, y la radio debe funcionar las veinticuatro horas. Además se creó una patrulla internacional para vigilar los icebergs en el Atlántico Norte.
+
+[globo | 41.7 | -49.9 | Los restos del Titanic]
+Durante setenta y tres años nadie supo exactamente dónde estaba el barco. En 1985, el explorador Robert Ballard encontró los restos a casi cuatro kilómetros de profundidad. Hoy, unas bacterias se están comiendo el hierro del casco, y los científicos creen que en algunas décadas el Titanic podría desaparecer por completo.
+
+[final | La historia que nunca deja de hundirse | Sígueme para más historias]
+Más de cien años después, el Titanic sigue siendo una advertencia: la confianza excesiva puede ser más peligrosa que cualquier iceberg. Si te gustó esta historia, guárdala, compártela y sígueme para la próxima.

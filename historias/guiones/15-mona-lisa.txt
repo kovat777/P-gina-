@@ -1,0 +1,58 @@
+titulo: El robo de la Mona Lisa: el crimen que la hizo famosa
+corto: Mona Lisa
+paleta: oro
+musica: misterio
+
+[titulo | El robo de la Mona Lisa | El crimen que la volvió famosa]
+Hoy es la pintura más famosa del mundo. Millones de personas hacen fila cada año para verla. Pero hace poco más de un siglo, la Mona Lisa no era tan conocida. Lo que la convirtió en una estrella fue un robo increíblemente sencillo.
+
+[icono | cuadro | Una pintura pequeña]
+La Mona Lisa fue pintada por Leonardo da Vinci a comienzos del siglo dieciséis. Es más pequeña de lo que la gente imagina: mide apenas unos setenta y siete centímetros de alto por cincuenta y tres de ancho. Y está pintada sobre una tabla de madera de álamo, no sobre lienzo.
+
+[globo | 48.86 | 2.34 | Museo del Louvre, París]
+A comienzos del siglo veinte colgaba en el Museo del Louvre, en París. Era admirada por los expertos, pero no era la obra más popular del museo. Para el gran público era una pintura más entre miles.
+
+[reloj | 7:00 | Lunes 21 de agosto de 1911]
+El lunes 21 de agosto de 1911, el Louvre estaba cerrado al público, como todos los lunes. Solo había trabajadores de limpieza y mantenimiento. Uno de ellos era un carpintero italiano llamado Vincenzo Peruggia, que había trabajado antes en el museo.
+
+[icono | mascara | Vincenzo Peruggia]
+Peruggia conocía bien el lugar. De hecho, había ayudado a instalar las vitrinas de vidrio que protegían algunas pinturas. Según su propio relato, pasó la noche escondido en un depósito. Por la mañana salió vestido con la bata blanca que usaban los trabajadores del museo.
+
+[icono | cuadro | Cuatro ganchos]
+Se acercó a la Mona Lisa, que estaba colgada de cuatro simples ganchos en la pared, y la descolgó. Nadie lo vio. Llevó la pintura a una escalera de servicio, le quitó el marco y la vitrina, y la escondió debajo de su bata.
+
+[icono | llave | La puerta cerrada]
+Cuando quiso salir, la puerta de la escalera estaba cerrada. Intentó abrirla quitando la manija, sin éxito. Entonces pasó un fontanero, que muy amablemente le abrió la puerta pensando que era un compañero. Así de fácil salió la pintura más famosa del mundo.
+
+[reloj | 28 | horas sin que nadie lo notara]
+Lo más absurdo es que nadie se dio cuenta durante más de un día. Al día siguiente, un pintor que quería copiar el cuadro vio los cuatro ganchos vacíos. Los guardias pensaron que estaba en el estudio de fotografía. Recién horas después se confirmó la terrible noticia: la Mona Lisa había desaparecido.
+
+[icono | pergamino | Escándalo mundial]
+El escándalo fue enorme. El Louvre cerró durante una semana. Los periódicos de todo el mundo publicaron la noticia en portada, con la imagen de la pintura. Así, millones de personas que nunca la habían visto conocieron su rostro.
+
+[versus | Guillaume Apollinaire | Pablo Picasso | ojo | cuadro]
+La policía buscó sospechosos y llegó a nombres sorprendentes. El poeta Guillaume Apollinaire fue arrestado durante unos días, y el pintor Pablo Picasso fue interrogado. Ambos estaban relacionados con un hombre que había robado pequeñas estatuas del Louvre años antes. Pero no tenían nada que ver con la Mona Lisa.
+
+[numero | 2 | años escondida en un baúl]
+Mientras tanto, la Mona Lisa estaba en el pequeño apartamento de Peruggia en París, escondida en un baúl con doble fondo. La policía incluso fue a interrogarlo, porque había trabajado en el museo. Pero no revisaron bien y no encontraron nada.
+
+[icono | ojo | La gente iba a ver el hueco]
+Y aquí viene lo más curioso. Cuando el Louvre volvió a abrir, miles de personas hicieron fila para ver el espacio vacío en la pared, donde antes estaba la pintura. Había más gente mirando el hueco que la que antes miraba el cuadro.
+
+[ruta | El viaje de regreso | París@48.86,2.34 > Florencia@43.77,11.25]
+En diciembre de 1913, más de dos años después, Peruggia viajó a Florencia, en Italia. Escribió a un comerciante de arte llamado Alfredo Geri y le ofreció la pintura. Geri, desconfiado, fue al hotel con el director de la Galería Uffizi para verla.
+
+[icono | cuadro | ¿Es la verdadera?]
+Cuando Peruggia sacó la pintura del baúl, los expertos la examinaron y comprobaron que era la auténtica, por los sellos del Louvre en la parte de atrás. Le dijeron que necesitaban llevarla a la galería para estudiarla. Poco después, la policía arrestó a Peruggia en su hotel.
+
+[mito | Peruggia lo hizo solo por amor a Italia | Dijo que era patriotismo, pero también intentó venderla]
+En el juicio, Peruggia dijo que lo había hecho por patriotismo, porque quería devolver a Italia una obra de un artista italiano. Mucha gente en Italia lo vio como un héroe. Pero lo cierto es que también intentó venderla. Fue condenado a algo más de un año de prisión, aunque salió mucho antes.
+
+[linea | 1911:El robo | 1913:Aparece en Florencia | 1914:Vuelve al Louvre | Hoy:Millones de visitas al año]
+Antes de volver a Francia, la Mona Lisa recorrió varias ciudades italianas, donde fue recibida como una celebridad. En enero de 1914 regresó al Louvre. Desde entonces, nunca dejó de ser la pintura más famosa del mundo.
+
+[icono | corona | Una estrella mundial]
+Muchos historiadores del arte coinciden en algo: el robo fue lo que la convirtió en un icono mundial. Hoy está protegida por un vidrio blindado, con temperatura controlada, y recibe millones de visitantes cada año.
+
+[final | A veces perder algo lo hace inolvidable | Sígueme para más historias]
+La pintura más famosa del mundo debe parte de su fama a un carpintero con una bata blanca. Si te gustó esta historia, compártela y sígueme para la próxima.

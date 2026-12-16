@@ -1,0 +1,61 @@
+titulo: Apolo 11: los secretos de la llegada a la Luna
+corto: Apolo 11
+paleta: espacio
+musica: aventura
+
+[titulo | Apolo 11 | Lo que no viste de la llegada a la Luna]
+El 20 de julio de 1969, más de seiscientos millones de personas miraron la televisión al mismo tiempo. Un ser humano estaba a punto de pisar otro mundo. Pero detrás de esas imágenes hubo alarmas, errores, combustible al límite y detalles que casi nadie conoce.
+
+[versus | Estados Unidos | Unión Soviética | cohete | cohete]
+Todo empezó con una carrera. La Unión Soviética había puesto el primer satélite en órbita, el Sputnik, y el primer hombre en el espacio, Yuri Gagarin. Estados Unidos iba perdiendo. En 1961, el presidente John F. Kennedy prometió llevar a un hombre a la Luna antes de que terminara la década.
+
+[numero | 110 | metros de altura del Saturno V]
+Para lograrlo construyeron el Saturno V, el cohete más poderoso de su época. Medía unos ciento diez metros, más que la Estatua de la Libertad con su pedestal. Cargado de combustible pesaba casi tres mil toneladas.
+
+[linea | 16 de julio:Despegue | 19 de julio:Órbita lunar | 20 de julio:Alunizaje | 24 de julio:Regreso a la Tierra]
+El 16 de julio de 1969, el Apolo 11 despegó desde Florida con tres astronautas: Neil Armstrong, Buzz Aldrin y Michael Collins. Tardaron unos tres días en llegar a la órbita de la Luna.
+
+[icono | pergamino | El seguro de vida]
+Un detalle curioso: los astronautas no podían conseguir un seguro de vida, porque el riesgo era demasiado alto. Así que, antes de partir, firmaron cientos de sobres con sellos especiales. Si morían, sus familias podrían venderlos a coleccionistas. Eran autógrafos como seguro de vida.
+
+[icono | luna | El Águila desciende]
+El 20 de julio, Armstrong y Aldrin bajaron hacia la superficie en el módulo lunar, llamado el Águila. Collins se quedó solo, en órbita, en el módulo de mando. Y durante el descenso, algo empezó a ir mal.
+
+[radar | Alarma 1202]
+De repente, la computadora de a bordo mostró una alarma: 1202. Nadie en la nave sabía qué significaba. En el centro de control, un joven ingeniero de veintiséis años tuvo que decidir en segundos si había que abortar la misión. Concluyó que la computadora estaba sobrecargada pero seguía haciendo lo importante. Su respuesta fue: adelante.
+
+[barras | Memoria de la computadora | Apolo 11 en kilobytes:4 | Un celular moderno en kilobytes:8000000]
+La computadora del Apolo tenía unos cuatro kilobytes de memoria de trabajo. Un celular actual tiene millones de veces más. Aun así, gracias a un software muy bien diseñado, supo ignorar tareas secundarias y seguir guiando el aterrizaje.
+
+[icono | bombilla | Margaret Hamilton]
+Ese software fue desarrollado por un equipo dirigido por Margaret Hamilton, una programadora brillante. Ella insistió en que el sistema pudiera priorizar lo urgente cuando estuviera sobrecargado. Esa decisión salvó el alunizaje. Además, ayudó a popularizar el término ingeniería de software.
+
+[icono | montana | Un campo de rocas]
+Pero había otro problema. Armstrong miró por la ventana y vio que el piloto automático los llevaba directo a un cráter lleno de rocas enormes. Tomó el control manual y siguió volando, buscando un lugar seguro, mientras el combustible se agotaba.
+
+[reloj | 25 | segundos de combustible]
+En el centro de control, la tensión era insoportable. Se escuchó por radio: sesenta segundos. Luego: treinta segundos. Finalmente, Armstrong posó el módulo con suavidad. Según los cálculos, les quedaban unos veinticinco segundos de combustible para el descenso.
+
+[cita | Houston, aquí Base Tranquilidad. El Águila ha aterrizado. | Neil Armstrong]
+Entonces llegó la frase histórica: Houston, aquí Base Tranquilidad. El Águila ha aterrizado. Desde Houston respondieron que tenían a un montón de personas a punto de ponerse azules, que ya podían respirar otra vez.
+
+[icono | casco | Un pequeño paso]
+Horas después, Armstrong bajó la escalera y pisó la Luna. Dijo la famosa frase: es un pequeño paso para un hombre, un gran salto para la humanidad. Aldrin lo siguió unos minutos más tarde. Caminaron, saltaron, tomaron muestras y plantaron una bandera durante unas dos horas y media.
+
+[icono | llave | Un bolígrafo salvó el regreso]
+Al volver al módulo, descubrieron que un interruptor importante se había roto, probablemente golpeado por accidente. Era el que encendía el motor para despegar de la Luna. Aldrin metió la punta de un marcador en el hueco para activarlo. Y funcionó.
+
+[icono | pergamino | El discurso que nunca se leyó]
+En Washington, el presidente Nixon tenía preparado un discurso por si los astronautas quedaban atrapados en la Luna. Empezaba diciendo que el destino había querido que los hombres que fueron a explorar la Luna en paz, se quedaran allí para descansar en paz. Por suerte, nunca tuvo que leerlo.
+
+[icono | luna | El hombre más solo]
+Mientras tanto, Michael Collins daba vueltas alrededor de la Luna. Cada vez que pasaba por la cara oculta, perdía el contacto por radio con la Tierra. Lo llamaron el hombre más solo de la historia. Pero él escribió que no se sentía solo, sino parte de algo increíble.
+
+[icono | virus | Cuarentena al volver]
+El 24 de julio amerizaron en el océano Pacífico. Por miedo a posibles gérmenes lunares, pasaron unos veintiún días en cuarentena. Hoy sabemos que no había ningún peligro, pero entonces nadie podía estar seguro.
+
+[icono | luna | Huellas que durarán millones de años]
+Las huellas de Armstrong y Aldrin siguen allí. En la Luna no hay viento ni lluvia, así que podrían durar millones de años. Eso sí, la bandera probablemente fue derribada por el chorro del motor al despegar, como contó el propio Aldrin.
+
+[final | Un pequeño paso que nos cambió para siempre | Sígueme para más historias]
+El Apolo 11 no fue solo el viaje de tres astronautas, sino el trabajo de unas cuatrocientas mil personas. Si te gustó esta historia, compártela y sígueme para la próxima.

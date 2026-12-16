@@ -1,0 +1,55 @@
+titulo: Las pirámides de Egipto: el secreto de los constructores
+corto: Pirámides
+paleta: desierto
+musica: epico
+
+[titulo | Las pirámides | Quién las construyó de verdad]
+Hace más de cuatro mil quinientos años, en un desierto junto al río Nilo, miles de personas levantaron una montaña artificial de piedra. Durante siglos se dijo que fueron esclavos, extraterrestres o una civilización perdida. La verdad es mucho más interesante.
+
+[globo | 29.98 | 31.13 | Giza, Egipto]
+Estamos en Giza, a las afueras de lo que hoy es El Cairo. Aquí hay tres grandes pirámides, pero la más famosa es la Gran Pirámide, construida para el faraón Keops alrededor del año 2560 antes de Cristo. Es la única de las siete maravillas del mundo antiguo que todavía sigue en pie.
+
+[numero | 146 | metros de altura original]
+Cuando la terminaron medía unos 146 metros de altura. Durante casi cuatro mil años fue la construcción más alta hecha por seres humanos. Ningún edificio la superó hasta la Edad Media, cuando en Inglaterra se levantó la torre de la catedral de Lincoln.
+
+[numero | 2300000 | bloques de piedra]
+Para hacerla se usaron alrededor de dos millones trescientos mil bloques de piedra. En promedio, cada uno pesaba más de dos toneladas, como un auto grande. Algunos bloques de granito de las cámaras interiores pesan más de cincuenta toneladas y fueron traídos desde Asuán, a más de ochocientos kilómetros.
+
+[mito | Las pirámides las construyeron esclavos | Las construyeron trabajadores egipcios que recibían comida, techo y atención médica]
+Ahora, el gran mito. Las películas nos mostraron a miles de esclavos encadenados arrastrando piedras bajo el látigo. Pero los arqueólogos encontraron algo muy distinto: un pueblo entero de trabajadores junto a las pirámides, con panaderías, cervecerías y hasta tumbas propias.
+
+[icono | calavera | Las tumbas de los obreros]
+En esas tumbas aparecieron esqueletos con huesos rotos que habían sanado bien, e incluso amputaciones tratadas. Es decir, los trabajadores recibían atención médica. Y algo más: los esclavos jamás habrían sido enterrados con honores tan cerca del faraón.
+
+[lista | Lo que comían los obreros | Pan todos los días | Cerveza espesa y nutritiva | Carne de vaca, cabra y oveja | Pescado del Nilo]
+Su dieta era sorprendentemente buena. Comían pan, cebollas, pescado y mucha cerveza, que en esa época era espesa y nutritiva, casi como un alimento. Los restos de huesos de animales muestran que se sacrificaban miles de vacas, cabras y ovejas para alimentar a los equipos.
+
+[icono | casco | Los amigos de Keops]
+Los obreros se organizaban en cuadrillas con nombres propios. En algunas piedras escondidas dentro de las pirámides se encontraron grafitis con frases como los amigos de Keops o los borrachos de Micerino. Era como el nombre de un equipo, y competían entre ellos para ver quién trabajaba mejor.
+
+[icono | pergamino | El diario de Merer]
+En 2013 ocurrió uno de los hallazgos más emocionantes. En un antiguo puerto del mar Rojo, los arqueólogos encontraron los papiros escritos más antiguos que se conocen. Uno de ellos era el diario de un inspector llamado Merer, que trabajó en la construcción de la Gran Pirámide.
+
+[ruta | La ruta de la piedra | Tura@29.9,31.29 > Nilo@30.0,31.2 > Giza@29.98,31.13]
+Merer escribió día a día cómo su equipo llevaba bloques de piedra caliza blanca desde las canteras de Tura, al otro lado del Nilo, hasta Giza. No los arrastraban por el desierto: los cargaban en barcos y navegaban por canales que llegaban casi hasta el pie de la pirámide.
+
+[icono | sol | Una pirámide que brillaba]
+Hoy vemos las pirámides de color arena, pero originalmente estaban cubiertas de piedra caliza blanca, pulida como un espejo. Bajo el sol de Egipto debían brillar de una forma impresionante, visibles a muchos kilómetros de distancia. Siglos después, esas piedras se quitaron para construir edificios en El Cairo.
+
+[icono | brujula | Una precisión increíble]
+Otra cosa que asombra es su precisión. Los lados de la Gran Pirámide están alineados con los cuatro puntos cardinales con un error minúsculo, de apenas una fracción de grado. Los egipcios lo lograron sin brújula, probablemente observando las estrellas.
+
+[versus | Cleopatra | Llegada a la Luna | corona | cohete]
+Aquí va un dato que rompe la cabeza. Cleopatra vivió más cerca en el tiempo de la llegada del hombre a la Luna que de la construcción de la Gran Pirámide. Para ella, las pirámides ya eran ruinas antiguas, tan viejas como para nosotros lo es el Imperio romano.
+
+[icono | dinosaurio | Los mamuts seguían vivos]
+Y otro más. Cuando se construyeron las pirámides, todavía existían mamuts. Un pequeño grupo sobrevivió en una isla aislada del océano Ártico hasta hace unos cuatro mil años. Mientras los egipcios colocaban bloques de piedra, al otro lado del planeta aún caminaban mamuts.
+
+[radar | El gran vacío]
+El misterio no ha terminado. En 2017, un equipo de científicos usó partículas que llegan del espacio, llamadas muones, para mirar dentro de la pirámide sin tocarla. Así descubrieron un enorme espacio vacío oculto sobre la Gran Galería, del tamaño de un avión de pasajeros. Nadie sabe todavía para qué servía.
+
+[icono | piramide | Cómo subieron las piedras]
+¿Y cómo subieron los bloques? La teoría más aceptada habla de rampas de ladrillo y tierra, quizás en zigzag o en espiral alrededor de la pirámide, y trineos de madera. En una pintura egipcia incluso aparece un hombre echando agua sobre la arena delante de un trineo, porque la arena mojada reduce la fricción a la mitad.
+
+[final | Hechas por personas, no por mitos | Sígueme para más historias]
+Las pirámides no las hicieron extraterrestres ni esclavos. Las hicieron miles de personas organizadas, alimentadas y orgullosas de su trabajo. Y eso es todavía más impresionante. Si te gustó, sígueme para descubrir más historias como esta.

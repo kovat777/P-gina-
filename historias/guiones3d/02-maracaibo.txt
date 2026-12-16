@@ -1,0 +1,126 @@
+titulo: Maracaibo: la ciudad del lago, el petróleo y el relámpago eterno
+corto: MARACAIBO
+musica: aventura
+acento: #ffb627
+personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
+personaje I: piel=#a0663a | ropa=#d35400 | estilo=largo | pelo=#111111 | pantalon=#6e2c00
+personaje O: piel=#f1c27d | ropa=#7f8c8d | estilo=casco | barba=#5a3a1a | pantalon=#2c3e50
+personaje P: piel=#e8b98a | ropa=#2c2c2c | estilo=gorra | gorra=#111111 | barba=#1b1b1b | pantalon=#5d3a1a
+personaje D: piel=#8d5524 | ropa=#1f3a93 | estilo=corto | pelo=#1b1b1b | pantalon=#ecf0f1
+personaje C: piel=#e0ac69 | ropa=#f5f5f5 | estilo=coleta | pelo=#2b1a0f | vestido=si
+personaje W: piel=#b07040 | ropa=#2980b9 | estilo=casco | pantalon=#34495e
+personaje G: piel=#d9a066 | ropa=#e74c3c | estilo=gorra | gorra=#f1c40f | pantalon=#2c3e50
+
+== set=lago | cam=cara:N | card=Maracaibo · La tierra del sol amada
+> N habla 0,0
+En el occidente de Venezuela hay un lago tan grande que parece un mar, un cielo que se enciende con relámpagos casi todas las noches, y una ciudad que cambió la historia de un país entero. Hoy te cuento la historia de Maracaibo, la tierra del sol amada.
+
+== set=lago | cam=general | num=13.000 km² | sub=de agua: el lago más grande de Sudamérica
++ lancha -3,0,1 navega vel=0.6
++ barco 2,0,-5 navega vel=0.3 escala=0.7
++ palmera -4,0,-2
++ palmera 4,0,-3
+El Lago de Maracaibo mide unos trece mil kilómetros cuadrados. Es tan antiguo que muchos científicos lo cuentan entre los lagos más viejos del planeta, con millones de años de historia. Y tiene algo especial: está conectado al mar por un estrecho, así que sus aguas son en parte dulces y en parte saladas.
+
+== set=lago | cam=medio | card=1499 · Una pequeña Venecia
+> I habla -1.5,0
+> O camina 3,0 > 1,0
+> O sorprendido @55%
++ casa -1.5,0,-2.5 escala=0.7
++ velero 4,0,-4 navega vel=0.3 escala=0.6
+En 1499, los navegantes de Alonso de Ojeda, entre ellos Américo Vespucio, llegaron a estas aguas. Vieron casas de los pueblos indígenas construidas sobre pilotes, encima del agua. Según la tradición, les recordaron a Venecia, y por eso llamaron a esa tierra Venezuela, la pequeña Venecia.
+
+== set=selva | cam=cerca:I | card=La leyenda · del cacique Mara
+> I enojado 0,0
+> I señala @50%
+El nombre de Maracaibo también tiene su leyenda. Se cuenta que un joven cacique llamado Mara luchó con valentía contra los conquistadores y cayó en combate. Su gente habría gritado: Mara cayó. De ahí vendría el nombre. Los historiadores no lo pueden confirmar, pero la leyenda se repite de generación en generación.
+
+== set=calle_antigua | cam=general | card=1574 · Nace la ciudad
+> O habla -1,0
+> O señala @40%
++ casa_colonial 2,0,-3
++ casa_colonial -3,0,-4
++ bandera -2,0,-1 colores=#ffd700/#c0392b
+Hubo varios intentos de fundar la ciudad, pero fue en 1574 cuando Pedro Maldonado la estableció definitivamente con el nombre de Nueva Zamora de la Laguna de Maracaibo. Poco a poco se convirtió en un puerto clave para sacar cacao, cueros y otros productos de los Andes hacia el Caribe.
+
+== set=oceano_noche | cam=seguir:P | card=1669 · Llegan los piratas | fx=humo | sacudida=40%
+> P corre -3,0 > 2,0
+> P celebra @70%
++ velero -4,0,-4 navega escala=0.8 pirata=1
++ casa_colonial 3.5,0,-6 escala=0.8
+Tanta riqueza atrajo a los piratas. En 1669, el famoso pirata galés Henry Morgan saqueó Maracaibo. Cuando quiso escapar, tres barcos españoles lo esperaban en la salida del lago. Morgan disfrazó un barco viejo con muñecos de madera vestidos como marineros, lo llenó de pólvora y lo lanzó en llamas contra el buque más grande.
+
+== set=oceano_noche | cam=lateral | card=El engaño · funcionó | fx=chispas | flash=30% | sacudida=35%
+> P salta 0,0
++ velero 1.5,0,-2 hunde escala=0.9
++ velero -3.5,0,-4 navega escala=0.7 pirata=1
+El barco español explotó y se hundió. Después, Morgan fingió que desembarcaba a sus hombres para atacar el fuerte por tierra. Los defensores movieron sus cañones hacia ese lado, y esa noche los piratas pasaron tranquilamente por el otro, con todo el botín. Fue uno de los escapes más famosos de la historia de la piratería.
+
+== set=calle_antigua | cam=cerca:C | card=La heroína · Ana María Campos | panel=1823
+> C enojado 0,0
+> C señala @50%
+Siglos después llegó la lucha por la independencia. Una joven maracaibera, Ana María Campos, apoyaba en secreto a los patriotas. Cuando fue capturada por los realistas, la castigaron públicamente para humillarla, pero ella no se calló. Hoy es un símbolo de valentía y una de las grandes heroínas del Zulia.
+
+== set=oceano | cam=general | card=24 de julio de 1823 · Batalla Naval del Lago | fx=humo | sacudida=60% | flash=55%
+> D señala 0,1
+> D celebra @75%
++ velero -4,0,-3 navega escala=0.8
++ velero 3,0,-4 choca escala=0.8
++ velero 1,0,-6 hunde escala=0.7
+El 24 de julio de 1823, la flota patriota del almirante José Prudencio Padilla se enfrentó a la flota española en el Lago de Maracaibo. La victoria patriota fue decisiva: pocas semanas después, los españoles abandonaron la región. Por eso esta batalla es considerada clave para la independencia de Venezuela.
+
+== set=desierto | cam=medio | card=Un siglo después · algo bajo el suelo | fx=polvo
+> W habla -1.4,0
+> W sorprendido @60%
++ torre_petrolera 1.6,0,-1.5
+Pero el gran cambio estaba escondido bajo la tierra. En 1914 comenzó a producir el pozo Zumaque Uno, en Mene Grande, al este del lago. Era la señal de que debajo del Zulia había un tesoro gigantesco: petróleo. Las compañías extranjeras empezaron a llegar una tras otra.
+
+== set=lago | cam=general | card=14 de diciembre de 1922 · El reventón del Barroso | num=100.000 | sub=barriles al día durante 9 días | sacudida=20% | fx=lluvia
+> W asustado -2,0.5
+> G corre 3,0 > -1,1
++ torre_petrolera 0.6,0,-1.8 tiembla
++ nube 0.6,6,-2 crece color=#111111
+En diciembre de 1922, en Cabimas, el pozo Barroso Dos reventó. Un chorro negro de petróleo salió disparado muy por encima de la torre, durante nueve días seguidos. Se calcula que salían unos cien mil barriles al día. El mundo entero se enteró: Venezuela estaba sentada sobre uno de los mayores depósitos de petróleo del planeta.
+
+== set=lago | cam=orbita | card=Venezuela · potencia petrolera | fx=dinero
++ bomba_petroleo -3,0,-1 bombea
++ bomba_petroleo 0,0,-2 bombea
++ bomba_petroleo 3,0,-1 bombea
++ torre_petrolera -1.5,0,-5
++ torre_petrolera 2,0,-6
+En pocos años el lago se llenó de torres y balancines. A finales de la década de 1920, Venezuela ya era uno de los mayores exportadores de petróleo del mundo. El país pasó de vivir del café y el cacao a vivir del petróleo, y Maracaibo se transformó en una ciudad moderna, con barrios nuevos y gente llegando de todas partes.
+
+== set=lago | cam=lateral | card=1962 · Puente General Rafael Urdaneta | num=8,7 km
+> N señala -3,0
++ puente 1,0,-3 largo=16
++ auto -4,2.45,-3 navega vel=1.4 escala=0.5
+Para unir la ciudad con el resto del país, en 1962 se inauguró el Puente General Rafael Urdaneta. Mide unos ocho kilómetros y setecientos metros, y en su momento fue uno de los puentes de concreto más largos del mundo. Antes de él, cruzar el lago significaba esperar horas por un ferry.
+
+== set=oceano_noche | cam=medio | card=El Relámpago · del Catatumbo | rayos=1
+> N sorprendido 0,1
++ nube -2,6,-6 flota color=#3a3a4a escala=1.5
++ nube 2,7,-7 flota color=#3a3a4a escala=1.5
++ nube 0,8,-9 flota color=#3a3a4a escala=1.8
+Y al sur del lago ocurre uno de los fenómenos más impresionantes de la Tierra: el Relámpago del Catatumbo. Durante muchas noches al año, las tormentas sobre la desembocadura del río Catatumbo producen miles de rayos, casi sin parar. El libro Guinness reconoce la zona del lago como el lugar con más rayos del planeta.
+
+== set=oceano_noche | cam=medio | card=El faro · de Maracaibo | rayos=1
+> P asustado 0,0
++ velero -2,0,-3 navega escala=0.8 pirata=1
+Los marineros lo usaban como un faro natural, porque se veía a cientos de kilómetros. Incluso hay una leyenda que dice que en 1595 los relámpagos delataron a los barcos del pirata Francis Drake cuando intentaba atacar de noche. Sea verdad o no, el relámpago es parte del alma zuliana.
+
+== set=calle_antigua | cam=general | card=La gaita · y la Chinita | fx=notas | multitud=18 | multitudAccion=baila
+> G baila 0,1
+> C baila 1.5,0.5
+> N aplaude -1.5,0.5
+Y si hablamos de alma, hay que hablar de la gaita. Cada noviembre, Maracaibo celebra la feria de la Chinita, la Virgen de Chiquinquirá, su patrona. Las gaitas suenan en todas partes con furro, cuatro, charrasca y tambora. Muchos dicen que la Navidad en Venezuela empieza cuando suena la primera gaita zuliana.
+
+== set=lago | cam=medio | card=Hoy · los retos del lago
+> W triste -1,0
+> N habla 1,0
++ bomba_petroleo -3,0,-2
++ lancha 2,0,-3 navega vel=0.3
+Hoy Maracaibo enfrenta grandes retos. Décadas de explotación petrolera y la falta de mantenimiento dejaron derrames y contaminación en el lago. La crisis económica también golpeó fuerte a la ciudad, con apagones y miles de familias que emigraron. Pero su gente sigue siendo conocida por su humor, su orgullo y su forma de hablar única.
+
+== set=lago | cam=cara:N | card=Sígueme · para más historias
+> N habla 0,0
+Un lago antiguo, piratas, una batalla por la libertad, un río de petróleo y un cielo que nunca deja de brillar. Esa es Maracaibo. Si eres maracucho o tienes a alguien del Zulia, compártele este video. Y sígueme para más historias como esta.

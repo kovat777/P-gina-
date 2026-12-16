@@ -1,0 +1,55 @@
+titulo: El Imperio Inca: el imperio sin rueda ni dinero
+corto: Incas
+paleta: selva
+musica: aventura
+
+[titulo | El Imperio Inca | Un imperio sin rueda, sin hierro y sin dinero]
+Fue el imperio más grande de América. Se extendía por miles de kilómetros a lo largo de la cordillera de los Andes. Y lo construyeron sin usar la rueda para transportar cargas, sin herramientas de hierro y sin dinero. ¿Cómo lo lograron?
+
+[globo | -13.5 | -72.0 | Cusco, Perú]
+Su capital era Cusco, en lo que hoy es Perú. Los incas llamaban a su imperio Tahuantinsuyo, que significa las cuatro regiones unidas. En su mejor momento, a comienzos del siglo dieciséis, abarcaba territorios de los actuales Perú, Ecuador, Bolivia, Chile, Argentina y Colombia.
+
+[numero | 10000000 | habitantes aproximadamente]
+Se calcula que vivían allí alrededor de diez millones de personas, aunque las estimaciones varían mucho. Hablaban muchas lenguas distintas, pero el quechua se convirtió en la lengua común del imperio. Hoy todavía la hablan millones de personas.
+
+[icono | corona | Pachacútec]
+El gran constructor del imperio fue Pachacútec, que gobernó desde alrededor de 1438. Su nombre significa el que transforma el mundo. En unas pocas décadas, él y sus sucesores convirtieron un pequeño reino en una potencia gigantesca.
+
+[ruta | El Qhapaq Ñan | Quito@-0.2,-78.5 > Cusco@-13.5,-72.0 > La Paz@-16.5,-68.1 > Santiago@-33.4,-70.6]
+Para controlar un territorio tan enorme, los incas construyeron una red de caminos llamada Qhapaq Ñan, el gran camino. Tenía unos treinta mil kilómetros, cruzando montañas, desiertos y selvas. Hoy es Patrimonio de la Humanidad.
+
+[icono | montana | Puentes colgantes de hierba]
+Para cruzar los cañones construyeron puentes colgantes tejidos con fibras vegetales. Cada año, las comunidades cercanas los renovaban. Uno de ellos, el puente Q'eswachaka, todavía se reconstruye a mano todos los años, siguiendo la técnica tradicional.
+
+[icono | ondas | Los chasquis]
+Por esos caminos corrían los chasquis, mensajeros que trabajaban por relevos. Cada uno corría unos kilómetros hasta la siguiente posta y le pasaba el mensaje al siguiente corredor. Así, un mensaje podía recorrer más de doscientos kilómetros en un solo día.
+
+[icono | barco | Pescado fresco en las montañas]
+Se cuenta que, gracias a este sistema, el emperador en Cusco podía comer pescado fresco traído desde la costa, a cientos de kilómetros y a más de tres mil metros de altura, en apenas un par de días. Era una especie de servicio de entrega exprés hace más de quinientos años.
+
+[icono | pergamino | Los quipus]
+Los incas no tenían escritura como la nuestra. En su lugar usaban quipus: cuerdas de colores con nudos. La posición y el tipo de cada nudo representaban números, en un sistema decimal. Con ellos llevaban la cuenta de personas, cosechas, animales y tributos.
+
+[mito | Los quipus solo guardaban números | Algunos investigadores creen que también podían guardar relatos]
+Durante mucho tiempo se pensó que los quipus solo servían para contar. Pero algunos investigadores creen que ciertos quipus podían guardar también nombres, historias o mensajes. Si es así, todavía no hemos aprendido a leerlos. Es uno de los grandes misterios sin resolver.
+
+[mito | Sin dinero no podía funcionar una economía | Pagaban impuestos con trabajo: la mita]
+¿Y cómo funcionaba una economía sin dinero? Los habitantes pagaban impuestos con trabajo, un sistema llamado mita. Construían caminos, cultivaban tierras del Estado o servían en el ejército. A cambio, el Estado guardaba alimentos en miles de depósitos para tiempos de crisis.
+
+[icono | sol | Comida liofilizada]
+Y tenían una técnica muy avanzada para conservar alimentos. Dejaban las papas expuestas a las heladas de la noche y al sol del día, y luego las pisaban para quitarles el agua. Así obtenían el chuño, que podía durar años. Básicamente, comida liofilizada siglos antes de que existiera la palabra.
+
+[icono | castillo | Muros perfectos]
+Su arquitectura es impresionante. Tallaban bloques de piedra que encajaban tan bien que, en algunos muros, no cabe ni la hoja de un cuchillo entre ellos, sin usar ningún tipo de mortero. Esos muros han resistido terremotos que derrumbaron edificios construidos mucho después.
+
+[icono | montana | Machu Picchu]
+Su obra más famosa es Machu Picchu, construida en lo alto de una montaña alrededor de 1450, probablemente como residencia de Pachacútec. Los españoles nunca la encontraron. Se hizo famosa en el mundo en 1911, gracias al explorador Hiram Bingham, aunque los campesinos de la zona siempre supieron que estaba allí.
+
+[icono | espada | La llegada de Pizarro]
+En 1532 llegó el conquistador español Francisco Pizarro con menos de doscientos hombres. El imperio acababa de salir de una guerra civil entre dos hermanos, Huáscar y Atahualpa, y había sido golpeado por epidemias traídas por los europeos, como la viruela, que mataron a muchísima gente.
+
+[icono | moneda | Una habitación llena de oro]
+En Cajamarca, Pizarro tendió una emboscada y capturó a Atahualpa. Para recuperar su libertad, el emperador ofreció llenar una habitación con oro una vez, y dos veces con plata. Cumplió su promesa. Pero los españoles lo ejecutaron de todos modos, en 1533.
+
+[final | Un imperio que sigue vivo en los Andes | Sígueme para más historias]
+El imperio cayó, pero su lengua, sus caminos, sus técnicas y su cultura siguen vivos en los Andes. Si te gustó esta historia, compártela y sígueme para la próxima.

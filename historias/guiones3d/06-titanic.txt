@@ -1,0 +1,112 @@
+titulo: Titanic: la noche que el mundo cambió
+corto: TITANIC
+musica: misterio
+acento: #7fd6ff
+personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
+personaje C: piel=#f1c27d | ropa=#1b2a4a | estilo=canoso | barba=#eeeeee | pantalon=#1b2a4a
+personaje R: piel=#ffdbac | ropa=#6b1f3a | estilo=largo | pelo=#b5562c | vestido=si
+personaje J: piel=#f1c27d | ropa=#8d6e63 | estilo=gorra | gorra=#5d4037 | pantalon=#4e342e
+personaje F: piel=#e0ac69 | ropa=#2c3e50 | estilo=corto | pelo=#3b2a1a | pantalon=#2c3e50
+personaje A: piel=#f1c27d | ropa=#34495e | estilo=corto | pelo=#6b4a2a | pantalon=#2c3e50 | barba=#6b4a2a
+personaje K: piel=#ffdbac | ropa=#ecf0f1 | estilo=calvo | pantalon=#ecf0f1
+
+== set=oceano | cam=cara:N | card=Titanic · la noche que cambió el mundo
+> N habla 0,0
++ barco 3,0,-8 navega vel=0.4
+En abril de 1912, el barco más grande y lujoso jamás construido salió en su primer viaje. Cuatro días después descansaba en el fondo del océano Atlántico. Esta es la historia completa del Titanic, con los detalles que casi nunca se cuentan.
+
+== set=oceano | cam=general | card=10 de abril de 1912 · Southampton | fx=confeti
+> R saluda -2,1
+> J saluda -0.5,1.5
++ barco -2,0,-5 navega vel=0.5 escala=1.1
+El 10 de abril de 1912, el Titanic zarpó de Southampton, en Inglaterra, rumbo a Nueva York. A bordo viajaban millonarios, familias de clase media y cientos de emigrantes que soñaban con empezar una vida nueva en América.
+
+== set=palacio | cam=orbita | card=Un hotel flotante | num=269 metros | sub=de largo, como un edificio de 11 pisos acostado
+> R baila -1,0
+> J baila 1,0
+El barco medía doscientos sesenta y nueve metros de largo. Era como un edificio de once pisos acostado sobre el agua. Tenía piscina, gimnasio, baños turcos, una cancha de squash y restaurantes que competían con los mejores hoteles de Londres.
+
+== set=estudio | cam=general | card=A bordo | num=2.224 | sub=pasajeros y tripulantes | multitud=26
+> R habla -1.3,1
+> J habla 1.3,1
+En total viajaban unas dos mil doscientas personas. Un pasaje de primera clase podía costar lo que un trabajador ganaba en varios años. En tercera clase, en cambio, muchas familias habían vendido todo lo que tenían para pagar el boleto.
+
+== set=oficina | cam=medio | card=Mito · insumergible | panel=¿Insumergible?
+> N piensa 0,0
++ cartel -1.5,0,-1.5 texto=16 compartimentos escala=0.5
+Seguro escuchaste que lo llamaban insumergible. Pero la naviera nunca lo prometió así. La publicidad decía que estaba diseñado para ser prácticamente insumergible, gracias a dieciséis compartimentos estancos. Fueron los periódicos los que convirtieron esa frase en una leyenda.
+
+== set=calle_antigua | cam=cerca:F | card=La llave · que faltó | fx=chispas
+> F sorprendido 0,0
+> F piensa @50%
+Ahora viene un detalle increíble. Un oficial llamado David Blair fue retirado de la tripulación a último momento. Al bajarse del barco, se llevó por error la llave del armario donde estaban los binoculares. Durante todo el viaje, los vigías tuvieron que mirar el mar a simple vista.
+
+== set=bunker | cam=medio | card=14 de abril · avisos de hielo | pantalla=HIELO
+> K escribe 0,0.6
+> K inquieto @60%
++ mesa 0,0,0.8 escala=0.7
+El domingo 14 de abril, el Titanic recibió varios mensajes por radio de otros barcos. Todos decían lo mismo: había hielo en la ruta. Algunos avisos llegaron al puente de mando. Otros se quedaron en la sala de radio, porque los operadores estaban ocupados enviando mensajes privados de los pasajeros.
+
+== set=oceano_noche | cam=general | card=23:40 · ¡Iceberg justo delante! | sacudida=70% | flash=70%
+> F señala -2.5,2
+> F asustado @55%
++ iceberg 2,0,-3 escala=1.4
++ barco -6,0,-5 choca
+A las once y cuarenta de la noche, el vigía Frederick Fleet vio una sombra enorme frente al barco. Tocó la campana tres veces y gritó: iceberg justo delante. El oficial ordenó girar, pero el barco era demasiado grande. Unos treinta y siete segundos después, el costado del Titanic rozó el hielo.
+
+== set=oceano_noche | cam=lateral | card=Un golpe · casi invisible
+> J salta -1,0.5
+> R sorprendido 1,0.5
++ barco 0,0,-4
++ iceberg 4,0,-6
+Muchos pasajeros ni siquiera sintieron el golpe. Algunos dijeron que fue como un pequeño temblor, e incluso hubo quienes jugaron con trozos de hielo que cayeron en la cubierta. Pero bajo el agua, el iceberg había abierto grietas a lo largo de cinco compartimentos. El barco solo podía mantenerse a flote con cuatro.
+
+== set=oficina | cam=medio | card=Una o dos horas · el cálculo fatal | panel=1 a 2 horas
+> A habla -1.2,0
+> C triste 1.2,0
++ mesa 0,0,0.5 escala=0.8
+Thomas Andrews, el arquitecto que había diseñado el barco, revisó los daños. Hizo sus cálculos y le dijo al capitán Edward Smith que el Titanic se hundiría en una o dos horas. No había nada que hacer.
+
+== set=oceano_noche | cam=general | card=Botes salvavidas · solo 20 | num=1.178 | sub=lugares para más de 2.200 personas
+> R asustado -1.5,0.5
+> J asustado 1.5,0.5
++ lancha -3,0,-2 escala=1.2
++ lancha 3,0,-3 escala=1.2
+Y aquí está la parte más dura. El Titanic llevaba solo veinte botes salvavidas, con lugar para unas mil ciento setenta y ocho personas, menos de la mitad de los que estaban a bordo. Y la ley de la época lo permitía, porque las normas se basaban en el peso del barco y no en la cantidad de personas.
+
+== set=habitacion | cam=medio | card=El Californian · tan cerca
+> K duerme 0,0
++ cama 0,0,0
++ reloj -1.6,3.2,-1 reloj
+Mientras tanto, los operadores de radio enviaban pedidos de auxilio sin parar. Un barco llamado Californian estaba relativamente cerca, pero su operador se había ido a dormir y había apagado la radio. Su tripulación incluso vio cohetes blancos en el cielo, pero no entendió que eran señales de emergencia.
+
+== set=palacio | cam=orbita | card=La orquesta · tocó hasta el final | fx=notas
+> K reza -1.5,0
+> J reza 0,0
+> F reza 1.5,0
+Uno de los momentos más recordados es el de la orquesta. Ocho músicos tocaron para calmar a los pasajeros mientras el barco se inclinaba. Ninguno de ellos sobrevivió. Testigos contaron que siguieron tocando hasta casi el final.
+
+== set=oceano_noche | cam=general | card=2:20 · El hundimiento | sacudida=40% | fx=burbujas
++ barco 0,0,-4 hunde escala=1.2
+A las dos y veinte de la madrugada del 15 de abril, el Titanic se partió en dos y desapareció bajo el agua. El mar estaba en calma, como un espejo, y el agua estaba a unos dos grados bajo cero. La mayoría de quienes cayeron al mar murieron por el frío, en cuestión de minutos.
+
+== set=oceano_noche | cam=medio | card=Quién vivió · y quién no | num=1.500 | sub=personas murieron · unas 710 sobrevivieron
+> R triste -1.2,0
+> J llora 1.2,0
++ lancha 0,0,-2
+Murieron más de mil quinientas personas y sobrevivieron unas setecientas diez. Si eras mujer de primera clase, tus posibilidades de salvarte eran altísimas. Si eras hombre de tercera clase, casi no tenías opciones. El naufragio mostró cómo la clase social decidía quién vivía y quién no.
+
+== set=oceano | cam=lateral | card=El Carpathia · al rescate | fx=chispas
+> C celebra 0,1
++ barco -3,0,-5 navega vel=1
++ lancha 2,0,-2
+Cerca de las cuatro de la mañana llegó el Carpathia. Su capitán, Arthur Rostron, había navegado a toda velocidad entre los icebergs, arriesgando su propio barco. Rescató a los sobrevivientes de los botes y los llevó a Nueva York. Después de la tragedia, todos los barcos tuvieron que llevar botes para todos.
+
+== set=oceano_noche | cam=aereo | card=1985 · El hallazgo | num=3.800 metros | sub=de profundidad | fx=burbujas
+> N señala 0,1
++ barco 0,0,-3 hunde
+Durante setenta y tres años nadie supo exactamente dónde estaba. En 1985, el explorador Robert Ballard encontró los restos a casi cuatro kilómetros de profundidad. Hoy, unas bacterias se están comiendo el hierro del casco, y algún día el Titanic podría desaparecer por completo.
+
+== set=oceano | cam=cara:N | card=Sígueme · para más historias
+> N habla 0,0
+Más de cien años después, el Titanic sigue siendo una advertencia: la confianza excesiva puede ser más peligrosa que cualquier iceberg. Si te gustó esta historia, compártela y sígueme para la próxima.

@@ -1,0 +1,55 @@
+titulo: El Triángulo de las Bermudas: el misterio explicado
+corto: Bermudas
+paleta: oceano
+musica: misterio
+
+[titulo | El Triángulo de las Bermudas | ¿Misterio o leyenda?]
+Barcos que desaparecen sin dejar rastro. Aviones que se esfuman en pleno vuelo. Brújulas que se vuelven locas. Durante décadas, el Triángulo de las Bermudas fue el lugar más misterioso del planeta. Pero, ¿qué pasa realmente allí?
+
+[ruta | El triángulo | Miami@25.8,-80.2 > Bermudas@32.3,-64.8 > Puerto Rico@18.2,-66.5 > Miami@25.8,-80.2]
+El famoso triángulo se dibuja uniendo tres puntos: Miami, en Florida, las islas Bermudas y Puerto Rico. Es una zona enorme del océano Atlántico, con un tráfico intenso de barcos y aviones desde hace siglos.
+
+[icono | avion | El vuelo 19]
+La leyenda moderna empezó con una historia real. El 5 de diciembre de 1945, cinco aviones torpederos de la marina de Estados Unidos despegaron de Florida para un vuelo de entrenamiento. Era el vuelo 19, con catorce hombres a bordo.
+
+[icono | radio | No sabemos dónde estamos]
+Durante el vuelo, el líder de la escuadrilla, el teniente Charles Taylor, empezó a decir por radio que sus brújulas no funcionaban y que no sabía dónde estaban. Creía que estaban sobre los cayos de Florida, cuando en realidad probablemente estaban sobre las Bahamas.
+
+[tormenta | El mar se los tragó | avion]
+Las horas pasaron. El tiempo empeoró, cayó la noche y el combustible se agotó. Los cinco aviones desaparecieron. Nunca se encontraron los restos ni a los tripulantes.
+
+[icono | avion | El avión de rescate también desapareció]
+Pero la historia se volvió más extraña. Un hidroavión de rescate salió a buscarlos con trece hombres a bordo. También desapareció. Esa misma noche, un barco petrolero informó haber visto llamas en el cielo y una mancha de combustible en el agua, justo en la zona. Muy probablemente, el avión explotó. Ese modelo era conocido por acumular vapores de combustible.
+
+[icono | barco | El USS Cyclops]
+Hubo otros casos famosos. En 1918, un enorme barco de carga de la marina estadounidense, el USS Cyclops, desapareció con más de trescientas personas a bordo. Nunca envió una señal de auxilio. Sigue siendo una de las mayores pérdidas de la marina de Estados Unidos fuera de combate.
+
+[icono | libro | Nace la leyenda]
+El nombre Triángulo de las Bermudas apareció en 1964, en un artículo de una revista. Y en 1974 se publicó un libro que lo convirtió en un fenómeno mundial: se vendieron millones de copias. Hablaba de portales a otras dimensiones, de extraterrestres e incluso de la tecnología perdida de la Atlántida.
+
+[lista | Teorías extrañas | La Atlántida | Ovnis | Portales a otra dimensión | Burbujas de metano]
+Las teorías eran cada vez más fantásticas. Se habló de cristales de energía de la Atlántida en el fondo del mar, de ovnis que secuestraban barcos, de agujeros en el tiempo y de enormes burbujas de gas metano que hacían hundir los barcos. Ninguna tiene pruebas sólidas.
+
+[icono | ojo | Un bibliotecario investigó]
+En 1975, un bibliotecario llamado Lawrence Kusche decidió investigar los casos uno por uno. Revisó periódicos, informes oficiales y registros del clima. Lo que encontró fue sorprendente.
+
+[mito | Los barcos desaparecían con mar en calma | Muchos casos ocurrieron con tormentas, o lejos del triángulo]
+Descubrió que muchos relatos estaban exagerados o directamente inventados. Algunos barcos que supuestamente desaparecieron con mar en calma, en realidad se hundieron en medio de tormentas. Otros naufragaron en lugares muy lejos del triángulo. Y algunos ni siquiera existieron.
+
+[barras | ¿Más accidentes que en otras zonas? | Triángulo:1 | Otras rutas transitadas:1]
+La aseguradora Lloyd's de Londres y la guardia costera de Estados Unidos llegaron a la misma conclusión: en el triángulo no desaparecen más barcos ni aviones que en cualquier otra zona del océano con tanto tráfico. Las primas de los seguros no son más caras por navegar allí.
+
+[icono | brujula | ¿Y las brújulas?]
+¿Y las brújulas locas? Hay una explicación. En casi todo el planeta, la brújula no apunta exactamente al norte geográfico, sino al norte magnético. En algunas zonas del triángulo, durante muchos años, ambos nortes coincidieron casi en línea recta, y eso podía confundir a navegantes poco experimentados.
+
+[oceano | La corriente del Golfo | barco]
+Además, el triángulo tiene condiciones difíciles. Por allí pasa la corriente del Golfo, rápida y potente, que puede arrastrar restos muy lejos en pocas horas. Hay tormentas repentinas, huracanes, y zonas muy profundas donde los restos se pierden para siempre.
+
+[numero | 8000 | metros de profundidad en la fosa de Puerto Rico]
+Cerca del triángulo está la fosa de Puerto Rico, la parte más profunda del océano Atlántico, con más de ocho mil metros. Si un barco se hunde allí, encontrarlo es prácticamente imposible. Eso no es un misterio; es física.
+
+[icono | barco | Hoy se navega con normalidad]
+Hoy, miles de barcos, cruceros y aviones cruzan el triángulo todos los días sin ningún problema. Si fuera tan peligroso, sería imposible mantener esas rutas tan transitadas entre Estados Unidos, el Caribe y Europa.
+
+[final | El mayor misterio fue cómo nació el mito | Sígueme para más historias]
+El Triángulo de las Bermudas nos enseña algo muy humano: nos encantan los misterios, y a veces una buena historia viaja más rápido que la verdad. Si te gustó, compártela y sígueme para la próxima.

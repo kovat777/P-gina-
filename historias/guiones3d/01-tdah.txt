@@ -1,0 +1,112 @@
+titulo: TDAH: lo que pasa dentro de una mente que no se detiene
+corto: TDAH
+musica: calma
+acento: #ffd23f
+personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
+personaje L: piel=#f1c27d | ropa=#3fa9f5 | estilo=corto | pelo=#6b3e1f | pantalon=#2b2d42
+personaje M: piel=#e0ac69 | ropa=#8e44ad | estilo=largo | pelo=#1b1b1b | pantalon=#34495e | lentes=si
+personaje G: piel=#ffdbac | ropa=#ff7aa8 | estilo=coleta | pelo=#c9a15b | vestido=si
+personaje B: piel=#8d5524 | ropa=#2ecc71 | estilo=gorra | gorra=#e74c3c
+
+== set=estudio | cam=cara:N | card=TDAH · Lo que nadie te explica
+> N habla 0,0
+Imagina que tu cerebro es una radio con cien emisoras sonando al mismo tiempo. Intentas escuchar una sola canción, pero todas suben el volumen a la vez. Así describen muchas personas lo que se siente vivir con TDAH. Hoy te voy a contar qué es de verdad, de dónde viene y qué mitos tienes que dejar de creer.
+
+== set=aula | cam=medio | card=Conoce a Leo · 8 años | pizarra=2 + 2 = ?
+> L escribe 0.9,0.6
+> L inquieto @45%
+> M habla -1.3,-0.6
+> M mira 35 @45%
++ silla 0.9,0,0.6
++ mesa 0.9,0,1.25 escala=0.6
+Este es Leo. Tiene ocho años y está en clase de matemáticas. La maestra explica, pero Leo no para de moverse en la silla. Mueve las piernas, juega con el lápiz, mira al techo. No lo hace para molestar. Simplemente, su cuerpo le pide movimiento todo el tiempo.
+
+== set=aula | cam=cerca:L | card=La paloma · y la clase desapareció | pizarra=Fracciones
+> L distraido 0,0
++ paloma -3,3.4,-3.6 vuela vel=1.1
+De repente, una paloma pasa por la ventana. Y en ese instante, la clase desaparece. Cuando Leo vuelve a mirar la pizarra, ya pasaron cinco minutos y no entiende nada. La maestra le pregunta algo y él no sabe qué responder. Sus compañeros se ríen.
+
+== set=estudio | cam=general | num=5% | sub=de los niños en el mundo | multitud=24
+> N habla 0,2.5
+A Leo le pasa lo mismo que a millones de personas. El trastorno por déficit de atención e hiperactividad, conocido como TDAH, afecta aproximadamente a cinco de cada cien niños en el mundo. Y no desaparece por arte de magia: muchos adultos también lo tienen, aunque nunca hayan recibido un diagnóstico.
+
+== set=cerebro | cam=zoom | card=Dentro del cerebro · funciones ejecutivas | fx=chispas
+> N habla 0,1.5
+> N señala_arriba @50%
+Pero, ¿qué está pasando dentro de su cabeza? El TDAH tiene que ver con las funciones ejecutivas del cerebro. Son como el director de orquesta que decide a qué prestar atención, cuándo frenar un impulso y cómo organizar el tiempo. En el TDAH, ese director existe, pero a veces llega tarde o se distrae.
+
+== set=cerebro | cam=orbita | panel=Dopamina | sub=el mensajero de la motivación | fx=ideas
+> N piensa 0,1.5
+Una pieza clave es la dopamina, un mensajero químico relacionado con la motivación y la recompensa. En el cerebro con TDAH, las tareas aburridas cuestan muchísimo más, porque no generan la misma señal de recompensa. Por eso no es falta de voluntad: es una forma distinta de funcionar.
+
+== set=habitacion | cam=medio | card=Leo · 20 años | panel=Tarea: 10 minutos
+> L escribe 0,0.8
+> L distraido @35%
+> L escribe @75%
++ mesa 0,0,0.2 escala=0.8
++ laptop 0,0.75,0.2
++ telefono 1.3,2.4,0.5 flota
+Ahora Leo tiene veinte años y está en la universidad. Tiene que escribir un trabajo que le tomaría diez minutos. Abre la computadora, pero primero revisa el teléfono. Luego ordena el escritorio. Luego se le ocurre investigar cómo viven los pulpos. Tres horas después, sigue sin escribir una sola línea.
+
+== set=habitacion | cam=cerca:L | card=Superpoder · Hiperfoco | fx=ideas
+> L escribe 0,0.8 expr=concentrado
++ reloj -1.6,3.2,-1 reloj
++ mesa 0,0,0.2 escala=0.8
++ laptop 0,0.75,0.2
+Pero aquí viene algo sorprendente. Cuando algo le apasiona de verdad, Leo puede concentrarse durante horas sin parar, olvidándose hasta de comer. A esto se le llama hiperfoco. El TDAH no es no poder prestar atención: es tener dificultad para dirigir la atención hacia donde uno quiere.
+
+== set=estudio | cam=medio | card=Los 3 tipos · de TDAH
+> G distraido -1.4,0
+> B inquieto 0,0.3
+> L baila 1.4,0
++ cartel -1.4,0,-1.6 texto=Inatento escala=0.5
++ cartel 0,0,-1.6 texto=Hiperactivo escala=0.5
++ cartel 1.4,0,-1.6 texto=Combinado escala=0.5
+Los especialistas describen tres formas principales. El tipo inatento, de personas que se distraen y olvidan cosas, pero no parecen inquietas. El tipo hiperactivo e impulsivo, de quienes no pueden quedarse quietos y actúan sin pensar. Y el tipo combinado, que mezcla los dos.
+
+== set=aula | cam=cerca:G | card=Las niñas · invisibles | pizarra=Silencio
+> G distraido 0,0
+> G triste @60%
+Y aquí hay un problema enorme. Muchas niñas tienen el tipo inatento. No molestan en clase, no se levantan de la silla, solo sueñan despiertas en silencio. Por eso, durante décadas, muchísimas niñas no fueron diagnosticadas hasta ser adultas, o nunca lo fueron.
+
+== set=estudio | cam=medio | card=Mito 1 · El azúcar | panel=FALSO
+> N habla -0.8,0
+> L inquieto 1,0
++ caja_regalo 1,0,-1 aparece escala=0.8 color=#ff4d7d
+Ahora, los mitos. El primero: que el azúcar provoca TDAH o pone a los niños hiperactivos. Varios estudios científicos compararon niños que comían azúcar con otros que no, sin que ni ellos ni sus padres supieran quién era quién. No encontraron diferencias en su comportamiento.
+
+== set=habitacion | cam=medio | card=Mito 2 · La mala crianza | panel=FALSO
+> M triste -1,0
+> B triste 1,0
+> L inquieto 0,1
+Segundo mito: que el TDAH es culpa de padres que no ponen límites. Tampoco es cierto. Los estudios con gemelos muestran que el TDAH tiene un componente genético muy fuerte, comparable al de la estatura. La crianza puede ayudar mucho, pero no lo causa.
+
+== set=castillo | cam=medio | card=1845 · Felipe el inquieto | panel=1845
+> L inquieto 0,0.6
+> L cae @55%
++ mesa 0,0,0 escala=0.9
++ silla 0,0,0.6
+Y no es un invento moderno. En 1845, un médico alemán llamado Heinrich Hoffmann escribió un libro de cuentos con un personaje llamado Felipe el inquieto, un niño que no podía quedarse quieto en la mesa y terminaba cayendo con silla y todo. Muchos lo consideran una de las primeras descripciones de algo parecido al TDAH.
+
+== set=aula | cam=medio | card=1902 · George Still | pizarra=1902
+> M habla -1,0
+> M señala @40%
+> L inquieto 1,0.6
+En 1902, el médico británico George Still dio una serie de conferencias describiendo a niños inteligentes que tenían enormes dificultades para controlar su atención y su conducta. Desde entonces, la ciencia ha avanzado muchísimo, y el nombre y los criterios han cambiado varias veces.
+
+== set=cerebro | cam=orbita | num=3 años | sub=de diferencia en la maduración de algunas zonas
+> N piensa 0,1.5
+Un estudio muy famoso usó resonancias magnéticas en cientos de niños. Descubrió que en los niños con TDAH, algunas zonas de la corteza cerebral maduraban con unos tres años de retraso en promedio. No es un cerebro roto: es un cerebro que sigue su propio ritmo.
+
+== set=parque | cam=seguir:L | card=Qué ayuda · de verdad | fx=corazones
+> L corre -3,0 > 1.5,0
+> L celebra @70%
+¿Y qué ayuda de verdad? El diagnóstico de un profesional, la terapia, estrategias para organizarse, el ejercicio físico, y en muchos casos, medicación. Pero sobre todo, ayuda que el entorno entienda. Cuando a Leo dejaron de llamarlo flojo y empezaron a entenderlo, todo cambió.
+
+== set=estudio | cam=general | card=Campeones · con TDAH | multitud=20 | multitudAccion=aplaude | fx=confeti
+> L celebra 0,1.5
+El nadador Michael Phelps, el atleta con más medallas olímpicas de la historia, fue diagnosticado con TDAH de niño. La gimnasta Simone Biles también habló públicamente de su diagnóstico. Sus historias muestran que el TDAH no define el límite de lo que una persona puede lograr.
+
+== set=estudio | cam=cara:N | card=Sígueme · para más historias
+> N habla 0,0
+Si te reconociste en esta historia, o reconociste a alguien que quieres, no te quedes con la duda y consulta a un especialista. Y recuerda: una mente que no se detiene también puede llegar muy lejos. Sígueme para más historias como esta.

@@ -1,0 +1,55 @@
+titulo: Pompeya: la ciudad congelada en el tiempo
+corto: Pompeya
+paleta: fuego
+musica: tension
+
+[titulo | Pompeya | La ciudad que el volcán congeló en el tiempo]
+Hace casi dos mil años, una ciudad romana llena de vida desapareció en un solo día. Quedó enterrada bajo metros de ceniza, con sus panes en el horno, sus mensajes en las paredes y su gente en el último instante de su vida. Esta es la historia de Pompeya.
+
+[globo | 40.75 | 14.49 | Pompeya, Italia]
+Pompeya estaba en el sur de Italia, cerca de la actual Nápoles, en una bahía preciosa. Era una ciudad próspera, con calles empedradas, teatros, baños públicos, templos y casas lujosas decoradas con pinturas de colores intensos.
+
+[numero | 11000 | habitantes aproximadamente]
+Allí vivían alrededor de once mil personas, aunque las cifras varían según el investigador. Muy cerca se alzaba una montaña verde, cubierta de viñedos. Nadie sabía que era un volcán. Se llamaba Vesubio.
+
+[icono | volcan | Una montaña dormida]
+Hubo señales. Diecisiete años antes, en el año 62, un fuerte terremoto sacudió la zona y dañó muchos edificios. En el momento de la erupción, todavía había obras de reparación en marcha. Pero en esa época nadie relacionaba los terremotos con un volcán a punto de despertar.
+
+[mito | Fue el 24 de agosto del año 79 | Una inscripción hallada en 2018 sugiere que pudo ser en octubre]
+Durante siglos se dijo que la erupción ocurrió el 24 de agosto del año 79. Pero en 2018 los arqueólogos encontraron una inscripción de carbón en una pared, escrita pocos días antes del desastre, con una fecha de mediados de octubre. Además, se hallaron frutas de otoño y braseros encendidos. Hoy muchos expertos creen que fue en otoño.
+
+[fuego | El Vesubio despierta | volcan]
+Alrededor del mediodía, el Vesubio explotó. Una columna gigantesca de gas, ceniza y piedras subió más de treinta kilómetros hacia el cielo. Desde lejos, un joven llamado Plinio la vio y la describió como un pino enorme, con un tronco alto y ramas que se abrían arriba.
+
+[icono | pergamino | Las cartas de Plinio el Joven]
+Ese joven, Plinio el Joven, escribió años después dos cartas contando lo que vio. Son el primer relato detallado de una erupción volcánica de la historia. Tanto que hoy los vulcanólogos llaman erupción pliniana a ese tipo de explosión.
+
+[icono | barco | Plinio el Viejo al rescate]
+Su tío, Plinio el Viejo, era un famoso naturalista y comandante de la flota romana. Al ver la columna, decidió navegar hacia el volcán, primero por curiosidad científica y después para rescatar a la gente de la costa. Murió en la playa, probablemente asfixiado por los gases.
+
+[tormenta | Lluvia de piedras]
+Durante horas, sobre Pompeya cayó una lluvia de piedra pómez y ceniza. Los techos empezaron a hundirse por el peso. Mucha gente huyó en ese momento, y gracias a eso se salvó. Otros se quedaron, escondidos en sus casas, esperando que pasara.
+
+[fuego | La nube ardiente]
+Al día siguiente llegó lo peor. Nubes de gas y ceniza a cientos de grados bajaron por la ladera a gran velocidad. Se llaman flujos piroclásticos. Quienes seguían en la ciudad murieron casi al instante por el calor. Pompeya quedó enterrada bajo unos seis metros de material volcánico.
+
+[linea | 79:La erupción | 1748:Empiezan las excavaciones | 1863:Los moldes de Fiorelli | Hoy:Siguen los hallazgos]
+La ciudad quedó olvidada durante más de mil quinientos años. En 1748 empezaron las excavaciones oficiales. Y lo que encontraron fue una fotografía tridimensional de la vida romana.
+
+[icono | calavera | Los moldes de yeso]
+En 1863, el arqueólogo Giuseppe Fiorelli notó que en la ceniza había huecos con forma humana. Los cuerpos se habían descompuesto, pero la ceniza endurecida había guardado su silueta. Fiorelli llenó esos huecos con yeso y obtuvo moldes de las víctimas en su última postura: protegiéndose la cara, abrazados o acurrucados.
+
+[icono | pergamino | Grafitis en las paredes]
+Lo más humano de Pompeya son sus paredes. Están llenas de grafitis: propaganda electoral, anuncios, declaraciones de amor, insultos y chistes. En una pared alguien escribió algo así como: me asombra, pared, que no te hayas derrumbado con tantas tonterías escritas en ti.
+
+[numero | 80 | locales de comida rápida]
+Los romanos también comían fuera de casa. En Pompeya se encontraron decenas de termopolios, puestos de comida callejera con mostradores de piedra y vasijas empotradas. En uno descubierto recientemente aún había restos de pato, cerdo, caracoles y pescado. Era comida rápida de hace dos mil años.
+
+[icono | columna | Herculano]
+Pompeya no fue la única víctima. La ciudad vecina de Herculano quedó sepultada bajo un material todavía más espeso. Allí, en unos cobertizos junto a la playa, se encontraron cientos de esqueletos de personas que esperaban ser rescatadas por mar. El rescate nunca llegó.
+
+[numero | 600000 | personas viven en la zona roja]
+Y aquí viene lo inquietante. El Vesubio sigue activo. Su última erupción fue en 1944, durante la Segunda Guerra Mundial. Hoy, cientos de miles de personas viven en la llamada zona roja, el área de mayor riesgo, y existen planes de evacuación por si el volcán vuelve a despertar.
+
+[final | Una ciudad que sigue hablando | Sígueme para más historias]
+Pompeya murió en un día, pero gracias a eso podemos caminar por sus calles y leer sus mensajes como si fueran de ayer. Si te gustó esta historia, guárdala y sígueme para la próxima.

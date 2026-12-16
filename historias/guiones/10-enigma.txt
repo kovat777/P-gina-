@@ -1,0 +1,61 @@
+titulo: Enigma: la máquina que escondía los secretos de la guerra
+corto: Enigma
+paleta: matrix
+musica: tension
+
+[titulo | Enigma | La máquina imposible de descifrar]
+Durante la Segunda Guerra Mundial, el ejército alemán tenía una máquina que convertía cualquier mensaje en un galimatías imposible de leer. Creían que nadie podría romperla jamás. Se equivocaron. Y la historia de cómo lo lograron es una de las más fascinantes del siglo veinte.
+
+[codigo | Enigma]
+La máquina se llamaba Enigma. Parecía una máquina de escribir dentro de una caja de madera. Cuando el operador apretaba una letra, se encendía una lucecita con otra letra distinta. Si escribías la palabra hola, podía salir algo como QZMT.
+
+[icono | reloj | Rotores que giran]
+El secreto estaba en sus rotores, unas ruedas con contactos eléctricos que giraban cada vez que se apretaba una tecla. Por eso, la misma letra se convertía en algo diferente cada vez. Si escribías tres veces la letra A, podías obtener tres letras distintas.
+
+[numero | 158 | trillones de combinaciones]
+Además tenía un panel de conexiones con cables que mezclaba todavía más las letras. En total, la versión del ejército podía configurarse de unas ciento cincuenta y ocho trillones de maneras. Probarlas una por una, a mano, habría llevado más tiempo que la edad del universo.
+
+[reloj | 0:00 | La clave cambiaba cada medianoche]
+Y para complicar todo, los alemanes cambiaban la configuración cada día, a medianoche. Así que aunque alguien lograra descifrar los mensajes de un día, al día siguiente tendría que empezar de cero.
+
+[globo | 52.2 | 21.0 | Polonia]
+Lo que muchos no saben es que los primeros en romper Enigma no fueron los británicos, sino los polacos. A comienzos de los años treinta, un joven matemático llamado Marian Rejewski logró reconstruir el funcionamiento interno de la máquina usando matemáticas puras.
+
+[icono | llave | El regalo polaco]
+En julio de 1939, pocas semanas antes de que Alemania invadiera Polonia, los polacos compartieron todo lo que sabían con los británicos y los franceses, incluidas réplicas de la máquina. Ese regalo fue el punto de partida de todo lo que vino después.
+
+[icono | castillo | Bletchley Park]
+En Inglaterra, el gobierno reunió a sus mejores cerebros en una mansión en el campo llamada Bletchley Park. Había matemáticos, lingüistas, campeones de ajedrez y expertos en crucigramas. Todo era tan secreto que muchos no podían contarle a su familia en qué trabajaban.
+
+[icono | bombilla | Alan Turing]
+Entre ellos estaba Alan Turing, un matemático brillante de veintisiete años. Turing diseñó una máquina electromecánica enorme, llamada la Bomba, que probaba combinaciones a gran velocidad para encontrar la configuración del día.
+
+[mito | Turing rompió Enigma él solo | Fue el trabajo de miles de personas, empezando por los polacos]
+Las películas a veces muestran a Turing como un genio solitario que lo hizo todo. Pero la realidad es que fue un trabajo en equipo gigantesco. Su contribución fue enorme, pero se apoyó en el trabajo polaco y en el de miles de personas.
+
+[puntos | 75 | 100 | Tres de cada cuatro eran mujeres]
+De hecho, en Bletchley Park llegaron a trabajar unas diez mil personas. Y aproximadamente tres de cada cuatro eran mujeres. Ellas operaban las máquinas, analizaban mensajes y descifraban códigos. Durante décadas, su trabajo permaneció en secreto.
+
+[lista | Los errores alemanes | Mensajes que empezaban igual | Pronósticos del clima diarios | Una letra nunca era ella misma]
+¿Cómo encontraban la clave? Aprovechando errores humanos. Muchos mensajes alemanes empezaban o terminaban con las mismas palabras, como el parte meteorológico de cada mañana. Y la máquina tenía un defecto: una letra nunca podía convertirse en sí misma. Esa pequeña debilidad eliminaba millones de opciones.
+
+[icono | pergamino | El crucigrama del periódico]
+Una anécdota increíble: en 1942, un periódico británico publicó un crucigrama muy difícil. Quienes lograron resolverlo en menos de doce minutos fueron contactados discretamente. Algunos de ellos terminaron trabajando en el descifrado de códigos.
+
+[oceano | La batalla del Atlántico | barco]
+Descifrar Enigma fue clave en la batalla del Atlántico. Los submarinos alemanes hundían los barcos que llevaban comida y armas a Gran Bretaña. Al leer sus mensajes, los aliados podían desviar los convoyes y evitar a los submarinos.
+
+[barras | Duración estimada de la guerra en Europa | Con Enigma descifrada:6 | Sin descifrarla:8]
+Algunos historiadores calculan que el trabajo de Bletchley Park acortó la guerra en Europa en unos dos años. Es imposible saberlo con exactitud, pero esos dos años podrían significar millones de vidas salvadas.
+
+[icono | corazon | Un final injusto]
+Pero la historia de Turing termina de forma muy triste. En 1952 fue juzgado en Inglaterra por ser homosexual, algo que entonces era delito. Lo obligaron a someterse a un tratamiento hormonal. Murió en 1954, con solo cuarenta y un años.
+
+[linea | 1939:Comienza Bletchley Park | 1954:Muere Turing | 1974:Se revela el secreto | 2013:Perdón real | 2021:Billete de 50 libras]
+El secreto de Enigma se mantuvo durante casi treinta años después de la guerra. En 2013, Turing recibió un perdón oficial de la reina. Y desde 2021, su rostro aparece en el billete de cincuenta libras del Reino Unido.
+
+[icono | atomo | El padre de la computación]
+Hoy, Turing es considerado uno de los padres de la informática y de la inteligencia artificial. Las ideas que imaginó sobre máquinas capaces de seguir instrucciones son la base de las computadoras y los teléfonos que usamos cada día.
+
+[final | Un código roto que cambió la historia | Sígueme para más historias]
+Enigma nos enseña que ningún secreto es perfecto si hay personas brillantes trabajando juntas. Si te gustó esta historia, compártela y sígueme para descubrir la próxima.

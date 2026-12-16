@@ -1,0 +1,107 @@
+titulo: La historia de la computación: del ábaco a la inteligencia artificial
+corto: COMPUTACIÓN
+musica: espacio
+acento: #4cf3ff
+personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
+personaje C: piel=#f1c27d | ropa=#34495e | estilo=canoso | barba=#cccccc | pantalon=#2c3e50
+personaje L: piel=#ffdbac | ropa=#8e44ad | estilo=largo | pelo=#5a3a1a | vestido=si
+personaje T: piel=#f1c27d | ropa=#7f8c8d | estilo=corto | pelo=#3b2a1a | pantalon=#2c3e50
+personaje G: piel=#ffdbac | ropa=#1f3a93 | estilo=coleta | pelo=#bdbdbd | vestido=si | lentes=si
+personaje J: piel=#e0ac69 | ropa=#111111 | estilo=corto | pelo=#2b2b2b | pantalon=#3b5998 | lentes=si
+personaje K: piel=#8d5524 | ropa=#2ecc71 | estilo=gorra | gorra=#e74c3c | escala=0.8
+
+== set=estudio | cam=cara:N | card=Computación · del ábaco a la IA | fx=chispas
+> N habla 0,0
++ telefono 1.3,2.4,0.5 flota
+El teléfono que tienes en la mano es millones de veces más potente que las computadoras que llevaron al ser humano a la Luna. Pero, ¿cómo llegamos hasta aquí? Hoy te cuento la increíble historia de la computación, desde unas piedritas para contar hasta la inteligencia artificial.
+
+== set=calle_antigua | cam=medio | card=Hace miles de años · el ábaco
+> K escribe 0,0.6
+> K celebra @70%
++ mesa 0,0,1.2 escala=0.6
++ bloque -0.3,0.75,1.2 escala=0.15 color=#e74c3c
++ bloque 0,0.75,1.2 escala=0.15 color=#f1c40f
++ bloque 0.3,0.75,1.2 escala=0.15 color=#2ecc71
+Todo empezó con la necesidad de contar. Hace miles de años, en Mesopotamia y luego en China, la gente usaba el ábaco: cuentas que se deslizaban para sumar y restar. Durante siglos fue la herramienta de cálculo más poderosa del mundo, y todavía hoy hay personas que calculan con él más rápido que con una calculadora.
+
+== set=laboratorio | cam=medio | card=1837 · Charles Babbage | panel=Máquina Analítica
+> C habla -1,0
+> C señala @40%
++ computadora_antigua 1.3,0,-0.5 escala=1.2
+En el siglo diecinueve, el matemático inglés Charles Babbage diseñó una máquina gigantesca de engranajes llamada la Máquina Analítica. Tenía memoria, una unidad para calcular, y se programaba con tarjetas perforadas. Era, en teoría, una computadora. El problema es que nunca se llegó a construir completa.
+
+== set=castillo | cam=cerca:L | card=1843 · Ada Lovelace | fx=ideas
+> L piensa 0,0
+> L escribe @55%
+Pero alguien entendió su potencial mejor que nadie: Ada Lovelace, hija del poeta Lord Byron. En 1843 escribió unas notas con un método para que la máquina calculara una serie de números. Por eso se la considera la primera programadora de la historia. Y además imaginó que estas máquinas algún día podrían crear música.
+
+== set=bunker | cam=medio | card=1936 · Alan Turing | pantalla=TURING
+> T piensa 0,0.5
+> T señala_arriba @60%
+En 1936, un joven matemático británico llamado Alan Turing describió una máquina imaginaria capaz de resolver cualquier cálculo si se le daban las instrucciones correctas. Esa idea, la máquina de Turing, es la base teórica de todas las computadoras que existen hoy, incluido tu celular.
+
+== set=bunker | cam=cerca:T | card=Segunda Guerra Mundial · descifrando Enigma | pantalla=ENIGMA | fx=chispas
+> T escribe 0,0.6
+> T celebra @75%
++ computadora_antigua 1.4,0,-0.6
+Durante la Segunda Guerra Mundial, Turing trabajó en secreto en Bletchley Park para descifrar los mensajes de la máquina Enigma, que usaban los nazis. Su equipo construyó máquinas que probaban miles de combinaciones. Muchos historiadores creen que su trabajo acortó la guerra y salvó millones de vidas.
+
+== set=laboratorio | cam=general | card=1946 · ENIAC | num=30 toneladas | sub=y 18.000 tubos de vacío | fx=chispas
+> G camina -3,0 > -1,0
+> L camina 3,0 > 1.2,0
++ computadora_antigua -2,0,-2 escala=1.4
++ computadora_antigua 0,0,-2.5 escala=1.4
++ computadora_antigua 2,0,-2 escala=1.4
+En 1946 se presentó ENIAC, una de las primeras computadoras electrónicas. Pesaba unas treinta toneladas, ocupaba una habitación entera y tenía unos dieciocho mil tubos de vacío. Y un dato que casi nadie conoce: quienes la programaban eran seis mujeres matemáticas, que durante décadas no recibieron ningún reconocimiento.
+
+== set=laboratorio | cam=cerca:G | card=1947 · El primer bug | fx=chispas
+> G sorprendido 0,0
+> G señala @50%
+Por cierto, ¿sabes por qué a los errores informáticos les decimos bugs? En 1947, el equipo de Grace Hopper encontró una polilla atrapada dentro de la computadora Mark Dos, en Harvard. La pegaron en su cuaderno con una nota: primer caso real de bicho encontrado. Hopper además ayudó a crear lenguajes de programación modernos.
+
+== set=laboratorio | cam=zoom | card=1947 · El transistor | panel=Transistor
+> N habla 0,1
++ chip 1.7,3.2,-1.5 gira escala=0.9
+Ese mismo año, en los Laboratorios Bell, tres científicos inventaron el transistor, un interruptor diminuto que reemplazó a los enormes tubos de vacío. Luego llegó el circuito integrado, que ponía muchos transistores juntos en un solo chip. Las computadoras empezaron a encogerse, y a volverse cada vez más rápidas.
+
+== set=espacio | cam=orbita | card=1965 · Ley de Moore | num=50.000.000.000 | sub=transistores en un chip moderno
+> N señala_arriba 0,1
++ chip -1.8,3.4,-2 gira escala=0.9
+En 1965, Gordon Moore, cofundador de Intel, predijo que el número de transistores en un chip se duplicaría cada uno o dos años. Y durante décadas se cumplió. Hoy, un chip del tamaño de una uña puede tener decenas de miles de millones de transistores, cada uno más pequeño que un virus.
+
+== set=luna | cam=general | card=1969 · Apolo 11 | fx=estrellas
+> T salta 0,0
++ cohete 3,0,-3
+En 1969, la computadora de guía del Apolo once ayudó a llevar a los astronautas a la Luna. Tenía muchísima menos memoria que cualquier teléfono actual. Ese mismo año nació ARPANET, una red que conectaba computadoras de universidades en Estados Unidos. Era el abuelo de internet.
+
+== set=habitacion | cam=medio | card=1976 · Nace la computadora personal
+> J escribe 0,0.8
+> J celebra @70%
++ mesa 0,0,0.2 escala=0.8
++ computadora_antigua 1.2,0,-0.6 escala=0.8
+En los años setenta, dos jóvenes llamados Steve Jobs y Steve Wozniak armaron su primera computadora en un garaje. Al mismo tiempo, Bill Gates y Paul Allen fundaban Microsoft. Su idea parecía una locura: que cada persona tuviera una computadora en su casa. En pocos años, eso se volvió realidad.
+
+== set=ciudad_noche | cam=general | card=1989 · La World Wide Web | fx=ideas | multitud=16 | multitudAccion=sorprendido
+> N señala 0,1.5
+En 1989, el científico británico Tim Berners-Lee, que trabajaba en el CERN, propuso la World Wide Web: páginas conectadas con enlaces que cualquiera podía visitar. Y lo más importante: decidió no patentarla y dejarla libre para todo el mundo. Gracias a eso, internet explotó.
+
+== set=ciudad | cam=seguir:K | card=2007 · Internet en el bolsillo
+> K camina -4,0 > 2,0
+> K distraido @60%
++ telefono 0,2.6,0.5 flota
+En 2007 llegaron los teléfonos inteligentes con pantalla táctil. De pronto, internet, la cámara, el mapa y la música cabían en el bolsillo. Hoy hay más teléfonos móviles en el mundo que personas, y para millones de personas el celular es su única computadora.
+
+== set=laboratorio | cam=medio | card=2022 · La era de la IA | fx=chispas
+> N habla -1.3,0
+> N sorprendido @50%
++ robot 1.3,0,0 aparece
+A finales de 2022, el mundo conoció a ChatGPT y la inteligencia artificial generativa se volvió masiva. Programas capaces de escribir, traducir, crear imágenes y programar. Hoy la inteligencia artificial está en el buscador, en el teléfono y en el trabajo de millones de personas, y avanza a una velocidad que nunca habíamos visto.
+
+== set=espacio | cam=orbita | card=El futuro · computación cuántica | fx=estrellas
+> N piensa 0,1
++ chip 1.8,3.6,-2 gira escala=0.9
+Y lo que viene puede ser todavía más grande: las computadoras cuánticas, que usan las reglas de la física cuántica para resolver ciertos problemas imposibles para las computadoras normales. Todavía son experimentales, pero empresas y gobiernos de todo el mundo compiten por dominarlas.
+
+== set=estudio | cam=cara:N | card=Sígueme · para más historias
+> N habla 0,0
+Del ábaco a la inteligencia artificial, todo empezó con la curiosidad de unas pocas personas que se atrevieron a imaginar. Quién sabe, quizás el próximo gran invento salga de alguien que está viendo este video. Sígueme para más historias como esta.

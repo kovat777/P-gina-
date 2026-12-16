@@ -1,0 +1,58 @@
+titulo: Voyager: el mensaje que la humanidad lanzó a las estrellas
+corto: Voyager
+paleta: espacio
+musica: espacio
+
+[titulo | Voyager | El mensaje que lanzamos a las estrellas]
+En este momento, mientras escuchas esto, hay un objeto hecho por humanos viajando fuera de nuestro sistema solar. Lleva un disco de oro con nuestra música, nuestras voces y fotos de la Tierra. Esta es la historia de las sondas Voyager.
+
+[linea | 20 agosto 1977:Despega Voyager 2 | 5 septiembre 1977:Despega Voyager 1]
+En 1977, la NASA lanzó dos sondas gemelas. Curiosamente, la Voyager 2 salió primero, el 20 de agosto, y la Voyager 1 lo hizo dos semanas después. Se llamó Voyager 1 porque iba por una ruta más rápida y llegaría antes a Júpiter.
+
+[icono | planeta | Una alineación cada 176 años]
+Fue un momento perfecto. Los planetas gigantes estaban alineados de una forma que ocurre más o menos cada ciento setenta y seis años. Eso permitía que una nave usara la gravedad de un planeta como impulso para saltar al siguiente, como una piedra que rebota en el agua.
+
+[espacio | Júpiter, 1979]
+En 1979 llegaron a Júpiter. Descubrieron que su luna Ío tenía volcanes activos, los primeros vistos fuera de la Tierra. Era la primera vez que veíamos que en otro mundo también había erupciones. Después pasaron por Saturno y fotografiaron sus anillos con un detalle nunca antes visto.
+
+[ruta | El gran viaje de la Voyager 2 | Tierra@0,-80 > Júpiter@10,-40 > Saturno@20,0 > Urano@10,40 > Neptuno@-5,80]
+La Voyager 2 hizo algo que ninguna otra nave ha repetido. Visitó los cuatro planetas gigantes: Júpiter, Saturno, Urano y Neptuno. Hasta hoy, es la única nave que ha visto de cerca a Urano y a Neptuno.
+
+[icono | moneda | El disco de oro]
+Pero lo más especial de estas sondas no son sus cámaras. Cada una lleva un disco de cobre bañado en oro, como un viejo disco de vinilo. Es un mensaje para cualquier civilización que algún día pudiera encontrarlas. Una botella lanzada al océano cósmico.
+
+[lista | Qué hay en el disco | Saludos en 55 idiomas | 115 imágenes de la Tierra | 90 minutos de música | Sonidos de la naturaleza]
+El equipo que lo preparó, dirigido por el astrónomo Carl Sagan, tuvo que decidir qué mostrar de la humanidad. Incluyeron saludos en cincuenta y cinco idiomas, ciento quince imágenes, sonidos de la Tierra como el viento, la lluvia, un beso o el llanto de un bebé, y música de muchas culturas.
+
+[icono | ondas | De Bach a Chuck Berry]
+En la música hay obras de Bach, Mozart y Beethoven, junto a cantos de Perú, Indonesia o Senegal, y hasta rock and roll con Johnny B. Goode de Chuck Berry. En el disco también se grabaron las ondas cerebrales de una mujer, Ann Druyan, mientras pensaba en la historia, en la vida y en el amor.
+
+[icono | corazon | Una historia de amor]
+Y aquí hay un detalle precioso. Mientras preparaban el disco, Ann Druyan y Carl Sagan se enamoraron. Se comprometieron por teléfono, en una llamada, pocos días antes de que ella grabara sus ondas cerebrales. Así que, en cierto modo, en el disco viaja también un enamoramiento.
+
+[icono | llave | Instrucciones para extraterrestres]
+En la cubierta del disco hay dibujos que explican cómo reproducirlo y dónde está la Tierra, usando la posición de catorce púlsares, unas estrellas que emiten pulsos regulares como faros cósmicos. Es un mapa que, en teoría, una civilización avanzada podría descifrar.
+
+[puntos | 1 | 200 | Un punto azul pálido]
+En 1990, cuando la Voyager 1 ya estaba a unos seis mil millones de kilómetros, Carl Sagan pidió que la girasen para tomar una última foto de la Tierra. En la imagen, nuestro planeta aparece como un puntito diminuto, menor que un píxel, suspendido en un rayo de luz.
+
+[cita | Ese es nuestro hogar. Esos somos nosotros. | Carl Sagan, sobre el punto azul pálido]
+Sagan escribió que en ese punto está todo lo que conocemos: cada persona que amaste, cada rey, cada guerra, cada historia. Y que esa foto muestra lo importante que es cuidarnos unos a otros y proteger el único hogar que tenemos.
+
+[icono | sol | Fuera del sistema solar]
+En 2012, la Voyager 1 cruzó la heliopausa, el límite donde termina la burbuja de viento que sopla el Sol. Fue el primer objeto humano en llegar al espacio interestelar. La Voyager 2 lo logró en 2018.
+
+[numero | 24000000000 | kilómetros de la Tierra]
+Hoy, la Voyager 1 está a más de veinticuatro mil millones de kilómetros. Es tan lejos que una señal de radio, viajando a la velocidad de la luz, tarda casi un día entero en llegar hasta ella. Y otro día más en volver.
+
+[barras | Memoria | Voyager en kilobytes:69 | Una foto de celular en kilobytes:3000]
+Lo increíble es que lo hace con computadoras de los años setenta, con unos sesenta y nueve kilobytes de memoria. Una sola foto de tu celular ocupa miles de veces más. Y aun así, siguen enviando datos casi cincuenta años después.
+
+[icono | atomo | La energía se acaba]
+Las sondas funcionan con baterías nucleares de plutonio, que pierden potencia cada año. Los ingenieros han ido apagando instrumentos, uno por uno, para ahorrar energía. En algún momento de la próxima década dejarán de comunicarse. Pero seguirán viajando, en silencio, durante millones de años.
+
+[espacio | Dentro de 40.000 años]
+Dentro de unos cuarenta mil años, la Voyager 1 pasará cerca de otra estrella. Para entonces, quizás la humanidad haya cambiado por completo. Pero ese disco seguirá ahí, con una canción de Chuck Berry y un saludo en español que dice: hola y saludos a todos.
+
+[final | Una carta para el futuro | Sígueme para más historias]
+Las Voyager son nuestra carta al universo. Quizás nadie la lea jamás, pero dice algo hermoso de nosotros: que una especie pequeña, en un punto azul, quiso decir hola. Si te gustó esta historia, sígueme para más.

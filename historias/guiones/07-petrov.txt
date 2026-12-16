@@ -1,0 +1,55 @@
+titulo: Stanislav Petrov: el hombre que salvó al mundo
+corto: Petrov
+paleta: sangre
+musica: tension
+
+[titulo | El hombre que salvó al mundo | Y casi nadie conoce su nombre]
+Hay una persona a la que probablemente le debes la vida, y seguramente nunca escuchaste su nombre. Una noche de 1983, tuvo en sus manos la decisión de iniciar una guerra nuclear. Y decidió no hacerlo.
+
+[versus | Estados Unidos | Unión Soviética | cohete | cohete]
+Estamos en plena Guerra Fría. Estados Unidos y la Unión Soviética tenían miles de armas nucleares apuntándose mutuamente. La idea era simple y aterradora: si uno atacaba, el otro respondería de inmediato, y ambos quedarían destruidos.
+
+[icono | avion | Septiembre de 1983]
+Y 1983 fue uno de los años más tensos. A principios de septiembre, un caza soviético derribó un avión de pasajeros de Corea del Sur que se había desviado sobre territorio soviético. Murieron doscientas sesenta y nueve personas. La desconfianza entre ambos países estaba en su punto máximo.
+
+[globo | 55.0 | 37.4 | Serpujov-15, cerca de Moscú]
+En las afueras de Moscú había un búnker secreto llamado Serpujov-15. Desde allí, los militares soviéticos vigilaban un sistema de satélites diseñado para detectar el lanzamiento de misiles estadounidenses.
+
+[reloj | 0:15 | 26 de septiembre de 1983]
+La noche del 26 de septiembre de 1983, el oficial de guardia era el teniente coronel Stanislav Petrov. Tenía cuarenta y cuatro años, y en realidad ni siquiera debía estar allí: estaba cubriendo el turno de un compañero. Poco después de la medianoche, todo cambió.
+
+[radar | LANZAMIENTO DETECTADO]
+De repente, las alarmas sonaron y en la pantalla apareció una palabra en letras rojas: lanzamiento. El sistema indicaba que un misil había despegado desde una base en Estados Unidos y se dirigía hacia la Unión Soviética. El sistema decía que la fiabilidad era la más alta.
+
+[numero | 5 | misiles en camino]
+Unos minutos después, la computadora detectó un segundo misil. Luego un tercero, un cuarto y un quinto. Según la máquina, cinco misiles nucleares volaban hacia su país. Petrov tenía que informar a sus superiores, y ellos tendrían muy poco tiempo para decidir si contraatacaban.
+
+[icono | reloj_arena | Minutos para decidir]
+El protocolo era claro: debía reportar el ataque. Si lo hacía, era muy probable que la Unión Soviética lanzara su respuesta nuclear contra Estados Unidos. Y Estados Unidos respondería. Millones de personas podían morir en cuestión de horas.
+
+[lista | Lo que pensó Petrov | Un ataque real usaría cientos de misiles | Los radares de tierra no veían nada | El sistema era nuevo y tenía fallos]
+Pero algo no le cuadraba. Pensó que si Estados Unidos iniciaba una guerra nuclear, no lanzaría solo cinco misiles, sino cientos, para destruir todo de una vez. Además, los radares terrestres no confirmaban nada. Y el sistema de satélites era nuevo, y no confiaba del todo en él.
+
+[cita | Tenía la sensación de estar sentado en una sartén caliente. | Stanislav Petrov]
+Petrov contó años después que no tenía forma de saberlo con certeza. Que era una apuesta. Dijo que sentía las piernas débiles y que tenía la sensación de estar sentado en una sartén caliente. Tomó el teléfono y dijo que era una falsa alarma.
+
+[reloj | 0:40 | La espera más larga]
+Y luego vino la espera. Si estaba equivocado, en pocos minutos los misiles caerían sobre su país sin que nadie hubiera respondido. Los minutos pasaron. Uno, cinco, diez. No cayó nada. Petrov había tenido razón.
+
+[icono | sol | Un reflejo del Sol]
+Más tarde se descubrió la causa del error. Los satélites habían confundido el reflejo de la luz del Sol sobre unas nubes muy altas con el fuego de los motores de misiles. Una coincidencia de posición entre el Sol, las nubes y los satélites engañó a toda la máquina.
+
+[mito | Petrov fue tratado como un héroe | Fue reprendido por no completar bien su diario de guardia]
+Uno pensaría que lo condecoraron como héroe. Nada de eso. Durante la investigación, sus superiores le reprocharon no haber anotado todo correctamente en su diario de guardia. Además, reconocer que el sistema había fallado era vergonzoso para los altos mandos. La historia quedó en secreto.
+
+[linea | 1983:La falsa alarma | 1998:El mundo conoce la historia | 2006:Homenaje en la ONU | 2017:Muere en silencio]
+El mundo recién conoció lo ocurrido en 1998, cuando un antiguo superior lo contó en sus memorias. A partir de ahí, Petrov recibió premios internacionales y fue invitado a Naciones Unidas. Él siempre repetía lo mismo: que solo había hecho su trabajo.
+
+[icono | casco | Noviembre de 1983, otra vez al borde]
+Y lo más inquietante: solo unas semanas después, en noviembre de 1983, la OTAN realizó un ejercicio militar llamado Able Archer, que simulaba la preparación de un ataque nuclear. Algunos líderes soviéticos creyeron que podía ser real. Fue otro de los momentos más peligrosos de la Guerra Fría.
+
+[puntos | 1 | 300 | Una sola decisión]
+Stanislav Petrov murió en mayo de 2017, en un pequeño pueblo cerca de Moscú, casi en el olvido. Su muerte se conoció meses después. Vivió de manera sencilla, lejos de la fama, y nunca se consideró un héroe.
+
+[final | A veces dudar salva al mundo | Sígueme para más historias]
+Su historia nos deja una lección enorme: las máquinas pueden fallar, y a veces una persona que se detiene a pensar puede evitar una catástrofe. Si te gustó esta historia, compártela y sígueme para la próxima.

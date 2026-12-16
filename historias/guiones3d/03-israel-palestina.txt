@@ -1,0 +1,129 @@
+titulo: Israel y Palestina: la historia completa explicada fácil
+corto: ISRAEL Y PALESTINA
+musica: tension
+acento: #5ec8ff
+personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
+personaje A: piel=#e8c39e | ropa=#2e86de | estilo=corto | pelo=#3b2a1a | pantalon=#2c3e50
+personaje B: piel=#c99a6b | ropa=#27ae60 | estilo=corto | pelo=#1b1b1b | pantalon=#3d3d3d
+personaje F: piel=#e0ac69 | ropa=#ecf0f1 | estilo=canoso | barba=#dddddd | pantalon=#7f8c8d
+personaje K: piel=#d9a066 | ropa=#ff7aa8 | estilo=coleta | pelo=#2b1a0f | vestido=si | escala=0.75
+personaje J: piel=#f1c27d | ropa=#f39c12 | estilo=gorra | gorra=#2980b9 | escala=0.75
+personaje S: piel=#f1c27d | ropa=#8e1d1d | estilo=casco | pantalon=#4a4a4a
+
+== set=estudio | cam=cara:N | card=Israel y Palestina · explicado fácil
+> N habla 0,0
+Es uno de los conflictos más largos y dolorosos del mundo. Aparece en las noticias casi todos los días, pero muy pocos conocen su historia completa. Hoy te la voy a contar desde el principio, con calma y sin tomar partido, para que entiendas por qué es tan difícil encontrar la paz.
+
+== set=calle_antigua | cam=orbita | card=Jerusalén · una ciudad, tres religiones | fx=polvo
+> F reza 0,0
++ cupula 2,0,-7
++ muro -3,0,-5 escala=0.6 color=#d8c9a3
++ olivo -3,0,-2
++ olivo 3.5,0,-3
+Todo ocurre en una franja de tierra entre el río Jordán y el mar Mediterráneo. En su centro está Jerusalén, una ciudad sagrada para tres religiones. Para los judíos, allí está el Muro de los Lamentos. Para los musulmanes, la mezquita de Al Aqsa. Y para los cristianos, el lugar donde Jesús fue crucificado.
+
+== set=desierto | cam=general | card=Hace más de 3.000 años · una tierra disputada
+> F camina -3,0 > 0,0
+> A camina 3,0 > 1.2,0
++ ruinas 0,0,-5
+Durante miles de años, esa tierra fue hogar de muchos pueblos y conquistada por muchos imperios: egipcios, babilonios, romanos, árabes, cruzados y otomanos. Los judíos fueron expulsados en gran parte por los romanos y se dispersaron por el mundo, pero siempre conservaron un vínculo profundo con esa tierra.
+
+== set=calle_antigua | cam=medio | card=Siglo XIX · Imperio otomano | num=400 | sub=años de dominio otomano
+> B habla -1.2,0
+> F habla 1.2,0
++ casa_colonial -3,0,-4
++ palmera 3,0,-3
+Durante unos cuatrocientos años, la región formó parte del Imperio otomano. La mayoría de sus habitantes eran árabes, musulmanes y cristianos, con una minoría judía. A finales del siglo diecinueve, en Europa, los judíos sufrían persecuciones terribles, y nació un movimiento llamado sionismo, que proponía crear un hogar nacional judío en esa tierra.
+
+== set=oficina | cam=medio | card=1917 · La Declaración Balfour | panel=1917
+> S habla 0,0
+> S escribe @50%
++ mesa 0,0,0.6 escala=0.9
++ libro 0,0.9,0.6
+En la Primera Guerra Mundial, el Imperio otomano fue derrotado y los británicos tomaron el control de la región. En 1917, el gobierno británico prometió apoyar un hogar nacional para el pueblo judío en Palestina, sin perjudicar los derechos de las comunidades no judías. Muchos historiadores creen que fue una promesa imposible de cumplir para ambos.
+
+== set=calle_antigua | cam=general | card=Años 20 y 30 · crece la tensión | fx=humo | multitud=16 | multitudAccion=enojado
+> A enojado -1.5,0.5
+> B enojado 1.5,0.5
+Miles de judíos llegaron huyendo de Europa. Los árabes palestinos temían perder su tierra y su país. Hubo protestas, revueltas y ataques de ambos lados. Los británicos ya no sabían cómo controlar la situación, y cada año la tensión crecía un poco más.
+
+== set=museo | cam=cerca:F | card=El Holocausto · 6 millones | num=6.000.000 | sub=de judíos asesinados por el régimen nazi
+> F triste 0,0
+> F llora @55%
+Entonces llegó la Segunda Guerra Mundial y el Holocausto. El régimen nazi asesinó a unos seis millones de judíos en Europa. Después de ese horror, muchos supervivientes no tenían a dónde volver, y la presión internacional para crear un Estado judío se volvió enorme.
+
+== set=museo | cam=medio | card=1947 · El plan de la ONU | panel=Dos Estados
+> N señala -1.5,0
++ cartel 1,0,-1.2 texto=ONU 1947 escala=0.6
+En 1947, las Naciones Unidas propusieron dividir el territorio en dos Estados, uno judío y uno árabe, con Jerusalén bajo control internacional. Los líderes judíos aceptaron el plan. Los líderes árabes lo rechazaron, porque consideraban injusto dividir una tierra donde los árabes eran la mayoría.
+
+== set=desierto | cam=general | card=1948 · Nace Israel | fx=humo | sacudida=45% | flash=45%
+> A celebra -1.5,0
+> B asustado 1.5,0
+> B corre @55%
+El 14 de mayo de 1948 se proclamó el Estado de Israel. Al día siguiente, varios países árabes le declararon la guerra. Israel ganó y terminó con más territorio que el del plan de la ONU. Para los israelíes fue su guerra de independencia. Para los palestinos fue la Nakba, que significa la catástrofe.
+
+== set=desierto | cam=seguir:B | card=La Nakba · 700.000 refugiados | num=700.000 | sub=palestinos huyeron o fueron expulsados
+> B camina -4,0 > 2,0
+> K camina -5,0.6 > 1,0.6
+> B triste @80%
+Unos setecientos mil palestinos huyeron o fueron expulsados de sus hogares, y muchos nunca pudieron regresar. Sus descendientes son hoy millones de refugiados en Gaza, Cisjordania, Jordania, Líbano y Siria. Al mismo tiempo, cientos de miles de judíos dejaron o fueron expulsados de países árabes y se instalaron en Israel.
+
+== set=desierto | cam=aereo | card=1967 · La guerra de los Seis Días | num=6 días | sacudida=20% | fx=polvo
+> S corre -4,0 > 2,0
++ muro 0,0,-4 escala=0.8
+En 1967, tras meses de tensión con sus vecinos, Israel lanzó un ataque y en solo seis días tomó Cisjordania, Jerusalén Este, la Franja de Gaza, los Altos del Golán y la península del Sinaí. Desde entonces, millones de palestinos viven bajo ocupación militar israelí, y ese es uno de los puntos centrales del conflicto.
+
+== set=ciudad | cam=medio | card=Los asentamientos · y la intifada | fx=humo
+> J corre 2,0 > -1,0
+> A enojado 1.5,0
++ casa -3,0,-3
++ casa 3,0,-4
+Israel empezó a construir asentamientos de población judía en los territorios ocupados, algo que la mayoría de la comunidad internacional considera ilegal. En 1987 estalló la primera intifada, un levantamiento palestino. Ese mismo año nació Hamás, un grupo islamista armado que rechaza la existencia de Israel.
+
+== set=palacio | cam=medio | card=1993 · Los Acuerdos de Oslo | fx=confeti | multitud=14 | multitudAccion=aplaude
+> A camina -2.5,0 > -0.6,0
+> B camina 2.5,0 > 0.6,0
+> A abraza @55% expr=feliz
+> B abraza @55% expr=feliz
++ paloma 0,4,-2 vuela
+En 1993 llegó un momento histórico: los Acuerdos de Oslo. El primer ministro israelí Isaac Rabin y el líder palestino Yasser Arafat se dieron la mano en Washington. Se creó la Autoridad Palestina y parecía que la paz estaba cerca. Dos años después, Rabin fue asesinado por un extremista israelí que se oponía al acuerdo.
+
+== set=ruinas | cam=medio | card=2000 a 2022 · la paz se aleja | fx=ceniza
+> B triste -1,0
+> A triste 1,0
++ muro 0,0,-2.5
++ escombros 2.5,0,-1
+Vino la segunda intifada, con atentados suicidas en Israel y duras operaciones militares en territorio palestino. Israel construyó un muro de separación en Cisjordania. En 2005 se retiró de Gaza, pero en 2007 Hamás tomó el control de la Franja, e Israel y Egipto le impusieron un bloqueo. Siguieron varias guerras en Gaza.
+
+== set=ciudad_noche | cam=general | card=7 de octubre de 2023 | num=1.200 | sub=muertos en Israel · unos 250 secuestrados | sacudida=30% | flash=30% | fx=humo
+> A asustado -1,0
+> K asustado 1,0.5
+El 7 de octubre de 2023, Hamás lanzó un ataque sorpresa contra el sur de Israel. Unas mil doscientas personas fueron asesinadas, la mayoría civiles, y unas doscientas cincuenta fueron llevadas como rehenes a Gaza. Fue el día más mortífero para los judíos desde el Holocausto.
+
+== set=ruinas | cam=orbita | card=La guerra en Gaza · crisis humanitaria | fx=ceniza | sacudida=15%
+> J llora 0,0.5
+> B triste 1.5,0
++ escombros -2,0,-1
++ escombros 2.5,0,-2
++ edificio -4,0,-6 tiembla
+Israel respondió con una ofensiva masiva en Gaza para destruir a Hamás y recuperar a los rehenes. Según las autoridades de salud de Gaza, decenas de miles de palestinos murieron, muchos de ellos mujeres y niños. Gran parte de la Franja quedó destruida, casi toda su población fue desplazada y la ONU advirtió de hambruna.
+
+== set=estudio | cam=medio | card=Qué está en juego · los nudos del conflicto | panel=¿Dos Estados?
+> A piensa -1.3,0
+> B piensa 1.3,0
++ cartel -1.4,0,-1.8 texto=Fronteras escala=0.45
++ cartel 0,0,-1.8 texto=Jerusalén escala=0.45
++ cartel 1.4,0,-1.8 texto=Refugiados escala=0.45
+A finales de 2025 se acordó un alto el fuego frágil y un intercambio de rehenes y prisioneros. Pero los grandes problemas siguen sin resolverse: las fronteras, el futuro de Jerusalén, los refugiados, los asentamientos y la seguridad de ambos pueblos. Muchos países apoyan la solución de dos Estados, pero llevarla a la práctica parece cada vez más difícil.
+
+== set=parque | cam=medio | card=Dos pueblos · una misma tierra | fx=corazones
+> K saluda -1,0
+> J saluda 1,0
++ olivo 0,0,-2
++ paloma 0,4,-1 vuela
+Detrás de cada número hay familias, niños y abuelos que solo quieren vivir en paz y en seguridad. Israelíes y palestinos sienten esa tierra como su hogar. Entender su historia, con todo su dolor, es el primer paso para dejar de ver enemigos y empezar a ver personas.
+
+== set=estudio | cam=cara:N | card=Sígueme · para más historias
+> N habla 0,0
+Esta es una historia que todavía se está escribiendo. Si te ayudó a entenderla mejor, compártela con alguien que la necesite. Y cuéntame en los comentarios qué otro tema del mundo actual quieres que te explique. Sígueme para más historias como esta.

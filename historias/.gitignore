@@ -1,0 +1,7 @@
+# modelos de voz (pesados, se descargan aparte)
+voz/
+# dependencias
+motor3d/node_modules/
+__pycache__/
+# versión 2D descartada (estilo demasiado básico)
+videos/

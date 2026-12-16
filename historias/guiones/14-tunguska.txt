@@ -1,0 +1,58 @@
+titulo: Tunguska: la explosión que arrasó un bosque entero
+corto: Tunguska
+paleta: noche
+musica: misterio
+
+[titulo | Tunguska 1908 | La explosión más grande que nadie vio venir]
+Una mañana de verano de 1908, en lo más remoto de Siberia, el cielo se partió en dos. Una explosión cientos de veces más potente que una bomba atómica derribó millones de árboles. Y durante décadas, nadie supo qué la había provocado.
+
+[globo | 60.9 | 101.9 | Tunguska, Siberia]
+Estamos junto al río Tunguska Pedregoso, en el centro de Siberia, Rusia. Una región enorme de bosques, pantanos y ríos, donde casi no vivía nadie. Era uno de los lugares más aislados del planeta.
+
+[reloj | 7:14 | 30 de junio de 1908]
+Eran alrededor de las siete y cuarto de la mañana del 30 de junio de 1908. Los pocos habitantes de la zona, pastores de renos y algunos comerciantes, vieron algo increíble: una columna de luz azulada, casi tan brillante como el Sol, cruzando el cielo.
+
+[fuego | La explosión]
+Después llegó un destello cegador y una explosión terrible. Siguió una onda de calor tan intensa que se sentía como si la ropa empezara a arder. Luego, un estruendo como de cañonazos y un viento huracanado que barrió todo a su paso.
+
+[icono | casco | El testigo de Vanavara]
+En un puesto comercial llamado Vanavara, a unos sesenta y cinco kilómetros, un hombre estaba sentado en el porche de su casa. Contó que el cielo se abrió en llamas, que sintió un calor insoportable en la camisa y que la onda expansiva lo lanzó varios metros de su silla.
+
+[numero | 80000000 | árboles derribados]
+La explosión derribó unos ochenta millones de árboles en un área de más de dos mil kilómetros cuadrados. Es una superficie más grande que muchas ciudades enteras juntas. Si hubiera ocurrido sobre una gran ciudad, la habría destruido por completo.
+
+[barras | Energía en kilotones | Bomba de Hiroshima:15 | Tunguska, estimación:12000]
+Los científicos calculan que la explosión liberó una energía de entre diez y quince megatones. Eso es alrededor de mil veces la bomba de Hiroshima. Los sismógrafos la registraron a miles de kilómetros, y los barómetros de Inglaterra detectaron la onda de presión en el aire.
+
+[icono | luna | Noches brillantes en Europa]
+Durante varias noches después, el cielo de Europa y Asia brilló de forma extraña. En algunas ciudades, como Londres, la gente podía leer el periódico en la calle a medianoche sin luz artificial. Nadie entendía qué estaba pasando.
+
+[linea | 1908:La explosión | 1917:Revolución rusa | 1927:Primera expedición | 1958:Nuevos estudios]
+Pero nadie fue a investigar. La zona era remota y Rusia vivía años muy agitados: guerra, revolución y crisis. Pasaron casi veinte años hasta que alguien llegó al lugar.
+
+[icono | brujula | Leonid Kulik]
+En 1927, el científico Leonid Kulik organizó la primera expedición. Estaba convencido de que encontraría un enorme meteorito de hierro. Cuando llegó, vio kilómetros y kilómetros de árboles tumbados, todos apuntando hacia afuera, como si alguien los hubiera peinado desde un punto central.
+
+[mito | Tiene que haber un gran cráter | No hay cráter: el objeto explotó en el aire]
+Pero había un enorme misterio: no había cráter. Kulik buscó durante años un agujero o un trozo de meteorito, sin éxito. Y en el centro de la zona, extrañamente, los árboles seguían en pie, sin ramas ni hojas, como postes de teléfono.
+
+[icono | asteroide | Una explosión en el aire]
+Hoy la explicación más aceptada es que un asteroide o un fragmento de cometa, de unos cincuenta o sesenta metros de diámetro, entró en la atmósfera a enorme velocidad. La presión y el calor lo hicieron estallar entre cinco y diez kilómetros de altura, antes de tocar el suelo.
+
+[lista | Teorías locas | Un ovni que explotó | Un agujero negro diminuto | Antimateria | Una nave alienígena]
+Como faltaban respuestas, aparecieron teorías de todo tipo. Se habló de una nave extraterrestre que explotó, de un pequeño agujero negro que atravesó la Tierra, de antimateria e incluso de experimentos secretos. Ninguna tiene apoyo científico.
+
+[icono | ondas | ¿Y el lago Cheko?]
+Algunos científicos italianos propusieron que un fragmento del objeto pudo caer y formar un pequeño lago cercano, llamado lago Cheko. Otros investigadores no están de acuerdo. El debate sigue abierto, y todavía hoy se publican estudios sobre Tunguska.
+
+[icono | asteroide | Cheliábinsk, 2013]
+En 2013 ocurrió algo parecido, pero más pequeño. Un meteoro de unos veinte metros explotó sobre la ciudad rusa de Cheliábinsk. La onda expansiva rompió miles de ventanas y unas mil quinientas personas resultaron heridas, sobre todo por los cristales. Esta vez, muchas cámaras lo grabaron.
+
+[radar | Vigilando el cielo]
+Gracias a Tunguska y a otros casos, hoy las agencias espaciales vigilan el cielo en busca de asteroides cercanos. Incluso se probó una misión para desviarlos. En 2022, la nave DART chocó contra un pequeño asteroide y logró cambiar su órbita.
+
+[icono | sol | El Día del Asteroide]
+Cada 30 de junio, aniversario de Tunguska, se celebra el Día Internacional de los Asteroides, para recordar la importancia de vigilar el espacio. Porque la próxima vez, podría no caer en medio de un bosque vacío.
+
+[final | El cielo también guarda sorpresas | Sígueme para más historias]
+Tunguska nos recuerda que la Tierra no está sola en el espacio, y que a veces el universo nos manda un aviso. Si te gustó esta historia, compártela y sígueme para la próxima.
