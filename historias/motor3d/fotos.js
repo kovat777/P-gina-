@@ -1,6 +1,6 @@
 // Uso: node fotos.js historia.json salida_prefijo t1 t2 ...  -> PNGs a mitad de resolución
 const { chromium } = require('playwright'); const http = require('http'); const fs = require('fs'); const path = require('path');
-const RAIZ = __dirname; const T = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.otf': 'font/otf' };
+const RAIZ = __dirname; const T = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.otf': 'font/otf', '.jpg': 'image/jpeg', '.png': 'image/png' };
 (async () => {
   const [, , j, pref, ...ts] = process.argv; const data = JSON.parse(fs.readFileSync(j, 'utf8'));
   const s = http.createServer((q, r) => { const f = path.join(RAIZ, decodeURIComponent(q.url)); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);

@@ -82,13 +82,33 @@ def leer(ruta):
             sc.setdefault("_acc", []).append(s[1:].strip())
         elif s.startswith("+") and sc is not None:
             sc["props"].append(s[1:].strip())
+        elif s.startswith("*") and sc is not None:
+            sc.setdefault("_stk", []).append(s[1:].strip())
+        elif s.startswith("!") and sc is not None:
+            sc.setdefault("_gol", []).append(s[1:].strip())
         elif sc is not None:
             sc["texto"] = (sc["texto"] + " " + s).strip()
     return meta, personajes, escenas
 
 
+_PAL = []   # palabras de la escena actual [w, t0, t1] (ya con desfase)
+
+
+def norm(w):
+    import unicodedata
+    w = unicodedata.normalize("NFD", w.lower())
+    return re.sub(r"[^a-z0-9ñ]", "", "".join(c for c in w if unicodedata.category(c) != "Mn"))
+
+
 def tiempo(v, dur):
     v = v.strip()
+    if v.startswith("~"):
+        m = re.match(r"^~([^#+\-]+)(?:#(\d+))?([+\-][\d\.]+)?$", v)
+        clave, nth, off = norm(m.group(1)), int(m.group(2) or 1), float(m.group(3) or 0)
+        hits = [p for p in _PAL if norm(p[0]).startswith(clave)]
+        if len(hits) < nth:
+            raise SystemExit(f"palabra no encontrada: {v} en: {' '.join(p[0] for p in _PAL)[:120]}")
+        return round(hits[nth - 1][1] + off, 3)
     if v.endswith("%"):
         return float(v[:-1]) / 100 * dur
     return float(v)
@@ -166,7 +186,7 @@ def resolver_escena(sc, dur, offset_voz):
         for r in partes[1:]:
             if "=" in r:
                 k, v = r.split("=", 1)
-                if k == "ini":
+                if k in ("ini", "fin"):
                     p[k] = tiempo(v, dur)
                 else:
                     p[k] = num(v) if num(v) is not None else v
@@ -177,7 +197,29 @@ def resolver_escena(sc, dur, offset_voz):
             else:
                 p["anim"] = r
         props.append(p)
+    stk = []
+    for linea in sc.get("_stk", []):
+        partes = shlex.split(linea)
+        e = {"e": partes[0]}
+        for r in partes[1:]:
+            if r.startswith("@"):
+                e["ini"] = tiempo(r[1:], dur)
+            elif "=" in r:
+                k, v = r.split("=", 1)
+                e[k] = tiempo(v, dur) if k == "fin" else (num(v) if num(v) is not None else v)
+        e.setdefault("ini", 0.4)
+        stk.append(e)
+    gol = []
+    for linea in sc.get("_gol", []):
+        m = re.match(r"^(.*?)\s+@(\S+)(.*)$", linea)
+        g = {"txt": m.group(1).strip(), "ini": tiempo(m.group(2), dur)}
+        for kv in shlex.split(m.group(3)):
+            k, v = kv.split("=", 1)
+            g[k] = num(v) if num(v) is not None else v
+        gol.append(g)
     out = {k: v for k, v in sc.items() if not k.startswith("_") and k not in ("props", "texto")}
+    out["stickers"] = stk
+    out["golpes"] = gol
     out["actores"] = actores
     out["props"] = props
     for k in ("flash", "sacudida"):
@@ -204,8 +246,9 @@ def frases(texto):
     return [p for p in re.split(r"(?<=[\.\!\?…:;])\s+", texto.strip()) if p.strip()]
 
 
-def leer_audio(ruta):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+def leer_audio(ruta, tempo=1.0):
+    af = ["-af", f"atempo={tempo}"] if abs(tempo - 1) > 1e-3 else []
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta] + af + ["-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
@@ -239,14 +282,106 @@ def tiempos_palabras(texto, dur, t0):
     return out
 
 
-def voz_escena(texto, idx, carpeta_audio, velocidad):
+_whisper = None if os.environ.get("WHISPER") else False
+
+
+def alinear(texto, a):
+    """Tiempos reales de cada palabra del guion con faster-whisper (caché en disco)."""
+    import hashlib, pickle
+    cache = os.path.join(os.environ.get("TMP_RENDER", "/tmp"), "wh_" + hashlib.md5(a.tobytes()[:400000] + texto.encode() + str(len(a)).encode()).hexdigest() + ".pkl")
+    if os.path.exists(cache):
+        return pickle.load(open(cache, "rb"))
+    global _whisper
+    try:
+        if _whisper is False:
+            raise RuntimeError("whisper no disponible")
+        if _whisper is None:
+            from faster_whisper import WhisperModel
+            _whisper = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
+        a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
+        segs, _ = _whisper.transcribe(a16, language="es", word_timestamps=True, beam_size=1, initial_prompt=texto[:200])
+        wh = [(norm(w.word), w.start, w.end) for sg in segs for w in sg.words if norm(w.word)]
+    except Exception as e:
+        if _whisper is not False:
+            print("  (sin whisper, alineo por pausas:", str(e)[:80], ")")
+        _whisper = False
+        return alinear_pausas(texto, a)
+    est = tiempos_palabras(texto, len(a) / SR, 0.0)
+    ws = [norm(w) for w in texto.split()]
+    import difflib
+    sm = difflib.SequenceMatcher(None, ws, [x[0] for x in wh], autojunk=False)
+    fijo = {}
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            fijo[blk.a + k] = wh[blk.b + k][1:]
+    # interpolar las que no coinciden entre anclas vecinas
+    out = []
+    for i, (w, e0, e1) in enumerate(est):
+        if i in fijo:
+            out.append([w, fijo[i][0], max(fijo[i][0] + 0.05, fijo[i][1])])
+            continue
+        prev = max([j for j in fijo if j < i], default=None)
+        nxt = min([j for j in fijo if j > i], default=None)
+        ta = fijo[prev][1] if prev is not None else 0.0
+        tb = fijo[nxt][0] if nxt is not None else len(a) / SR
+        ea = est[prev][2] if prev is not None else 0.0
+        eb = est[nxt][1] if nxt is not None else len(a) / SR
+        f0 = (e0 - ea) / max(1e-3, eb - ea)
+        f1 = (e1 - ea) / max(1e-3, eb - ea)
+        out.append([w, ta + f0 * (tb - ta), ta + f1 * (tb - ta)])
+    print(f"  alineadas {len(fijo)}/{len(ws)} palabras", flush=True)
+    pickle.dump(out, open(cache, "wb"))
+    return out
+
+
+def alinear_pausas(texto, a):
+    """Sin internet: ajusta la estimación de tiempos a los silencios reales de la voz (pausas = puntuación)."""
+    dur = len(a) / SR
+    est = tiempos_palabras(texto, dur, 0.0)
+    h = int(0.01 * SR)
+    rms = np.array([np.sqrt(np.mean(a[i:i + h] ** 2)) for i in range(0, len(a) - h, h)])
+    umbral = max(0.008, np.percentile(rms, 90) * 0.06)
+    sil, i0 = [], None
+    for k, v in enumerate(list(rms) + [1]):
+        if v < umbral and i0 is None:
+            i0 = k
+        elif v >= umbral and i0 is not None:
+            if k - i0 >= 12 and i0 > 0:
+                sil.append((i0 * 0.01, k * 0.01))
+            i0 = None
+    # anclas: palabra con puntuación -> silencio más cercano (orden monótono)
+    anclas = [(0.0, 0.0)]
+    j = 0
+    for i, (w, e0, e1) in enumerate(est[:-1]):
+        if not re.search(r"[,;:\.\!\?…]$", w):
+            continue
+        mejor = None
+        for m in range(j, len(sil)):
+            s0, s1 = sil[m]
+            if s0 > e1 + 1.2:
+                break
+            if abs(s0 - e1) < 1.2 and (mejor is None or abs(s0 - e1) < abs(sil[mejor][0] - e1)):
+                mejor = m
+        if mejor is not None:
+            s0, s1 = sil[mejor]
+            anclas.append((e1, s0))           # fin de palabra -> inicio del silencio
+            anclas.append((est[i + 1][1], s1))  # siguiente palabra -> fin del silencio
+            j = mejor + 1
+    anclas.append((dur, dur))
+    xs = np.array([x for x, _ in anclas]); ys = np.array([y for _, y in anclas])
+    orden = np.argsort(xs, kind="stable"); xs, ys = xs[orden], np.maximum.accumulate(ys[orden])
+    f = lambda x: float(np.interp(x, xs, ys))
+    return [[w, f(e0), max(f(e0) + 0.05, f(e1))] for w, e0, e1 in est]
+
+
+def voz_escena(texto, idx, carpeta_audio, velocidad, tempo=1.0):
     """Devuelve (audio, palabras relativas)."""
     if carpeta_audio:
         for ext in ("mp3", "wav"):
             f = os.path.join(carpeta_audio, f"esc{idx:02d}.{ext}")
             if os.path.exists(f):
-                a = recortar(leer_audio(f))
-                return a, tiempos_palabras(texto, len(a) / SR, 0.0)
+                a = recortar(leer_audio(f, tempo))
+                return a, alinear(texto, a)
     import hashlib, pickle
     cache = os.path.join(os.environ.get("TMP_RENDER", "/tmp"), "kok_" + hashlib.md5((texto + str(velocidad) + os.environ.get("VOZ_KOKORO", "em_alex")).encode()).hexdigest() + ".pkl")
     if os.path.exists(cache):
@@ -268,32 +403,72 @@ def voz_escena(texto, idx, carpeta_audio, velocidad):
     return res
 
 
+def ritmo(dur, bpm=105, semilla=1):
+    """Batería simple (bombo, caja, platillo) para dar energía."""
+    rg = np.random.default_rng(semilla)
+    n = int(dur * SR)
+    out = np.zeros(n + SR, np.float32)
+    tt = np.arange(int(0.35 * SR)) / SR
+    kick = (np.sin(2 * np.pi * np.cumsum(45 + 90 * np.exp(-tt * 30)) / SR) * np.exp(-tt * 9)).astype(np.float32)
+    ts = np.arange(int(0.2 * SR)) / SR
+    snare = (rg.standard_normal(len(ts)) * np.exp(-ts * 22) * 0.6 + np.sin(2 * np.pi * 190 * ts) * np.exp(-ts * 30) * 0.5).astype(np.float32)
+    th = np.arange(int(0.05 * SR)) / SR
+    hat = np.diff(rg.standard_normal(len(th) + 1)).astype(np.float32) * np.exp(-th * 90).astype(np.float32) * 0.25
+    paso = 60 / bpm / 2  # corcheas
+    k = 0
+    while k * paso < dur:
+        i = int(k * paso * SR)
+        b = k % 16
+        if b in (0, 6, 8, 11):
+            out[i:i + len(kick)] += kick
+        if b in (4, 12):
+            out[i:i + len(snare)] += snare
+        out[i:i + len(hat)] += hat * (1.0 if k % 2 else 0.6)
+        k += 1
+    return out[:n] * 0.5
+
+
+def pop(tono=1.0):
+    """Sonido corto tipo 'bloop' para cuando aparece una imagen."""
+    d = 0.12
+    tt = np.arange(int(d * SR)) / SR
+    f = 380 * tono + 900 * tono * tt / d
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 28) * 0.9).astype(np.float32)
+
+
 # ---------------------------------------------------------------- principal
 def hacer(ruta, prueba=0, workers=4, salida_dir=None):
     t0 = time.time()
     nombre = os.path.splitext(os.path.basename(ruta))[0]
     meta, personajes, escenas = leer(ruta)
+    for k, sc in enumerate(escenas):
+        sc["_idx"] = k
+    if meta.get("escenas"):
+        sel = [int(x) for x in meta["escenas"].split(",")]
+        escenas = [escenas[k] for k in sel]
     if prueba:
         escenas = escenas[:prueba]
     carpeta_audio = os.path.join(AQUI, "..", "audio", nombre)
     if not os.path.isdir(carpeta_audio):
         carpeta_audio = None
     vel = float(meta.get("velocidad", 1.0))
-    pre0, pre, post = 0.6, 0.35, 0.55
+    pre0, pre, post = (0.3, 0.12, 0.3) if meta.get("vivo") else (0.6, 0.35, 0.55)
     t = 0.0
     datos_esc = []
     audios = []
     for i, sc in enumerate(escenas):
-        a, pal = voz_escena(sc["texto"], i, carpeta_audio, vel)
+        a, pal = voz_escena(sc["texto"], sc["_idx"], carpeta_audio, vel, float(meta.get("tempo", 1.0)))
         p0 = pre0 if i == 0 else pre
         extra = float(sc.get("extra", 0))
         if i == len(escenas) - 1:
             extra = max(extra, 2.0)
         dur = round((p0 + len(a) / SR + post + extra) * FPS) / FPS
+        global _PAL
+        _PAL = [[w, a1 + p0, b1 + p0] for (w, a1, b1) in pal]
         res = resolver_escena(sc, dur, p0)
         res["ini"] = t
         res["dur"] = dur
-        res["palabras"] = [[w, a1 + p0, b1 + p0] for (w, a1, b1) in pal]
+        res["palabras"] = _PAL
         datos_esc.append(res)
         audios.append((t + p0, a))
         t += dur
@@ -312,7 +487,7 @@ def hacer(ruta, prueba=0, workers=4, salida_dir=None):
     env = env / (np.percentile(env[env > 0], 95) + 1e-6) if (env > 0).any() else env
     env = np.clip(env, 0, 1.2)
     env = np.convolve(env, [0.25, 0.5, 0.25], mode="same")
-    data = {"fps": FPS, "W": 1080, "H": 1920, "total": total, "corto": meta.get("corto", ""), "acento": meta.get("acento", "#ffd23f"),
+    data = {"vivo": bool(meta.get("vivo")), "plano": float(meta.get("plano", 2.4)), "fps": FPS, "W": 1080, "H": 1920, "total": total, "corto": meta.get("corto", ""), "acento": meta.get("acento", "#ffd23f"),
             "personajes": personajes, "escenas": datos_esc, "env": [round(float(x), 3) for x in env]}
     tmp = os.environ.get("TMP_RENDER", "/tmp")
     jpath = os.path.join(tmp, nombre + ".json")
@@ -332,6 +507,14 @@ def hacer(ruta, prueba=0, workers=4, salida_dir=None):
             continue
         i0 = max(0, int((e["ini"] - 0.25) * SR))
         sfx[i0:i0 + len(wh)] += wh[: n - i0] * 0.5
+        for st in e.get("stickers", []):
+            j = int((e["ini"] + st["ini"]) * SR)
+            pp = pop(1.0 + (hash(st["e"]) % 5) * 0.12)
+            sfx[j:j + len(pp)] += pp[: max(0, n - j)] * 0.55
+        for gl in e.get("golpes", []):
+            j = int((e["ini"] + gl["ini"]) * SR)
+            b = R2D.boom(0.9)
+            sfx[j:j + len(b)] += b[: max(0, n - j)] * 0.75
         for key in ("flash", "sacudida"):
             if key in e:
                 b = R2D.boom(1.2)
@@ -340,6 +523,8 @@ def hacer(ruta, prueba=0, workers=4, salida_dir=None):
     ev = np.repeat(np.convolve(np.abs(voz[::100]), np.ones(110) / 110, mode="same"), 100)[:n]
     ev = np.pad(ev, (0, n - len(ev)), mode="edge") if len(ev) < n else ev
     ev = np.clip(ev / (ev.max() + 1e-6) * 3, 0, 1)
+    if meta.get("vivo"):
+        musica = musica * 0.8 + ritmo(n / SR, semilla=len(nombre))
     mezcla = voz + musica * (0.22 - 0.13 * ev) + sfx * 0.4
     mezcla /= max(1.0, np.abs(mezcla).max() / 0.97)
     wav = os.path.join(tmp, nombre + ".wav")

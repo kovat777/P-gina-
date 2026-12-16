@@ -1,112 +1,336 @@
 titulo: TDAH: lo que pasa dentro de una mente que no se detiene
 corto: TDAH
-musica: calma
+musica: aventura
 acento: #ffd23f
+tempo: 1.15
+vivo: si
+plano: 1.9
+# versión de 3 min para Instagram: escenas elegidas (índices del guion completo)
+escenas: 0,1,2,6,7,10,12,16,17
 personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
 personaje L: piel=#f1c27d | ropa=#3fa9f5 | estilo=corto | pelo=#6b3e1f | pantalon=#2b2d42
 personaje M: piel=#e0ac69 | ropa=#8e44ad | estilo=largo | pelo=#1b1b1b | pantalon=#34495e | lentes=si
 personaje G: piel=#ffdbac | ropa=#ff7aa8 | estilo=coleta | pelo=#c9a15b | vestido=si
 personaje B: piel=#8d5524 | ropa=#2ecc71 | estilo=gorra | gorra=#e74c3c
 
+# Leyenda: "@~palabra" = en el momento exacto en que la voz dice esa palabra.
+#  * emoji ...   imagen que aparece (pos= izq/der/arriba/centro/abajo..., anim= pop/lluvia/explota/orbita/fila/sacude, txt=etiqueta)
+#  ! TEXTO @~p   golpe de texto gigante con temblor
+
 == set=estudio | cam=cara:N | card=TDAH · Lo que nadie te explica
+* 🎧 @~escuchar pos=izq dur=1.3
+* 👥 @~personas pos=der dur=1.4
+* 😵‍💫 @~siente pos=izq dur=1.4
 > N habla 0,0
+> N señala_arriba @~cerebro
+> N asustado @~volumen
+> N habla @~así
+> N señala @~mitos
+* 🧠 @~cerebro pos=izq fin=~radio
+* 📻 @~radio pos=der fin=~emisoras
+* 📻 @~emisoras anim=explota n=12 fin=~intentas
+! 100 EMISORAS @~cien dur=1.3
+* 🎵 @~canción pos=arriba fin=~todas
+* 🔊 @~volumen anim=lluvia n=16 dur=2.2
+! TDAH @~tdah color=#ffffff
+* ❓ @~verdad pos=izq dur=1.3
+* 🧬 @~viene pos=der dur=1.3
+* ❌ @~mitos pos=arriba txt=MITOS dur=1.8
 Imagina que tu cerebro es una radio con cien emisoras sonando al mismo tiempo. Intentas escuchar una sola canción, pero todas suben el volumen a la vez. Así describen muchas personas lo que se siente vivir con TDAH. Hoy te voy a contar qué es de verdad, de dónde viene y qué mitos tienes que dejar de creer.
 
 == set=aula | cam=medio | card=Conoce a Leo · 8 años | pizarra=2 + 2 = ?
+* 👩‍🏫 @~maestra pos=izq dur=1.4
+* 🙋 @~para pos=der anim=sacude dur=1.3
 > L escribe 0.9,0.6
-> L inquieto @45%
+> L inquieto @~moverse
 > M habla -1.3,-0.6
-> M mira 35 @45%
+> M señala @~explica
+> M mira 35 @~mueve
 + silla 0.9,0,0.6
 + mesa 0.9,0,1.25 escala=0.6
+* 👦 @~leo pos=arribaizq txt=LEO dur=1.6
+! 8 AÑOS @~ocho dur=1.1
+* 🔢 @~matemáticas pos=der txt=MATE dur=1.6
+* 🪑 @~silla pos=izq anim=sacude dur=1.3
+* 🦵 @~piernas pos=izq dur=1.1
+* ✏️ @~lápiz pos=der dur=1.1
+* 👀 @~techo pos=arriba dur=1.1
+* 🚫 @~molestar pos=der dur=1.4
+* ⚡ @~movimiento anim=orbita n=6 pos=centro dur=2.4
 Este es Leo. Tiene ocho años y está en clase de matemáticas. La maestra explica, pero Leo no para de moverse en la silla. Mueve las piernas, juega con el lápiz, mira al techo. No lo hace para molestar. Simplemente, su cuerpo le pide movimiento todo el tiempo.
 
 == set=aula | cam=cerca:L | card=La paloma · y la clase desapareció | pizarra=Fracciones
-> L distraido 0,0
-+ paloma -3,3.4,-3.6 vuela vel=1.1
+* 🪟 @~ventana pos=izq dur=1.3
+* 👀 @~mirar pos=izq dur=1.3
+* 🙋‍♀️ @~pregunta pos=der dur=1.4
+> L escribe 0,0
+> L sorprendido @~paloma
+> L distraido @~instante
+> L piensa @~pizarra
+> L triste @~ríen
++ paloma -3,3.4,-3.6 vuela vel=1.1 ini=~paloma
+* 🐦 @~paloma pos=arribader dur=1.8
+* 💨 @~desaparece anim=explota n=8 dur=1.5
+! ¡PUF! @~desaparece dur=1
+* ⏰ @~cinco pos=der txt="5 MIN" dur=1.8
+* ❓ @~entiende anim=orbita n=5 pos=centro dur=2
+* 😳 @~responder pos=izq dur=1.5
+* 😂 @~ríen anim=lluvia n=16 dur=2.5
 De repente, una paloma pasa por la ventana. Y en ese instante, la clase desaparece. Cuando Leo vuelve a mirar la pizarra, ya pasaron cinco minutos y no entiende nada. La maestra le pregunta algo y él no sabe qué responder. Sus compañeros se ríen.
 
-== set=estudio | cam=general | num=5% | sub=de los niños en el mundo | multitud=24
+== set=estudio | cam=general | multitud=24
+* 🎯 @~atención pos=izq dur=1.4
+* ⚡ @~hiperactividad pos=der dur=1.4
+* 🌎 @~mundo pos=der dur=1.5
 > N habla 0,2.5
+> N señala @~millones
+> N señala_arriba @~cinco
+> N habla @~magia
+* 🌍 @~millones pos=arribader dur=1.8
+! MILLONES @~millones dur=1.2
+* 🔤 @~trastorno pos=izq txt=TDAH dur=2
+* 🧒 @~cinco anim=fila n=5 pos=arriba tam=140 dur=2.8
+! 5 DE CADA 100 @~cinco dur=1.8 y=900
+* 🎩 @~magia pos=izq dur=1.4
+* 👨 @~adultos pos=der txt=ADULTOS dur=1.6
+* 🩺 @~diagnóstico pos=izq txt="SIN DIAGNÓSTICO" dur=2
 A Leo le pasa lo mismo que a millones de personas. El trastorno por déficit de atención e hiperactividad, conocido como TDAH, afecta aproximadamente a cinco de cada cien niños en el mundo. Y no desaparece por arte de magia: muchos adultos también lo tienen, aunque nunca hayan recibido un diagnóstico.
 
 == set=cerebro | cam=zoom | card=Dentro del cerebro · funciones ejecutivas | fx=chispas
+* 🧑‍💼 @~funciones pos=der txt=FUNCIONES dur=1.6
+* 👨‍🎤 @~existe pos=izq dur=1.3
 > N habla 0,1.5
-> N señala_arriba @50%
+> N señala_arriba @~cerebro
+> N piensa @~director
+> N habla @~existe
+* 🤔 @~cabeza pos=der dur=1.4
+* 🧠 @~cerebro pos=izq txt=EJECUTIVAS dur=1.8
+* 🎼 @~director pos=arriba dur=1.4
+* 🎻 @~orquesta anim=orbita n=5 pos=centro dur=2
+* 🎯 @~atención pos=izq dur=1.2
+* 🛑 @~frenar pos=der dur=1.2
+* 📅 @~organizar pos=izq dur=1.2
+* ⏰ @~tarde pos=der anim=sacude dur=1.3
+* 🦋 @~distrae anim=lluvia n=10 dur=2
 Pero, ¿qué está pasando dentro de su cabeza? El TDAH tiene que ver con las funciones ejecutivas del cerebro. Son como el director de orquesta que decide a qué prestar atención, cuándo frenar un impulso y cómo organizar el tiempo. En el TDAH, ese director existe, pero a veces llega tarde o se distrae.
 
-== set=cerebro | cam=orbita | panel=Dopamina | sub=el mensajero de la motivación | fx=ideas
+== set=cerebro | cam=orbita | fx=ideas
+* 🧠 @~cerebro pos=izq dur=1.3
+* 📚 @~tareas pos=der dur=1.4
 > N piensa 0,1.5
+> N habla @~eso
+! DOPAMINA @~dopamina dur=1.3
+* ⚡ @~dopamina anim=explota n=10 dur=1.8
+* 📨 @~mensajero pos=der dur=1.4
+* 🏆 @~recompensa pos=izq dur=1.4
+* 😩 @~aburridas pos=der txt=ABURRIDO dur=1.6
+* 🏋️ @~cuestan pos=izq dur=1.4
+* 📉 @~señal pos=arriba dur=1.5
+! NO ES FALTA DE VOLUNTAD @~falta dur=1.8
+* ⚙️ @~funcionar anim=orbita n=5 pos=centro dur=2.2
 Una pieza clave es la dopamina, un mensajero químico relacionado con la motivación y la recompensa. En el cerebro con TDAH, las tareas aburridas cuestan muchísimo más, porque no generan la misma señal de recompensa. Por eso no es falta de voluntad: es una forma distinta de funcionar.
 
-== set=habitacion | cam=medio | card=Leo · 20 años | panel=Tarea: 10 minutos
+== set=habitacion | cam=medio | card=Leo · 20 años
+* ✍️ @~escribir pos=izq dur=1.3
+* 🔎 @~investigar pos=der dur=1.3
 > L escribe 0,0.8
-> L distraido @35%
-> L escribe @75%
+> L distraido @~teléfono
+> L inquieto @~ordena
+> L piensa @~pulpos
+> L triste @~sigue
 + mesa 0,0,0.2 escala=0.8
 + laptop 0,0.75,0.2
-+ telefono 1.3,2.4,0.5 flota
++ telefono 1.3,2.4,0.5 flota ini=~teléfono
+! 20 AÑOS @~veinte dur=1.1
+* 🎓 @~universidad pos=arribader dur=1.6
+* ⏱️ @~diez pos=der txt="10 MIN" dur=1.6
+* 💻 @~computadora pos=izq dur=1.3
+* 📱 @~teléfono pos=der anim=sacude dur=1.6
+* 🧹 @~ordena pos=izq dur=1.4
+* 🐙 @~pulpos anim=lluvia n=14 dur=2.4
+! ¿PULPOS? @~pulpos dur=1.2
+! 3 HORAS DESPUÉS @~tres dur=1.5
+* ⏰ @~horas anim=orbita n=6 pos=centro dur=2
+* 📄 @~línea pos=der txt="0 LÍNEAS" color=#ff5a5a dur=1.8
 Ahora Leo tiene veinte años y está en la universidad. Tiene que escribir un trabajo que le tomaría diez minutos. Abre la computadora, pero primero revisa el teléfono. Luego ordena el escritorio. Luego se le ocurre investigar cómo viven los pulpos. Tres horas después, sigue sin escribir una sola línea.
 
 == set=habitacion | cam=cerca:L | card=Superpoder · Hiperfoco | fx=ideas
-> L escribe 0,0.8 expr=concentrado
+* 🎯 @~prestar pos=izq dur=1.3
+* 🧭 @~dificultad pos=der dur=1.4
+> L sorprendido 0,0.8
+> L escribe @~apasiona expr=concentrado
 + reloj -1.6,3.2,-1 reloj
 + mesa 0,0,0.2 escala=0.8
 + laptop 0,0.75,0.2
+* 😮 @~sorprendente pos=der dur=1.3
+* 🔥 @~apasiona pos=izq dur=1.4
+* 🎯 @~concentrarse pos=der dur=1.3
+* ⏳ @~horas pos=izq dur=1.3
+* 🍔 @~comer pos=der anim=sacude txt=¿COMER? dur=1.5
+! HIPERFOCO @~hiperfoco dur=1.4
+* 🎯 @~hiperfoco anim=explota n=8 dur=1.6
+* 🔦 @~dirigir pos=izq txt=DIRIGIRLA dur=2
 Pero aquí viene algo sorprendente. Cuando algo le apasiona de verdad, Leo puede concentrarse durante horas sin parar, olvidándose hasta de comer. A esto se le llama hiperfoco. El TDAH no es no poder prestar atención: es tener dificultad para dirigir la atención hacia donde uno quiere.
 
 == set=estudio | cam=medio | card=Los 3 tipos · de TDAH
-> G distraido -1.4,0
-> B inquieto 0,0.3
-> L baila 1.4,0
-+ cartel -1.4,0,-1.6 texto=Inatento escala=0.5
-+ cartel 0,0,-1.6 texto=Hiperactivo escala=0.5
-+ cartel 1.4,0,-1.6 texto=Combinado escala=0.5
+* 🙃 @~parecen pos=der dur=1.3
+* 🏃 @~quietos pos=izq dur=1.3
+* 💨 @~pensar pos=der dur=1.2
+> G habla -1.4,0
+> B habla 0,0.3
+> L habla 1.4,0
+> G distraido @~inatento
+> B inquieto @~hiperactivo
+> L baila @~combinado
++ cartel -1.4,0,-1.6 texto=Inatento escala=0.5 ini=~inatento
++ cartel 0,0,-1.6 texto=Hiperactivo escala=0.5 ini=~hiperactivo
++ cartel 1.4,0,-1.6 texto=Combinado escala=0.5 ini=~combinado
+! 3 TIPOS @~tres dur=1.2
+* 💭 @~inatento pos=arribaizq dur=1.5
+* 🔑 @~olvidan pos=izq dur=1.3
+* ⚡ @~hiperactivo pos=arriba dur=1.4
+* 💥 @~impulsivo pos=der dur=1.3
+* 🔀 @~combinado pos=arribader dur=1.8
 Los especialistas describen tres formas principales. El tipo inatento, de personas que se distraen y olvidan cosas, pero no parecen inquietas. El tipo hiperactivo e impulsivo, de quienes no pueden quedarse quietos y actúan sin pensar. Y el tipo combinado, que mezcla los dos.
 
 == set=aula | cam=cerca:G | card=Las niñas · invisibles | pizarra=Silencio
+* 👩 @~adultas pos=der txt=ADULTAS dur=1.6
 > G distraido 0,0
-> G triste @60%
+> G triste @~décadas
+! PROBLEMA ENORME @~problema color=#ff5a5a dur=1.3
+* 👧 @~niñas anim=fila n=5 pos=arriba tam=130 dur=2.2
+* 🤐 @~molestan pos=der dur=1.3
+* 🪑 @~silla pos=izq dur=1.2
+* ☁️ @~sueñan anim=orbita n=5 pos=centro dur=2.2
+* 📅 @~décadas pos=izq txt=DÉCADAS dur=1.6
+* 👻 @~nunca pos=der txt=INVISIBLES dur=2.2
 Y aquí hay un problema enorme. Muchas niñas tienen el tipo inatento. No molestan en clase, no se levantan de la silla, solo sueñan despiertas en silencio. Por eso, durante décadas, muchísimas niñas no fueron diagnosticadas hasta ser adultas, o nunca lo fueron.
 
-== set=estudio | cam=medio | card=Mito 1 · El azúcar | panel=FALSO
+== set=estudio | cam=medio | card=Mito 1 · El azúcar
+* 🤪 @~hiperactivos pos=der dur=1.4
+* 👨‍👩‍👦 @~padres pos=izq dur=1.4
 > N habla -0.8,0
+> N señala @~estudios
 > L inquieto 1,0
-+ caja_regalo 1,0,-1 aparece escala=0.8 color=#ff4d7d
+> L sorprendido @~diferencias
+! MITO #1 @~mitos dur=1.1
+* 🍬 @~azúcar anim=lluvia n=16 dur=2.4
+* 🔬 @~estudios pos=izq dur=1.4
+* ⚖️ @~compararon pos=der dur=1.4
+* 🙈 @~supieran pos=izq txt="A CIEGAS" dur=1.8
+! FALSO @~diferencias color=#ff3b3b dur=1.6
+* ❌ @~diferencias anim=explota n=8 dur=1.8
 Ahora, los mitos. El primero: que el azúcar provoca TDAH o pone a los niños hiperactivos. Varios estudios científicos compararon niños que comían azúcar con otros que no, sin que ni ellos ni sus padres supieran quién era quién. No encontraron diferencias en su comportamiento.
 
-== set=habitacion | cam=medio | card=Mito 2 · La mala crianza | panel=FALSO
-> M triste -1,0
-> B triste 1,0
+== set=habitacion | cam=medio | card=Mito 2 · La mala crianza
+* 👨‍👩‍👧 @~padres pos=izq dur=1.4
+* 🚧 @~límites pos=der dur=1.3
+> M habla -1,0
+> B habla 1,0
+> M triste @~culpa
+> B triste @~culpa
 > L inquieto 0,1
+> M aplaude @~ayudar
+> B aplaude @~ayudar
+! MITO #2 @~segundo dur=1.1
+* 👉 @~culpa pos=der txt=¿CULPA? dur=1.6
+! FALSO @~tampoco color=#ff3b3b dur=1.3
+* 👯 @~gemelos pos=izq txt=GEMELOS dur=1.6
+* 🧬 @~genético anim=explota n=8 dur=1.8
+! GENÉTICA @~genético dur=1.3
+* 📏 @~estatura pos=der txt=ESTATURA dur=1.6
+* 🤝 @~ayudar pos=izq dur=1.5
 Segundo mito: que el TDAH es culpa de padres que no ponen límites. Tampoco es cierto. Los estudios con gemelos muestran que el TDAH tiene un componente genético muy fuerte, comparable al de la estatura. La crianza puede ayudar mucho, pero no lo causa.
 
-== set=castillo | cam=medio | card=1845 · Felipe el inquieto | panel=1845
-> L inquieto 0,0.6
-> L cae @55%
+== set=castillo | cam=medio | card=1845 · Felipe el inquieto
+* 🍽️ @~mesa pos=der dur=1.3
+* 🪑 @~silla pos=izq anim=sacude dur=1.3
+* 🤔 @~parecido pos=izq dur=1.4
+> L habla 0,0.6
+> L inquieto @~felipe
+> L cae @~cayendo
 + mesa 0,0,0 escala=0.9
 + silla 0,0,0.6
+! 1845 @~1845 dur=1.3
+* 🩺 @~médico pos=der dur=1.2
+* 🇩🇪 @~alemán pos=izq dur=1.4
+* 📖 @~libro pos=der txt=CUENTOS dur=1.6
+* 👦 @~felipe pos=izq txt=FELIPE dur=1.8
+! ¡CATAPLUM! @~cayendo dur=1.2
+* 💥 @~cayendo anim=explota n=8 dur=1.5
+* 📜 @~primeras pos=der txt="1ª DESCRIPCIÓN" dur=2.2
 Y no es un invento moderno. En 1845, un médico alemán llamado Heinrich Hoffmann escribió un libro de cuentos con un personaje llamado Felipe el inquieto, un niño que no podía quedarse quieto en la mesa y terminaba cayendo con silla y todo. Muchos lo consideran una de las primeras descripciones de algo parecido al TDAH.
 
 == set=aula | cam=medio | card=1902 · George Still | pizarra=1902
+* 😵 @~dificultades pos=der dur=1.4
+* 🎯 @~atención pos=izq dur=1.2
+* 🚀 @~avanzado pos=izq dur=1.4
 > M habla -1,0
-> M señala @40%
+> M señala @~conferencias
 > L inquieto 1,0.6
+! 1902 @~1902 dur=1.2
+* 🇬🇧 @~británico pos=izq dur=1.4
+* 🎤 @~conferencias pos=der dur=1.4
+* 💡 @~inteligentes pos=izq txt=INTELIGENTES dur=1.6
+* 🔬 @~ciencia anim=orbita n=5 pos=centro dur=2
+* 🔄 @~cambiado pos=der dur=1.6
 En 1902, el médico británico George Still dio una serie de conferencias describiendo a niños inteligentes que tenían enormes dificultades para controlar su atención y su conducta. Desde entonces, la ciencia ha avanzado muchísimo, y el nombre y los criterios han cambiado varias veces.
 
-== set=cerebro | cam=orbita | num=3 años | sub=de diferencia en la maduración de algunas zonas
+== set=cerebro | cam=orbita
+* 🧒 @~niños#2 pos=der dur=1.2
+* 🗺️ @~zonas pos=izq dur=1.4
 > N piensa 0,1.5
+> N habla @~roto
+* 🧲 @~resonancias pos=izq txt=RESONANCIAS dur=1.6
+* 🧒 @~cientos anim=lluvia n=16 dur=2
+* 🧠 @~corteza pos=der dur=1.5
+! 3 AÑOS @~tres dur=1.4
+* 🐢 @~retraso pos=izq dur=1.5
+! NO ESTÁ ROTO @~roto dur=1.4
+* 🎵 @~ritmo anim=orbita n=6 pos=centro dur=2.2
 Un estudio muy famoso usó resonancias magnéticas en cientos de niños. Descubrió que en los niños con TDAH, algunas zonas de la corteza cerebral maduraban con unos tres años de retraso en promedio. No es un cerebro roto: es un cerebro que sigue su propio ritmo.
 
 == set=parque | cam=seguir:L | card=Qué ayuda · de verdad | fx=corazones
 > L corre -3,0 > 1.5,0
-> L celebra @70%
+> L celebra @~cambió
+* 🩺 @~diagnóstico pos=izq dur=1.2
+* 🛋️ @~terapia pos=der dur=1.2
+* 📋 @~estrategias pos=izq dur=1.2
+* 🏃 @~ejercicio pos=der dur=1.2
+* 💊 @~medicación pos=izq dur=1.2
+* 🤝 @~entorno pos=arriba dur=1.6
+! FLOJO @~flojo color=#ff5a5a dur=1
+* ❌ @~flojo pos=der dur=1.2
+! TODO CAMBIÓ @~cambió dur=1.6
+* 🎉 @~cambió anim=lluvia n=16 dur=2.4
 ¿Y qué ayuda de verdad? El diagnóstico de un profesional, la terapia, estrategias para organizarse, el ejercicio físico, y en muchos casos, medicación. Pero sobre todo, ayuda que el entorno entienda. Cuando a Leo dejaron de llamarlo flojo y empezaron a entenderlo, todo cambió.
 
 == set=estudio | cam=general | card=Campeones · con TDAH | multitud=20 | multitudAccion=aplaude | fx=confeti
+* 🔥 @~historia pos=der dur=1.2
+* 🩺 @~diagnosticado pos=der dur=1.4
+* 📖 @~historias pos=izq dur=1.4
 > L celebra 0,1.5
+* 🏊 @~nadador pos=izq txt=PHELPS dur=2
+* 🥇 @~medallas anim=lluvia n=18 dur=2.4
+! 28 MEDALLAS @~medallas dur=1.5
+* 🤸 @~gimnasta pos=der txt=BILES dur=2
+* 🏅 @~diagnóstico pos=izq dur=1.4
+* 🚀 @~límite pos=centro dur=1.8
+! SIN LÍMITES @~lograr dur=1.5
 El nadador Michael Phelps, el atleta con más medallas olímpicas de la historia, fue diagnosticado con TDAH de niño. La gimnasta Simone Biles también habló públicamente de su diagnóstico. Sus historias muestran que el TDAH no define el límite de lo que una persona puede lograr.
 
 == set=estudio | cam=cara:N | card=Sígueme · para más historias
+* 🤷 @~duda pos=der dur=1.3
+* 📚 @~historias pos=izq dur=1.5
 > N habla 0,0
+> N señala @~especialista
+> N saluda @~sígueme
+* 🪞 @~reconociste pos=izq dur=1.4
+* ❤️ @~quieres pos=der dur=1.4
+* 🩺 @~especialista pos=izq txt=ESPECIALISTA dur=1.8
+* 🧠 @~mente pos=der dur=1.5
+* 🚀 @~lejos pos=arriba dur=1.6
+! SÍGUEME @~sígueme dur=1.8
+* 👉 @~sígueme pos=der dur=1.8
+
 Si te reconociste en esta historia, o reconociste a alguien que quieres, no te quedes con la duda y consulta a un especialista. Y recuerda: una mente que no se detiene también puede llegar muy lejos. Sígueme para más historias como esta.

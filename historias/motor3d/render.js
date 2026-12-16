@@ -6,7 +6,7 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 
 const RAIZ = __dirname;
-const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.otf': 'font/otf', '.json': 'application/json' };
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.otf': 'font/otf', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 
 function servidor() {
   return new Promise(res => {
