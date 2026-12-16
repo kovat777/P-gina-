@@ -675,7 +675,7 @@ function pintarIcono(g, e, tam, badge) {
     const r = tam * 0.66;
     g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 36; g.shadowOffsetY = 12;
     g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill(); g.restore();
-    g.lineWidth = 12; g.strokeStyle = ac; g.beginPath(); g.arc(0, 0, r - 6, 0, 6.2832); g.stroke();
+    g.lineWidth = 12; g.strokeStyle = ac; g.beginPath(); g.arc(0, 0, Math.max(1, r - 6), 0, 6.2832); g.stroke();
   }
   g.font = `${Math.round(tam)}px "Noto Color Emoji"`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(e, 0, tam * 0.06);
@@ -703,7 +703,7 @@ function dibujarStickers(g, sc, t) {
       items.push([cx, cy + Math.sin(u * 2.4) * 12, Math.sin(u * 3) * 0.07 + sac + (st.rot || 0) * Math.PI / 180, tam * kin * kout, badge]);
     }
     for (const [x, y, rot, s2, bd] of items) {
-      if (s2 <= 1) continue;
+      if (s2 <= 14) continue;
       g.save(); g.translate(x, y); g.rotate(rot); pintarIcono(g, st.e, s2, bd); g.restore();
     }
     if (st.txt && anim !== 'lluvia') {
