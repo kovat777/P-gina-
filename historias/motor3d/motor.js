@@ -527,8 +527,32 @@ function estadoActor(acc, t, dur, base) {
 }
 
 // ------------------------------------------------------------ cámara
+// Cortes automáticos: cada escena se divide en planos de ~2.5–3.5 s con cámaras distintas.
 function camaraEn(sc, t, dur, actores) {
-  const c = sc.cam || 'medio';
+  const r = rng(Math.round((sc.ini || 0) * 1000) + 7);
+  const cortes = [0]; let acc = 0;
+  while (true) { acc += 2.4 + r() * 1.2; if (acc > dur - 1.6) break; cortes.push(acc); }
+  let k = 0; while (k + 1 < cortes.length && t >= cortes[k + 1]) k++;
+  const t0 = cortes[k], t1 = k + 1 < cortes.length ? cortes[k + 1] : dur;
+  const base = sc.cam || 'medio';
+  let cam = base;
+  if (k > 0 && !sc.fijo) {
+    const ids = Object.keys(actores || {});
+    const pick = (i) => ids[(i + Math.floor(r() * 7)) % ids.length];
+    const pat = ids.length
+      ? ['cara:A', 'general', 'tres:B', 'lateral', 'cerca:A', 'contrapicado', 'tres:A', 'orbita', 'cara:B', 'medio']
+      : ['general', 'lateral', 'orbita', 'aereo', 'zoom', 'contrapicado', 'medio'];
+    const off = Math.floor(r() * pat.length);
+    cam = pat[(k + off) % pat.length];
+    if (ids.length) cam = cam.replace('A', pick(k)).replace('B', pick(k + 1));
+    if (cam === base) cam = pat[(k + off + 1) % pat.length].replace('A', ids[0] || '').replace('B', ids[ids.length - 1] || '');
+    if (base.startsWith('seguir') && k % 2 === 0) cam = base;
+  }
+  const res = camaraBase(cam, t - t0, t1 - t0, actores, k);
+  res.fov = 42 - 5 * Math.exp(-(t - t0) * 5) * (k > 0 ? 1 : 0);
+  return res;
+}
+function camaraBase(c, t, dur, actores, k) {
   const p = t / Math.max(dur, 0.1);
   const [tipo, quien] = c.split(':');
   let pos, obj;
@@ -541,6 +565,7 @@ function camaraEn(sc, t, dur, actores) {
     case 'aereo': pos = [Math.sin(t * 0.15) * 3, 11 - p * 2, 9]; obj = [0, 0.5, -1]; break;
     case 'lateral': pos = [7 - p * 1.5, 2.6, 6]; obj = [0, 1.5, 0]; break;
     case 'orbita': { const a = -0.6 + p * 1.3; pos = [Math.sin(a) * 9, 3, Math.cos(a) * 9]; obj = [0, 1.6, 0]; break; }
+    case 'tres': { const sg = k % 2 ? 1 : -1; pos = [fx + sg * (3.4 - p * 0.4), 2.4, fz + 4.4 - p * 0.5]; obj = [fx, 1.7, fz]; break; }
     case 'seguir': pos = [fx, 2.8, fz + 8]; obj = [fx, 1.6, fz]; break;
     case 'contrapicado': pos = [Math.sin(t * 0.2) * 1, 0.6, 6.5 - p]; obj = [0, 2.8, 0]; break;
     case 'zoom': pos = [0, 2.4, 12 - p * 6]; obj = [0, 1.8, 0]; break;
@@ -736,6 +761,7 @@ export function renderFrame(tg) {
   if (mundo.set.g.userData.nubes) mundo.set.g.userData.nubes.forEach((n, k) => n.position.x = -8 + k * 5 + t * 0.3);
   // cámara
   const cm = camaraEn(sc, t, sc.dur, mundo.actores);
+  if (Math.abs(camera.fov - cm.fov) > 0.01) { camera.fov = cm.fov; camera.updateProjectionMatrix(); }
   // sacudida
   let shake = 0; if (sc.sacudida !== undefined && t >= sc.sacudida) shake = Math.exp(-(t - sc.sacudida) * 2.5) * 0.25;
   camera.position.set(cm.pos[0] + Math.sin(t * 37) * shake, cm.pos[1] + Math.cos(t * 41) * shake, cm.pos[2]);
