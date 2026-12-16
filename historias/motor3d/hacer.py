@@ -524,7 +524,8 @@ def hacer(ruta, prueba=0, workers=4, salida_dir=None):
     ev = np.pad(ev, (0, n - len(ev)), mode="edge") if len(ev) < n else ev
     ev = np.clip(ev / (ev.max() + 1e-6) * 3, 0, 1)
     if meta.get("vivo"):
-        musica = musica * 0.8 + ritmo(n / SR, semilla=len(nombre))
+        rt = ritmo(n / SR, semilla=len(nombre))[:n]
+        musica = musica * 0.8 + np.pad(rt, (0, n - len(rt)))
     mezcla = voz + musica * (0.22 - 0.13 * ev) + sfx * 0.4
     mezcla /= max(1.0, np.abs(mezcla).max() / 0.97)
     wav = os.path.join(tmp, nombre + ".wav")
