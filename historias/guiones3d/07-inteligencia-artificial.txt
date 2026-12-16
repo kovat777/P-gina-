@@ -1,0 +1,102 @@
+titulo: Inteligencia artificial: cómo funciona y qué viene
+corto: IA
+musica: espacio
+acento: #b388ff
+personaje N: piel=#c68642 | ropa=#f2c230 | estilo=rizado | pelo=#2a1a10 | pantalon=#1e2a5a
+personaje P: piel=#f1c27d | ropa=#7f8c8d | estilo=canoso | lentes=si | pantalon=#2c3e50
+personaje K: piel=#8d5524 | ropa=#2ecc71 | estilo=gorra | gorra=#e74c3c | escala=0.8
+personaje G: piel=#ffdbac | ropa=#ff7aa8 | estilo=coleta | pelo=#c9a15b | vestido=si
+personaje O: piel=#e0ac69 | ropa=#3fa9f5 | estilo=corto | pelo=#1b1b1b | pantalon=#34495e
+
+== set=laboratorio | cam=cara:N | card=Inteligencia artificial · qué es de verdad | fx=chispas
+> N habla 0,0
+Hace apenas unos años, hablar con una computadora como si fuera una persona parecía ciencia ficción. Hoy millones de personas lo hacen todos los días. Pero, ¿qué es realmente la inteligencia artificial, cómo funciona y por qué todo el mundo habla de ella? Te lo explico fácil.
+
+== set=aula | cam=medio | card=1956 · Nace un nombre | pizarra=Inteligencia Artificial
+> P habla -1,0
+> P señala @40%
+> K escribe 1,0.6
++ silla 1,0,0.6
+En el verano de 1956, un grupo de científicos se reunió en la universidad de Dartmouth, en Estados Unidos. Allí se usó por primera vez el nombre inteligencia artificial. Eran tan optimistas que creían que en unos pocos años las máquinas pensarían como nosotros. Se equivocaron por varias décadas.
+
+== set=nieve | cam=general | card=Los inviernos · de la IA | fx=nieve
+> P triste -1,0
+> K triste 1,0.5
+Pero las computadoras de esa época eran demasiado lentas y había muy pocos datos. Las promesas no se cumplieron, el dinero para investigar se acabó, y la inteligencia artificial pasó por largos periodos de olvido que hoy se conocen como los inviernos de la inteligencia artificial. Durante años, casi nadie quería oír hablar del tema.
+
+== set=bunker | cam=medio | card=La prueba de Turing · ¿humano o máquina? | pantalla=¿HUMANO?
+> O piensa 0,0.5
+Mucho antes, en 1950, Alan Turing había propuesto una prueba famosa: si conversas por escrito con alguien y no puedes saber si es una persona o una máquina, entonces la máquina se comporta de forma inteligente. Durante décadas, esa prueba fue un sueño lejano. Hoy muchos programas la superan con facilidad.
+
+== set=palacio | cam=medio | card=1997 · Deep Blue vs Kasparov | fx=confeti
+> O piensa -1.3,0
+> O triste @70%
++ robot 1.3,0,0
++ mesa 0,0,0.3 escala=0.7
+En 1997, la computadora Deep Blue de IBM venció al campeón mundial de ajedrez Garri Kaspárov. Fue un golpe enorme. Pero Deep Blue no pensaba: calculaba millones de jugadas por segundo usando reglas escritas por personas.
+
+== set=palacio | cam=orbita | card=2016 · AlphaGo · la jugada 37 | fx=ideas
+> O sorprendido -1.3,0
++ robot 1.3,0,0
+En 2016 pasó algo distinto. El programa AlphaGo derrotó al campeón Lee Sedol en el Go, un juego muchísimo más complejo que el ajedrez. En una partida hizo un movimiento tan raro que los expertos creyeron que era un error. Resultó ser genial. Nadie le había enseñado esa jugada: la aprendió solo.
+
+== set=cerebro | cam=zoom | card=El secreto · redes neuronales | fx=chispas
+> N señala_arriba 0,1.5
+La clave son las redes neuronales, programas inspirados de forma muy simple en las neuronas del cerebro. En lugar de darles reglas, les damos millones de ejemplos. Si les muestras miles de fotos de gatos, terminan aprendiendo por su cuenta qué es un gato.
+
+== set=estudio | cam=general | card=2022 · ChatGPT | num=100.000.000 | sub=de usuarios en unos dos meses | multitud=24 | multitudAccion=sorprendido
+> N celebra 0,2
+A finales de 2022 llegó ChatGPT. En unos dos meses alcanzó cien millones de usuarios, una de las aplicaciones de más rápido crecimiento de la historia. De pronto, cualquier persona podía pedirle a una máquina que escribiera, explicara o programara.
+
+== set=museo | cam=medio | card=¿Cómo funciona? · adivinar la siguiente palabra | panel=El gato se subió al...
+> N habla -1.2,0
+> G piensa 1.2,0
+Lo sorprendente es la idea detrás. Estos modelos de lenguaje aprendieron leyendo una cantidad gigantesca de textos, y su tarea básica es adivinar cuál es la siguiente palabra más probable. Haciéndolo una y otra vez, a una escala enorme, terminan escribiendo respuestas que parecen pensadas por una persona.
+
+== set=museo | cam=cerca:G | card=Cuidado · las alucinaciones | panel=¿Verdad?
+> G sorprendido 0,0
+> G piensa @55%
+Pero no siempre aciertan. A veces inventan datos con total seguridad: un libro que no existe o una fecha equivocada. A eso se le llama alucinación. Por eso la regla de oro es simple: usa la inteligencia artificial como ayuda, pero revisa siempre la información importante.
+
+== set=laboratorio | cam=orbita | card=Ciencia · AlphaFold | panel=Nobel 2024 | fx=chispas
+> P celebra 0,0.5
+Y en la ciencia ya está cambiando las cosas. El programa AlphaFold predijo la forma de cientos de millones de proteínas, algo que antes podía tomar años de laboratorio para una sola. Sus creadores recibieron el Premio Nobel de Química en 2024. Eso puede acelerar el descubrimiento de medicinas.
+
+== set=oficina | cam=medio | card=El trabajo · ¿nos van a reemplazar?
+> O escribe -1,0.6
+> O piensa @50%
++ mesa -1,0,1.2 escala=0.6
++ laptop -1,0.75,1.2
++ robot 1.4,0,0
+La gran pregunta es el trabajo. La inteligencia artificial ya escribe correos, traduce, resume documentos y ayuda a programar. Algunos empleos van a cambiar mucho y otros van a surgir. Muchos expertos coinciden en algo: quien aprenda a usar estas herramientas tendrá ventaja.
+
+== set=ciudad_noche | cam=general | card=Deepfakes · ver ya no es creer | fx=chispas | flash=40%
+> G asustado -1,0
+> K sorprendido 1,0.5
++ pantalla 0,0,-2 texto=¿REAL? escala=0.8
+También hay riesgos. Hoy se pueden crear videos, fotos y voces falsas muy realistas, los llamados deepfakes. Se usan para estafas, noticias falsas y engaños. Si una llamada o un video te pide dinero con urgencia, desconfía y verifica por otro medio.
+
+== set=ciudad | cam=general | card=La energía · un costo invisible | fx=humo
++ edificio -3,0,-3
++ edificio 0,0,-5
++ edificio 3,0,-3
+Además, entrenar y usar estos modelos necesita enormes centros de datos llenos de chips, que consumen muchísima electricidad y agua para enfriarse. Las grandes empresas tecnológicas están invirtiendo cantidades récord de dinero en construir más, y eso abre un debate sobre su impacto en el planeta.
+
+== set=palacio | cam=medio | card=Las reglas · del juego | panel=Ley de IA
+> P habla -1.2,0
+> O habla 1.2,0
+Por eso los gobiernos empezaron a ponerle reglas. La Unión Europea aprobó en 2024 la primera gran ley de inteligencia artificial del mundo, que prohíbe algunos usos peligrosos y exige transparencia. Otros países discuten cómo equilibrar la innovación con la seguridad.
+
+== set=espacio | cam=orbita | card=¿Qué viene? · el futuro | fx=estrellas
+> N piensa 0,1
++ robot 2,0,-1 flota
+Lo que viene es difícil de predecir. Hay científicos que creen que pronto tendremos sistemas más capaces que los humanos en casi todo, y otros que piensan que aún falta mucho. Lo que sí está claro es que es una de las tecnologías más importantes de nuestra época.
+
+== set=parque | cam=seguir:K | card=Tu mejor herramienta · la curiosidad | fx=ideas
+> K corre -3,0 > 1.5,0
+> K celebra @70%
+Así que no le tengas miedo, pero tampoco le creas todo. Aprende cómo funciona, úsala para crear, estudiar y resolver problemas, y nunca dejes de pensar por ti mismo. Esa sigue siendo la inteligencia más valiosa.
+
+== set=laboratorio | cam=cara:N | card=Sígueme · para más historias
+> N habla 0,0
+Y tú, ¿usas inteligencia artificial en tu día a día? Cuéntamelo en los comentarios. Si este video te ayudó a entenderla, compártelo y sígueme para más historias como esta.
