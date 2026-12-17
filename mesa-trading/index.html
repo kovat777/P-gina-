@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesa de trading</title>
-<meta name="claude:search" content="Una mesa de trading personal en español: calculadora de tamaño de posición y riesgo, un escáner que revisa el mercado por pasos y elige la mejor opción, análisis de acciones con Claude, diario de operaciones y estadísticas de rendimiento. Se escribe la entrada, el stop y el objetivo, se revisa una lista de reglas antes de operar y se registra cada operación. Parecido a un diario de trading o una hoja de gestión de riesgo.">
+<meta name="claude:search" content="Una mesa de trading personal en español: calculadora de tamaño de posición y riesgo, un escáner que revisa el mercado por pasos y elige la mejor opción, análisis de acciones y cripto (BTC, ETH, SOL) con Claude, diario de operaciones y estadísticas de rendimiento. Se escribe la entrada, el stop y el objetivo, se revisa una lista de reglas antes de operar y se registra cada operación. Parecido a un diario de trading o una hoja de gestión de riesgo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -88,14 +88,14 @@ td .btn{min-height:40px;padding:0 12px;font-size:14px}
     <h2>Buscar la mejor opción</h2>
     <p class="mute" style="margin-top:0">El agente revisa el mercado en 4 pasos: panorama general, sectores fuertes, candidatos y puntuación. Luego estudia a fondo el mejor y arma un plan con tus reglas.</p>
     <label for="scHz">Plazo</label><select id="scHz"><option>Días (swing)</option><option selected>Semanas</option><option>Meses o años (inversión)</option></select>
-    <label for="scTy">Qué buscar</label><select id="scTy"><option>Acciones y ETFs</option><option>Solo acciones</option><option>Solo ETFs</option></select>
+    <label for="scTy">Qué buscar</label><select id="scTy"><option selected>Acciones + BTC, ETH y SOL</option><option>Solo BTC, ETH y SOL</option><option>Solo acciones</option><option>Acciones y ETFs</option></select>
     <label for="scPf">Perfil</label><select id="scPf"><option>Conservador: empresas grandes y estables</option><option selected>Moderado</option><option>Agresivo: más volatilidad, más riesgo</option></select>
     <label for="scEx">Evitar (opcional)</label><input id="scEx" placeholder="Cripto, chinas, farmacéuticas pequeñas…">
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="scGo">Escanear el mercado</button><button class="btn ghost" id="scStop" hidden>Detener</button></div>
     <ol id="scSteps" style="padding-left:20px;margin:16px 0 0"></ol>
     <p class="note" id="scNote"></p>
   </div>
-  <div class="card" id="scBest"><span class="mute">La mejor opción aparece aquí con su puntuación, la razón, el plan de entrada, stop y objetivo, y cuántas acciones comprar según tu capital y tu riesgo.</span></div>
+  <div class="card" id="scBest"><span class="mute">La mejor opción aparece aquí con su puntuación, la razón, el plan de entrada, stop y objetivo, y cuánto comprar según tu capital y tu riesgo.</span></div>
   </div>
   <div id="scMkt" style="margin-top:24px"></div>
   <div id="scRank" style="margin-top:24px"></div>
@@ -122,7 +122,7 @@ td .btn{min-height:40px;padding:0 12px;font-size:14px}
     <input id="why" placeholder="Rompió resistencia de $190 con volumen">
   </div>
   <div class="card">
-    <span class="mute" style="font-size:14px">Acciones a comprar</span>
+    <span class="mute" style="font-size:14px" id="oSharesL">Acciones a comprar</span>
     <div class="big" id="oShares">—</div>
     <div class="rr" id="oRR"></div>
     <div class="kpis">
@@ -208,6 +208,9 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=i=>parseFloat($(i).value);
+const isC=s=>/^(BTC|ETH|SOL)(-?USDT?)?$/i.test(String(s||'').trim());
+const qty=(sym,v)=>isC(sym)?Math.floor(v*1e6)/1e6:Math.floor(v);
+const fq=(sym,n)=>isC(sym)?n.toLocaleString('es',{maximumFractionDigits:6})+' '+String(sym).toUpperCase().replace(/-?USDT?$/,''):n.toLocaleString('es');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
 
@@ -241,10 +244,10 @@ function calc(){
   const rps=long?e-s:s-e,gps=long?t-e:e-t;
   if(rps<=0)return reset(long?'En una compra, el stop va por debajo de la entrada.':'En una venta en corto, el stop va por encima de la entrada.');
   if(gps<=0)return reset(long?'En una compra, el objetivo va por encima de la entrada.':'En una venta en corto, el objetivo va por debajo de la entrada.');
-  let sh=Math.floor(cap*rp/100/rps);const maxSh=Math.floor(cap/e);let capped=false;
+  const sy=$('sym').value;let sh=qty(sy,cap*rp/100/rps);const maxSh=qty(sy,cap/e);let capped=false;
   if(sh>maxSh){sh=maxSh;capped=true}
   const risk=sh*rps,gain=sh*gps,rr=gps/rps;
-  $('oShares').textContent=sh.toLocaleString('es');
+  $('oShares').textContent=fq(sy,sh);$('oSharesL').textContent=isC(sy)?'Cantidad a comprar':'Acciones a comprar';
   $('oRisk').textContent=money(risk);$('oRisk').className='dn';
   $('oGain').textContent=money(gain);
   $('oRatio').textContent='1 : '+rr.toFixed(2);
@@ -253,7 +256,7 @@ function calc(){
   $('oRR').innerHTML=`<div style="width:${w}%;background:var(--dn)">Riesgo</div><div style="width:${100-w}%;background:var(--up)">Beneficio ×${rr.toFixed(1)}</div>`;
   const open=trades.filter(x=>!x.closedOn).length,tp=todayPnl();
   const problems=[];
-  if(sh<1)problems.push('Con este capital y este stop no alcanza ni para 1 acción: acerca el stop o sube el riesgo.');
+  if(!(sh>0))problems.push('Con este capital y este stop no alcanza ni para 1 acción: acerca el stop o sube el riesgo.');
   if(rr<rules.minRR)problems.push(`La relación es 1:${rr.toFixed(2)}, menor que tu mínimo de 1:${rules.minRR}. Busca un objetivo más lejano o un stop más cercano.`);
   if(rp>rules.maxRisk)problems.push(`Arriesgas ${rp}% y tu regla dice máximo ${rules.maxRisk}%.`);
   if(-tp>=rules.dayLoss)problems.push(`Hoy ya perdiste ${money(-tp)}: llegaste a tu límite diario. Se acabó por hoy.`);
@@ -290,7 +293,7 @@ function render(){
   $('dEmpty').hidden=trades.length>0;
   $('dRows').innerHTML=trades.map(t=>`<tr>
     <td>${esc(t.date)}</td><td><b>${esc(t.sym)}</b>${t.why?`<div class="mute" style="font-size:13px">${esc(t.why)}</div>`:''}</td>
-    <td>${t.dir==='long'?'Compra':'Corto'}</td><td>${esc(t.sh)}</td><td>${money(+t.e)}</td><td>${money(+t.s)}</td><td>${money(+t.t)}</td>
+    <td>${t.dir==='long'?'Compra':'Corto'}</td><td>${esc(fq(t.sym,+t.sh))}</td><td>${money(+t.e)}</td><td>${money(+t.s)}</td><td>${money(+t.t)}</td>
     <td>${t.closedOn?money(+t.exit):'<span class="warn">Abierta</span>'}</td>
     <td>${t.closedOn?`<b class="${t.pnl>=0?'up':'dn'}">${money(t.pnl)}</b> <span class="mute">${(t.pnl/t.risk).toFixed(1)}R</span>`:''}</td>
     <td><button class="btn ghost" data-id="${esc(t.id)}">${t.closedOn?'Editar':'Cerrar'}</button></td></tr>`).join('');
@@ -298,7 +301,7 @@ function render(){
 }
 let editing=null;
 $('dRows').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;editing=trades.find(t=>t.id===b.dataset.id);if(!editing)return;
-  $('cInfo').textContent=`${editing.sym}: ${editing.sh} acciones, entrada ${money(+editing.e)}`;$('cPx').value=editing.exit??'';$('cDlg').hidden=false;$('cPx').focus()};
+  $('cInfo').textContent=`${editing.sym}: ${fq(editing.sym,+editing.sh)}${isC(editing.sym)?'':' acciones'}, entrada ${money(+editing.e)}`;$('cPx').value=editing.exit??'';$('cDlg').hidden=false;$('cPx').focus()};
 $('cNo').onclick=()=>$('cDlg').hidden=true;
 $('cOk').onclick=async()=>{const p=num('cPx');if(!(p>0)){toast('Escribe el precio de salida');return}
   const t=editing;t.exit=p;t.pnl=(t.dir==='long'?p-t.e:t.e-p)*t.sh;t.closedOn=t.closedOn||today();
@@ -399,6 +402,7 @@ function renderMkt(m){
   $('scMkt').innerHTML=`<div class="card"><h2>${esc(m.titular||'Panorama del mercado')}</h2>
   <p>${esc(m.resumen||'')}</p>
   <div class="kpis">${(m.indices||[]).slice(0,4).map(x=>`<div class="kpi"><b class="${/^-/.test(String(x.cambio))?'dn':'up'}">${esc(x.cambio)}</b><span>${esc(x.nombre)} · ${esc(x.nivel)}</span></div>`).join('')}</div>
+  ${(m.cripto||[]).length?`<b>Cripto</b><div class="kpis">${m.cripto.slice(0,3).map(x=>`<div class="kpi"><b class="${/^-/.test(String(x.cambio))?'dn':'up'}">${esc(x.cambio)}</b><span>${esc(x.simbolo)} · ${x.precio?'$'+esc(Number(x.precio).toLocaleString('es')):'—'}</span></div>`).join('')}</div>${m.sentimiento_cripto?`<p style="margin-top:0">${esc(m.sentimiento_cripto)}</p>`:''}`:''}
   <b>Fuerza por sector</b>
   ${sec.map(x=>`<div style="display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0"><span style="font-size:14px">${esc(x.nombre)}</span><div class="bar" style="margin:0"><i style="width:${clamp(x.fuerza)*10}%;background:var(${clamp(x.fuerza)>=6?'--up':clamp(x.fuerza)>=4?'--warn':'--dn'})"></i></div><b style="font-size:14px">${clamp(x.fuerza)}</b></div>`).join('')}
   ${(m.eventos||[]).length?`<p style="margin-bottom:0"><b>Próximos eventos:</b> ${m.eventos.map(esc).join(' · ')}</p>`:''}</div>`;
@@ -410,19 +414,19 @@ function renderRank(list){
   ${list.map((c,i)=>`<tr><td>${i+1}</td><td><b>${esc(c.simbolo)}</b><div class="mute" style="font-size:13px">${esc(c.nombre||'')}${c.precio?' · $'+esc(c.precio):''}</div></td><td><b class="${c.score>=7?'up':c.score>=5?'warn':'dn'}">${c.score.toFixed(1)}</b></td>${Object.keys(W).map(k=>`<td>${clamp(c.p?.[k])}</td>`).join('')}<td style="font-size:14px">${esc(c.tesis||'')}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
-function sizeFor(e,s){const cap=num('cap')||+(ls.get('mt.calc',{}).cap)||0,rp=Math.min(num('rpct')||1,rules.maxRisk);const r=Math.abs(e-s);if(!(cap>0&&r>0))return null;return Math.min(Math.floor(cap*rp/100/r),Math.floor(cap/e))}
+function sizeFor(sym,e,s){const cap=num('cap')||+(ls.get('mt.calc',{}).cap)||0,rp=Math.min(num('rpct')||1,rules.maxRisk);const r=Math.abs(e-s);if(!(cap>0&&r>0))return null;return Math.min(qty(sym,cap*rp/100/r),qty(sym,cap/e))}
 function renderBest(b,src){
   const el=$('scBest');bestPlan=null;
   if(!b){el.innerHTML='<span class="mute">Sin resultado.</span>';return}
   const v=String(b.veredicto||'').toUpperCase(),e=+b.entrada,s=+b.stop,t=+b.objetivo,long=b.dir!=='short';
-  const ok=e>0&&s>0&&t>0&&(long?s<e&&t>e:s>e&&t<e);const rr=ok?Math.abs(t-e)/Math.abs(e-s):0;const sh=ok?sizeFor(e,s):null;
+  const ok=e>0&&s>0&&t>0&&(long?s<e&&t>e:s>e&&t<e);const rr=ok?Math.abs(t-e)/Math.abs(e-s):0;const sh=ok?sizeFor(b.simbolo,e,s):null;
   const pass=ok&&rr>=rules.minRR&&/OPERAR/.test(v);
   if(ok)bestPlan={sym:b.simbolo,dir:long?'long':'short',e,s,t};
   el.innerHTML=`<span class="mute" style="font-size:14px">Mejor opción ahora</span>
   <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><span class="big">${esc(b.simbolo)}</span><b style="font-size:22px" class="${b.score>=7?'up':'warn'}">${(+b.score||0).toFixed(1)}/10</b></div>
   <div class="mute">${esc(b.nombre||'')}</div>
   <div class="verdict ${pass?'up':/EVITAR/.test(v)?'dn':'warn'}">${esc(v||'—')}: ${esc(b.razon||'')}</div>
-  ${ok?`<div class="kpis"><div class="kpi"><b>$${e.toFixed(2)}</b><span>Entrada</span></div><div class="kpi"><b class="dn">$${s.toFixed(2)}</b><span>Stop-loss</span></div><div class="kpi"><b class="up">$${t.toFixed(2)}</b><span>Objetivo</span></div><div class="kpi"><b>1 : ${rr.toFixed(2)}</b><span>Riesgo/beneficio</span></div>${sh!=null?`<div class="kpi"><b>${sh}</b><span>Acciones con tu capital</span></div>`:''}</div>${sh===0?'<p class="warn">Con tu capital y tu % de riesgo no alcanza para 1 acción con este stop. Considera un ETF o una acción más barata.</p>':''}`:''}
+  ${ok?`<div class="kpis"><div class="kpi"><b>$${e.toFixed(2)}</b><span>Entrada</span></div><div class="kpi"><b class="dn">$${s.toFixed(2)}</b><span>Stop-loss</span></div><div class="kpi"><b class="up">$${t.toFixed(2)}</b><span>Objetivo</span></div><div class="kpi"><b>1 : ${rr.toFixed(2)}</b><span>Riesgo/beneficio</span></div>${sh!=null?`<div class="kpi"><b>${esc(fq(b.simbolo,sh))}</b><span>${isC(b.simbolo)?'Cantidad':'Acciones'} con tu capital</span></div>`:''}</div>${sh===0&&!isC(b.simbolo)?'<p class="warn">Con tu capital y tu % de riesgo no alcanza para 1 acción con este stop. Considera un ETF o una acción más barata.</p>':''}`:''}
   ${ok&&rr<rules.minRR?`<p class="dn">No cumple tu mínimo de 1:${rules.minRR}. Mejor esperar.</p>`:''}
   <p><b>Riesgos:</b> ${esc(b.riesgos||'')}</p>
   ${b.alternativa?`<p><b>Si no te convence:</b> ${esc(b.alternativa)}</p>`:''}
@@ -442,20 +446,21 @@ $('scGo').onclick=async()=>{
   else $('scNote').textContent='Esto toma 1 a 3 minutos. Puedes cambiar de pestaña.';
   sac=new AbortController();$('scGo').disabled=true;$('scStop').hidden=false;
   const ctx=`Fecha: ${today()}. Plazo: ${$('scHz').value}. Buscar: ${$('scTy').value}. Perfil: ${$('scPf').value}. Evitar: ${$('scEx').value.trim()||'nada'}. Mercado: EE. UU.`;
+  const cr=/BTC/.test($('scTy').value),only=/^Solo BTC/.test($('scTy').value);
   const rule='Responde SOLO con JSON válido, sin texto antes ni después. Textos en español, breves. No inventes cifras: si no tienes un dato actual, pon null.';
   let i=0,allSrc=[];
   try{
     steps(0);
     const m=await ask(sample,`Eres el jefe de análisis de una mesa de trading. ${ctx}
-Paso 1: ${web?'Busca':'Describe'} el estado actual del mercado de EE. UU.: índices (S&P 500, Nasdaq, Dow, Russell 2000) con cambio reciente, ánimo general, tasas/Fed, y la fuerza de los 11 sectores del S&P 500 en las últimas semanas.
+Paso 1: ${web?'Busca':'Describe'} el estado actual del mercado de EE. UU.: índices (S&P 500, Nasdaq, Dow, Russell 2000) con cambio reciente, ánimo general, tasas/Fed, y la fuerza de los 11 sectores del S&P 500 en las últimas semanas.${cr?' Además el mercado cripto: precio y cambio semanal de BTC, ETH y SOL, dominancia de BTC, flujos de los ETF de bitcoin y ether, y sentimiento (índice de miedo y codicia). Incluye "Cripto" como un sector más con su fuerza.':''}
 ${rule}
-{"titular":"conclusión en una frase","resumen":"2-3 frases","ambiente":"alcista|bajista|lateral","indices":[{"nombre":"","nivel":"","cambio":"+1.2% semana"}],"sectores":[{"nombre":"","fuerza":0-10}],"eventos":["evento y fecha"]}`,web);
+{"titular":"conclusión en una frase","resumen":"2-3 frases","ambiente":"alcista|bajista|lateral","indices":[{"nombre":"","nivel":"","cambio":"+1.2% semana"}],"sectores":[{"nombre":"","fuerza":0-10}],"eventos":["evento y fecha"]${cr?',"cripto":[{"simbolo":"BTC","precio":número,"cambio":"+3% semana"}],"sentimiento_cripto":"texto corto"':''}}`,web);
     allSrc.push(...m.src);m.j.sectores=(m.j.sectores||[]).sort((a,b)=>clamp(b.fuerza)-clamp(a.fuerza));renderMkt(m.j);
     i=1;steps(1);
     const top=m.j.sectores.slice(0,4).map(x=>x.nombre).join(', ');
     const c=await ask(sample,`Eres analista de una mesa de trading. ${ctx}
 Ambiente: ${m.j.ambiente}. Sectores más fuertes: ${top}.
-Paso 2: ${web?'Busca':'Propón'} 8 candidatos líquidos (mayormente de esos sectores) que encajen con el plazo y el perfil. Para cada uno, puntúa de 0 a 10 con honestidad: tendencia (precio sobre medias, máximos crecientes), momento (fuerza relativa reciente), catalizador (noticia, resultados, contratos), fundamentales (crecimiento, márgenes, deuda; para ETFs, calidad y costo), riesgo (10 = riesgo bajo: poca volatilidad, sin resultados en los próximos días, sin juicios ni dilución).
+Paso 2: ${only?'Evalúa exactamente BTC, ETH y SOL (usa esos símbolos).':`${web?'Busca':'Propón'} ${cr?'5 acciones líquidas (mayormente de esos sectores) y añade SIEMPRE BTC, ETH y SOL con esos símbolos, 8 en total,':'8 candidatos líquidos (mayormente de esos sectores)'} que encajen con el plazo y el perfil.`}${cr?' Para cripto: fundamentales = adopción, flujos de ETF, actividad de red y desarrollo; riesgo considera que se mueve 24/7 y con más volatilidad (stops más amplios).':''} Para cada uno, puntúa de 0 a 10 con honestidad: tendencia (precio sobre medias, máximos crecientes), momento (fuerza relativa reciente), catalizador (noticia, resultados, contratos), fundamentales (crecimiento, márgenes, deuda; para ETFs, calidad y costo), riesgo (10 = riesgo bajo: poca volatilidad, sin resultados en los próximos días, sin juicios ni dilución).
 ${rule}
 {"candidatos":[{"simbolo":"","nombre":"","precio":número|null,"tesis":"por qué en una frase","p":{"tendencia":0,"momento":0,"catalizador":0,"fundamentales":0,"riesgo":0}}]}`,web);
     allSrc.push(...c.src);
@@ -467,7 +472,7 @@ ${rule}
     const f=list.slice(0,3);
     const b=await ask(sample,`Eres el gestor de riesgo de una mesa de trading. ${ctx}
 Los 3 mejores candidatos por puntuación: ${f.map(x=>`${x.simbolo} (${x.score.toFixed(1)}/10: ${x.tesis})`).join('; ')}.
-Paso 4: ${web?'Busca el precio actual, soportes, resistencias y noticias de':'Analiza'} estos 3 y elige UNO como la mejor opción ahora (puede no ser el primero si encuentras un problema). Diseña un plan: entrada cerca de un soporte o en una ruptura confirmada, stop bajo el último soporte relevante, objetivo en la siguiente resistencia, con relación riesgo/beneficio de al menos 1:${rules.minRR}. Si ninguno se puede operar con buen riesgo hoy, veredicto ESPERAR o EVITAR y di qué nivel esperar.
+Paso 4: ${web?'Busca el precio actual, soportes, resistencias y noticias de':'Analiza'} estos ${f.length} y elige UNO como la mejor opción ahora (puede no ser el primero si encuentras un problema). Diseña un plan: entrada cerca de un soporte o en una ruptura confirmada, stop bajo el último soporte relevante, objetivo en la siguiente resistencia, con relación riesgo/beneficio de al menos 1:${rules.minRR}. Si ninguno se puede operar con buen riesgo hoy, veredicto ESPERAR o EVITAR y di qué nivel esperar.
 ${rule}
 {"simbolo":"","nombre":"","veredicto":"OPERAR|ESPERAR|EVITAR","razon":"2 frases","dir":"long|short","entrada":número|null,"stop":número|null,"objetivo":número|null,"riesgos":"1-2 frases","alternativa":"el segundo mejor y por qué, en una frase"}`,web);
     allSrc.push(...b.src);
