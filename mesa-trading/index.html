@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de trading</title>
+<meta name="claude:search" content="Una mesa de trading personal en español: calculadora de tamaño de posición y riesgo, análisis de acciones con Claude, diario de operaciones y estadísticas de rendimiento. Se escribe la entrada, el stop y el objetivo, se revisa una lista de reglas antes de operar y se registra cada operación. Parecido a un diario de trading o una hoja de gestión de riesgo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#9da0b3);--line:light-dark(#e1e3ea,#262838);--card:light-dark(#f5f6f9,#151726);--acc:light-dark(#1d2bd8,#7d87ff);--up:light-dark(#0b7a43,#3ccf86);--dn:light-dark(#c4261d,#ff6b60);--warn:light-dark(#9a6200,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+header{background:var(--acc);color:#fff;padding:28px 16px 22px}
+header .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;opacity:.9;max-width:60ch}
+.w{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;padding:0 12px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:600 15px Inter,sans-serif;padding:14px 14px 11px;min-height:48px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+main{padding:24px 16px 64px}
+section[hidden]{display:none}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.card{background:var(--card);border-radius:14px;padding:20px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.big{font:700 clamp(36px,7vw,56px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0}
+.kpi{border-top:3px solid var(--line);padding-top:10px}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.up{color:var(--up)}.dn{color:var(--dn)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+.verdict{border-radius:12px;padding:14px 16px;font-weight:600;margin:14px 0;border:2px solid currentColor}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0;cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--acc)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+.rr{display:flex;height:42px;border-radius:10px;overflow:hidden;font:600 13px Inter;margin:14px 0}
+.rr div{display:flex;align-items:center;justify-content:center;color:#fff;padding:0 8px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:13px;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td .btn{min-height:40px;padding:0 12px;font-size:14px}
+.ans{white-space:pre-wrap;line-height:1.6}
+.ans h3{font:700 17px Inter;margin:16px 0 4px}
+.src a{color:var(--acc);display:block;font-size:14px;margin:4px 0;overflow-wrap:anywhere}
+.eq{display:flex;align-items:flex-end;gap:3px;height:160px;margin:14px 0;border-bottom:1px solid var(--line)}
+.eq i{flex:1;max-width:28px;border-radius:3px 3px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:20}
+.dlg[hidden]{display:none}
+.dlg .card{width:min(420px,100%);background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;z-index:30}
+.toast[hidden]{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="w">
+  <div><h1>Mesa de trading</h1><p>Calcula el riesgo antes de entrar, pide un análisis y registra cada operación. Las reglas deciden, no las emociones.</p></div>
+  <div><span style="font-size:13px;opacity:.85">Resultado total</span><div class="big" id="hdrPnl">$0</div></div>
+</div></header>
+<nav><div class="w" role="tablist">
+  <button role="tab" data-t="calc" aria-selected="true">Calculadora</button>
+  <button role="tab" data-t="ia" aria-selected="false">Análisis con Claude</button>
+  <button role="tab" data-t="diario" aria-selected="false">Diario</button>
+  <button role="tab" data-t="stats" aria-selected="false">Estadísticas</button>
+  <button role="tab" data-t="reglas" aria-selected="false">Mis reglas</button>
+</div></nav>
+<main class="w">
+
+<section id="calc"><div class="grid">
+  <div class="card">
+    <h2>Nueva operación</h2>
+    <div class="row">
+      <div><label for="sym">Símbolo</label><input id="sym" placeholder="AAPL" autocapitalize="characters"></div>
+      <div><label for="dir">Dirección</label><select id="dir"><option value="long">Compra (largo)</option><option value="short">Venta (corto)</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="cap">Capital de la cuenta ($)</label><input id="cap" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="rpct">Riesgo por operación (%)</label><input id="rpct" type="number" inputmode="decimal" step="0.1"></div>
+    </div>
+    <div class="row">
+      <div><label for="ent">Entrada ($)</label><input id="ent" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="stp">Stop-loss ($)</label><input id="stp" type="number" inputmode="decimal" step="any"></div>
+      <div><label for="tgt">Objetivo ($)</label><input id="tgt" type="number" inputmode="decimal" step="any"></div>
+    </div>
+    <label for="why">¿Por qué entras? (tu razón en una frase)</label>
+    <input id="why" placeholder="Rompió resistencia de $190 con volumen">
+  </div>
+  <div class="card">
+    <span class="mute" style="font-size:14px">Acciones a comprar</span>
+    <div class="big" id="oShares">—</div>
+    <div class="rr" id="oRR"></div>
+    <div class="kpis">
+      <div class="kpi"><b id="oRisk">—</b><span>Arriesgas si toca el stop</span></div>
+      <div class="kpi"><b id="oGain" class="up">—</b><span>Ganas si llega al objetivo</span></div>
+      <div class="kpi"><b id="oRatio">—</b><span>Relación riesgo/beneficio</span></div>
+      <div class="kpi"><b id="oSize">—</b><span>Tamaño de la posición</span></div>
+    </div>
+    <div class="verdict" id="oVerdict">Llena entrada, stop y objetivo.</div>
+    <div class="checks" id="checks"></div>
+    <button class="btn" id="save" disabled>Registrar operación en el diario</button>
+    <p class="note">Registrar no compra nada: tú haces la orden en tu bróker y aquí llevas el control.</p>
+  </div>
+</div></section>
+
+<section id="ia" hidden><div class="grid">
+  <div class="card">
+    <h2>Pide un análisis</h2>
+    <p class="mute" style="margin:0">Claude busca noticias y datos recientes y te da un veredicto. Solo se envían el símbolo y tu idea, nunca tu capital.</p>
+    <label for="aSym">Símbolo</label><input id="aSym" placeholder="NVDA" autocapitalize="characters">
+    <label for="aIdea">Tu idea (opcional)</label><textarea id="aIdea" placeholder="Creo que va a subir después de resultados"></textarea>
+    <label for="aHz">Plazo</label><select id="aHz"><option>Días (swing)</option><option>Semanas</option><option>Meses o años</option></select>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="aGo">Analizar</button><button class="btn ghost" id="aStop" hidden>Detener</button></div>
+    <p class="note" id="aNote"></p>
+  </div>
+  <div class="card">
+    <div id="aOut" class="ans mute">El análisis aparece aquí: tendencia, niveles clave, noticias, riesgos y un veredicto (operar, esperar o evitar) con entrada, stop y objetivo sugeridos.</div>
+    <button class="btn ghost" id="aUse" hidden style="margin-top:14px">Pasar niveles a la calculadora</button>
+    <div class="src" id="aSrc"></div>
+  </div>
+</div></section>
+
+<section id="diario" hidden>
+  <h2>Diario de operaciones</h2>
+  <p class="mute" id="dStore" style="margin-top:0"></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Símbolo</th><th>Dir.</th><th>Acciones</th><th>Entrada</th><th>Stop</th><th>Objetivo</th><th>Salida</th><th>Resultado</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+  <p class="mute" id="dEmpty">Todavía no hay operaciones. Usa la calculadora para registrar la primera.</p>
+</section>
+
+<section id="stats" hidden>
+  <h2 id="sTitle">Estadísticas</h2>
+  <div class="kpis">
+    <div class="kpi"><b id="sPnl">$0</b><span>Resultado total</span></div>
+    <div class="kpi"><b id="sWin">—</b><span>Operaciones ganadoras</span></div>
+    <div class="kpi"><b id="sExp">—</b><span>Expectativa por operación (R)</span></div>
+    <div class="kpi"><b id="sPf">—</b><span>Factor de beneficio</span></div>
+    <div class="kpi"><b id="sDd">$0</b><span>Peor caída desde el máximo</span></div>
+    <div class="kpi"><b id="sN">0</b><span>Cerradas / abiertas</span></div>
+  </div>
+  <div class="card"><b>Curva de resultados</b> <span class="mute" style="font-size:14px">(acumulado después de cada operación cerrada)</span><div class="eq" id="sEq"></div><p class="note" id="sNote"></p></div>
+</section>
+
+<section id="reglas" hidden><div class="grid">
+  <div class="card">
+    <h2>Mis reglas</h2>
+    <p class="mute" style="margin-top:0">La calculadora bloquea el registro si una operación las rompe.</p>
+    <label for="rMinRR">Relación riesgo/beneficio mínima</label><input id="rMinRR" type="number" step="0.1" inputmode="decimal">
+    <label for="rMaxRisk">Riesgo máximo por operación (%)</label><input id="rMaxRisk" type="number" step="0.1" inputmode="decimal">
+    <label for="rDayLoss">Pérdida máxima del día ($): al llegar, se acabó por hoy</label><input id="rDayLoss" type="number" step="any" inputmode="decimal">
+    <label for="rMaxOpen">Máximo de operaciones abiertas a la vez</label><input id="rMaxOpen" type="number" step="1" inputmode="numeric">
+    <button class="btn" id="rSave" style="margin-top:16px">Guardar reglas</button>
+  </div>
+  <div class="card">
+    <h2>Hoy</h2>
+    <div class="kpis"><div class="kpi"><b id="tPnl">$0</b><span>Resultado de hoy</span></div><div class="kpi"><b id="tLeft">—</b><span>Te queda antes del límite</span></div></div>
+    <div class="bar"><i id="tBar" style="width:0"></i></div>
+    <p id="tMsg"></p>
+    <p class="note">Nadie puede garantizar ganancias. Estas reglas sirven para que una mala racha no te saque del juego.</p>
+  </div>
+</div></section>
+</main>
+
+<div class="dlg" id="cDlg" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="cT">
+  <h2 id="cT">Cerrar operación</h2><p class="mute" id="cInfo"></p>
+  <label for="cPx">Precio de salida ($)</label><input id="cPx" type="number" step="any" inputmode="decimal">
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="cOk">Cerrar</button><button class="btn ghost" id="cDel">Borrar</button><button class="btn ghost" id="cNo">Cancelar</button></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=i=>parseFloat($(i).value);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)};
+
+const DEF={minRR:2,maxRisk:1,dayLoss:100,maxOpen:3};
+let rules={...DEF},trades=[],db=null,uid=null;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* tabs */
+const tabs=[...document.querySelectorAll('nav button')];
+const show=t=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t);ls.set('mt.tab',t)};
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);if(location.hash!=='#'+b.dataset.t)history.replaceState(null,'','#'+b.dataset.t)});
+const ids=tabs.map(b=>b.dataset.t);
+const route=()=>{const h=location.hash.slice(1);show(ids.includes(h)?h:ls.get('mt.tab','calc'))};
+addEventListener('hashchange',route);route();
+
+/* calculator */
+const CHECKS=['La tendencia del mercado está a mi favor','Sé exactamente dónde salgo si me equivoco','No entro por miedo a quedarme fuera ni para recuperar pérdidas','Pondré el stop-loss en el bróker al entrar'];
+$('checks').innerHTML=CHECKS.map((c,i)=>`<label><input type="checkbox" id="ck${i}"> ${c}</label>`).join('');
+const calcIds=['sym','dir','cap','rpct','ent','stp','tgt','why'];
+const cs=ls.get('mt.calc',{cap:1000,rpct:1});
+calcIds.forEach(i=>{if(cs[i]!=null)$(i).value=cs[i]});
+
+let cur=null;
+function todayPnl(){return trades.filter(t=>t.closedOn===today()).reduce((a,t)=>a+t.pnl,0)}
+function calc(){
+  const o={};calcIds.forEach(i=>o[i]=$(i).value);ls.set('mt.calc',o);
+  const cap=num('cap'),rp=num('rpct'),e=num('ent'),s=num('stp'),t=num('tgt'),long=$('dir').value==='long';
+  const V=$('oVerdict');cur=null;
+  const reset=m=>{['oShares','oRisk','oGain','oRatio','oSize'].forEach(i=>$(i).textContent='—');$('oRR').innerHTML='';V.textContent=m;V.className='verdict mute';$('save').disabled=true};
+  if(!(cap>0&&rp>0&&e>0&&s>0&&t>0))return reset('Llena capital, riesgo, entrada, stop y objetivo.');
+  const rps=long?e-s:s-e,gps=long?t-e:e-t;
+  if(rps<=0)return reset(long?'En una compra, el stop va por debajo de la entrada.':'En una venta en corto, el stop va por encima de la entrada.');
+  if(gps<=0)return reset(long?'En una compra, el objetivo va por encima de la entrada.':'En una venta en corto, el objetivo va por debajo de la entrada.');
+  let sh=Math.floor(cap*rp/100/rps);const maxSh=Math.floor(cap/e);let capped=false;
+  if(sh>maxSh){sh=maxSh;capped=true}
+  const risk=sh*rps,gain=sh*gps,rr=gps/rps;
+  $('oShares').textContent=sh.toLocaleString('es');
+  $('oRisk').textContent=money(risk);$('oRisk').className='dn';
+  $('oGain').textContent=money(gain);
+  $('oRatio').textContent='1 : '+rr.toFixed(2);
+  $('oSize').textContent=money(sh*e);
+  const w=100/(1+rr);
+  $('oRR').innerHTML=`<div style="width:${w}%;background:var(--dn)">Riesgo</div><div style="width:${100-w}%;background:var(--up)">Beneficio ×${rr.toFixed(1)}</div>`;
+  const open=trades.filter(x=>!x.closedOn).length,tp=todayPnl();
+  const problems=[];
+  if(sh<1)problems.push('Con este capital y este stop no alcanza ni para 1 acción: acerca el stop o sube el riesgo.');
+  if(rr<rules.minRR)problems.push(`La relación es 1:${rr.toFixed(2)}, menor que tu mínimo de 1:${rules.minRR}. Busca un objetivo más lejano o un stop más cercano.`);
+  if(rp>rules.maxRisk)problems.push(`Arriesgas ${rp}% y tu regla dice máximo ${rules.maxRisk}%.`);
+  if(-tp>=rules.dayLoss)problems.push(`Hoy ya perdiste ${money(-tp)}: llegaste a tu límite diario. Se acabó por hoy.`);
+  if(open>=rules.maxOpen)problems.push(`Ya tienes ${open} operaciones abiertas (máximo ${rules.maxOpen}).`);
+  const allChecked=CHECKS.every((_,i)=>$('ck'+i).checked);
+  if(problems.length){V.textContent='No operes: '+problems.join(' ');V.className='verdict dn'}
+  else if(!allChecked){V.textContent='Los números cumplen tus reglas. Marca la lista antes de registrar.';V.className='verdict warn'}
+  else{V.textContent='Cumple tus reglas.'+(capped?' Ojo: la posición se limitó a tu capital disponible.':'')+' Pon la orden y el stop en tu bróker.';V.className='verdict up'}
+  if(!problems.length)cur={sym:($('sym').value||'—').toUpperCase().trim(),dir:long?'long':'short',sh,e,s,t,risk,why:$('why').value.trim()};
+  $('save').disabled=!(cur&&allChecked);
+}
+document.querySelectorAll('#calc input,#calc select').forEach(el=>el.addEventListener('input',calc));
+
+/* storage */
+async function persist(tr){
+  if(db&&uid){try{await db.doc(`data/users/${uid}/trades/${tr.id}`).set(tr);return}catch(e){toast('No se pudo guardar en la nube; se guardó en este dispositivo')}}
+  ls.set('mt.trades',trades);
+}
+async function remove(id){
+  if(db&&uid){try{await db.doc(`data/users/${uid}/trades/${id}`).delete();return}catch{}}
+  ls.set('mt.trades',trades);
+}
+$('save').onclick=async()=>{
+  if(!cur)return;
+  const tr={...cur,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:today(),ts:Date.now(),exit:null,pnl:0,closedOn:null};
+  trades.push(tr);render();calc();await persist(tr);
+  CHECKS.forEach((_,i)=>$('ck'+i).checked=false);$('why').value='';calc();
+  toast('Operación registrada');
+};
+
+/* journal */
+function render(){
+  trades.sort((a,b)=>b.ts-a.ts);
+  $('dEmpty').hidden=trades.length>0;
+  $('dRows').innerHTML=trades.map(t=>`<tr>
+    <td>${esc(t.date)}</td><td><b>${esc(t.sym)}</b>${t.why?`<div class="mute" style="font-size:13px">${esc(t.why)}</div>`:''}</td>
+    <td>${t.dir==='long'?'Compra':'Corto'}</td><td>${esc(t.sh)}</td><td>${money(+t.e)}</td><td>${money(+t.s)}</td><td>${money(+t.t)}</td>
+    <td>${t.closedOn?money(+t.exit):'<span class="warn">Abierta</span>'}</td>
+    <td>${t.closedOn?`<b class="${t.pnl>=0?'up':'dn'}">${money(t.pnl)}</b> <span class="mute">${(t.pnl/t.risk).toFixed(1)}R</span>`:''}</td>
+    <td><button class="btn ghost" data-id="${esc(t.id)}">${t.closedOn?'Editar':'Cerrar'}</button></td></tr>`).join('');
+  stats();
+}
+let editing=null;
+$('dRows').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;editing=trades.find(t=>t.id===b.dataset.id);if(!editing)return;
+  $('cInfo').textContent=`${editing.sym}: ${editing.sh} acciones, entrada ${money(+editing.e)}`;$('cPx').value=editing.exit??'';$('cDlg').hidden=false;$('cPx').focus()};
+$('cNo').onclick=()=>$('cDlg').hidden=true;
+$('cOk').onclick=async()=>{const p=num('cPx');if(!(p>0)){toast('Escribe el precio de salida');return}
+  const t=editing;t.exit=p;t.pnl=(t.dir==='long'?p-t.e:t.e-p)*t.sh;t.closedOn=t.closedOn||today();
+  $('cDlg').hidden=true;render();calc();await persist(t);toast(t.pnl>=0?'Ganancia registrada':'Pérdida registrada: respeta tu límite del día')};
+$('cDel').onclick=async()=>{const id=editing.id;trades=trades.filter(t=>t.id!==id);$('cDlg').hidden=true;render();calc();await remove(id);toast('Operación borrada')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('cDlg').hidden=true});
+
+/* stats */
+function stats(){
+  const cl=trades.filter(t=>t.closedOn).sort((a,b)=>a.ts-b.ts);
+  const tot=cl.reduce((a,t)=>a+t.pnl,0);
+  const wins=cl.filter(t=>t.pnl>0),loss=cl.filter(t=>t.pnl<=0);
+  const gw=wins.reduce((a,t)=>a+t.pnl,0),gl=-loss.reduce((a,t)=>a+t.pnl,0);
+  for(const i of['hdrPnl','sPnl'])$(i).textContent=money(tot);
+  $('sPnl').className=tot>=0?'up':'dn';
+  $('sWin').textContent=cl.length?Math.round(wins.length/cl.length*100)+'%':'—';
+  const exp=cl.length?cl.reduce((a,t)=>a+t.pnl/t.risk,0)/cl.length:null;
+  $('sExp').textContent=exp==null?'—':(exp>=0?'+':'')+exp.toFixed(2)+'R';$('sExp').className=exp==null?'':exp>=0?'up':'dn';
+  $('sPf').textContent=gl>0?(gw/gl).toFixed(2):wins.length?'∞':'—';
+  let c=0,pk=0,dd=0;const eq=cl.map(t=>{c+=t.pnl;pk=Math.max(pk,c);dd=Math.max(dd,pk-c);return c});
+  $('sDd').textContent=money(-dd);$('sDd').className=dd>0?'dn':'';
+  $('sN').textContent=cl.length+' / '+(trades.length-cl.length);
+  const mx=Math.max(1,...eq.map(Math.abs));
+  $('sEq').innerHTML=eq.map(v=>`<i title="${money(v)}" style="height:${Math.max(3,Math.abs(v)/mx*100)}%;background:var(${v>=0?'--up':'--dn'})"></i>`).join('');
+  $('sTitle').textContent=!cl.length?'Estadísticas':exp>0?`Tu sistema gana ${exp.toFixed(2)}R por operación en promedio`:'Tu sistema pierde en promedio: revisa qué operaciones fallan';
+  $('sNote').textContent=cl.length<20?`Llevas ${cl.length} operaciones cerradas. Con menos de 20 los números todavía pueden ser suerte.`:'Ya tienes una muestra útil: compara tus razones de entrada en las ganadoras y en las perdedoras.';
+  const tp=todayPnl();$('tPnl').textContent=money(tp);$('tPnl').className=tp>=0?'up':'dn';
+  const left=rules.dayLoss+Math.min(0,tp);$('tLeft').textContent=money(Math.max(0,left));
+  $('tBar').style.width=Math.min(100,Math.max(0,-tp)/rules.dayLoss*100)+'%';$('tBar').style.background=left<=0?'var(--dn)':'var(--acc)';
+  $('tMsg').textContent=left<=0?'Llegaste a tu límite: no más operaciones hoy.':tp<0?'Vas en pérdida. Opera más pequeño o descansa.':'Dentro de tus límites.';
+  $('tMsg').className=left<=0?'dn':'';
+}
+
+/* rules */
+const rmap={rMinRR:'minRR',rMaxRisk:'maxRisk',rDayLoss:'dayLoss',rMaxOpen:'maxOpen'};
+const fillRules=()=>Object.entries(rmap).forEach(([i,k])=>$(i).value=rules[k]);
+rules={...DEF,...ls.get('mt.rules',{})};fillRules();
+$('rSave').onclick=async()=>{for(const[i,k]of Object.entries(rmap)){const v=num(i);if(v>0)rules[k]=v}fillRules();ls.set('mt.rules',rules);
+  if(db&&uid){try{await db.doc(`data/users/${uid}/config/rules`).set(rules)}catch{}}calc();stats();toast('Reglas guardadas')};
+
+/* Claude analysis */
+let ac=null,lastLv=null;
+$('aGo').onclick=async()=>{
+  const sym=$('aSym').value.trim().toUpperCase();if(!sym){toast('Escribe un símbolo');return}
+  const sample=await claude.use('sample');if(!sample){$('aNote').textContent='El análisis con Claude no está disponible en esta vista.';return}
+  let web=false;try{web=!!(await sample.limits()).webSearch}catch{}
+  ac=new AbortController();$('aGo').disabled=true;$('aStop').hidden=false;$('aUse').hidden=true;$('aSrc').innerHTML='';
+  const out=$('aOut');out.className='ans';out.textContent='Analizando '+sym+'…';
+  const prompt=`Eres un analista de trading prudente. Responde en español, claro y sin promesas de ganancias.
+Símbolo: ${sym}
+Plazo del operador: ${$('aHz').value}
+Idea del operador: ${$('aIdea').value.trim()||'(ninguna)'}
+Fecha de hoy: ${today()}
+${web?'Busca el precio actual, noticias recientes y próximos eventos (resultados, macro) de este símbolo.':'No tienes acceso a internet: dilo al inicio y no inventes precios actuales.'}
+Formato (títulos exactos, en texto plano, sin markdown ni asteriscos):
+PRECIO Y TENDENCIA: (precio aproximado y fecha del dato, tendencia de corto y medio plazo)
+NIVELES CLAVE: (soportes y resistencias)
+NOTICIAS Y EVENTOS: (lo relevante y fechas próximas)
+RIESGOS: (qué podría salir mal)
+VEREDICTO: OPERAR, ESPERAR o EVITAR, y por qué en 2 frases
+PLAN SUGERIDO: si el veredicto es OPERAR, da dirección, entrada, stop y objetivo con relación de al menos 1:2; si no, di qué esperar.
+Al final, en una última línea sola, escribe exactamente: NIVELES {"dir":"long" o "short","entrada":número,"stop":número,"objetivo":número} o NIVELES {} si no hay plan.`;
+  try{
+    const r=await sample(prompt,{signal:ac.signal,webSearch:web||undefined,cache:false,onText:({text})=>{out.textContent=text.replace(/NIVELES\s*\{[^}]*\}\s*$/,'')}});
+    const m=r.text.match(/NIVELES\s*(\{[^}]*\})/);out.textContent=r.text.replace(/NIVELES\s*\{[^}]*\}\s*$/,'').trim();
+    lastLv=null;try{const j=m&&JSON.parse(m[1]);if(j&&j.entrada>0&&j.stop>0&&j.objetivo>0)lastLv={...j,sym}}catch{}
+    $('aUse').hidden=!lastLv;
+    const src=(r.sources||[]).filter(s=>/^https:\/\//.test(s.url));
+    $('aSrc').innerHTML=src.length?'<b style="display:block;margin-top:16px">Fuentes</b>'+src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(''):'';
+    $('aNote').textContent=web?'Verifica el precio en tu bróker antes de operar: los datos de la web pueden tener retraso.':'Análisis sin búsqueda web: los precios pueden no estar al día.';
+  }catch(e){
+    if(e?.code==='not_granted'){out.textContent='No diste permiso para usar Claude en esta página.'}
+    else if(e?.code==='rate_limited'){out.textContent='Demasiadas consultas seguidas. Espera un momento y vuelve a intentar.'}
+    else if(ac.signal.aborted){out.textContent=(e?.text||out.textContent)+'\n\n(Detenido)'}
+    else out.textContent='No se pudo completar el análisis. Intenta de nuevo.';
+  }finally{$('aGo').disabled=false;$('aStop').hidden=true}
+};
+$('aStop').onclick=()=>ac?.abort();
+$('aUse').onclick=()=>{if(!lastLv)return;$('sym').value=lastLv.sym;$('dir').value=lastLv.dir==='short'?'short':'long';$('ent').value=lastLv.entrada;$('stp').value=lastLv.stop;$('tgt').value=lastLv.objetivo;show('calc');history.replaceState(null,'','#calc');calc();toast('Niveles copiados: revísalos antes de operar')};
+
+/* boot */
+trades=ls.get('mt.trades',[]);render();calc();
+$('dStore').textContent='Guardado en este dispositivo.';
+(async()=>{
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d||!u)return;
+  try{uid=await u.id()}catch{}
+  if(!uid)return;db=d;
+  $('dStore').textContent='Guardado en tu cuenta de Claude (privado, solo tú lo ves).';
+  try{const r=await db.doc(`data/users/${uid}/config/rules`).get();if(r.exists){rules={...DEF,...r.data()};fillRules();ls.set('mt.rules',rules)}}catch{}
+  db.collection(`data/users/${uid}/trades`).onSnapshot(snap=>{
+    const remote=snap.docs.map(s=>({...s.data()}));
+    if(!snap.metadata?.fromCache||remote.length){
+      const local=ls.get('mt.trades',[]);const have=new Set(remote.map(t=>t.id));
+      const missing=local.filter(t=>!have.has(t.id));
+      trades=[...remote,...missing];render();calc();
+      if(!snap.metadata?.fromCache&&missing.length){missing.forEach(t=>db.doc(`data/users/${uid}/trades/${t.id}`).set(t).catch(()=>{}));ls.set('mt.trades',[])}
+    }
+  },()=>{});
+})();
+}
+</script>
+</body>
+</html>
